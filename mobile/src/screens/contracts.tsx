@@ -68,7 +68,7 @@ function ClauseEditor({ initial, locked, onSaved }: { initial: string[]; locked?
                 <Text style={{ fontFamily: font.num, color: c.accent }}>סעיף {i + 1}</Text>
                 <TextInput defaultValue={t} onChangeText={v => update(i, v)} multiline autoFocus accessibilityLabel={`סעיף ${i + 1}`}
                   placeholder="כתבי את הסעיף. שדות משתנים בסוגריים, למשל {שם הלקוח}" placeholderTextColor={c.tertiaryLabel}
-                  style={[type.callout as any, { color: c.label, minHeight: 70, textAlign: "right", textAlignVertical: "top", backgroundColor: c.cell, borderRadius: 6, padding: 10 }]} />
+                  style={[type.callout as any, { color: c.label, minHeight: 70, textAlign: "right", textAlignVertical: "top", backgroundColor: c.cell, borderRadius: 12, padding: 10 }]} />
                 <View style={{ flexDirection: "row", gap: 16, flexWrap: "wrap" }}>
                   <Small t="סיום" onPress={() => setEditing(null)} />
                   <Small t="למעלה" onPress={() => { move(i, -1); setEditing(Math.max(0, i - 1)); }} />
@@ -113,7 +113,7 @@ export function ContractEdit({ id }: { id: string }) {
         <Section header="בחירת נוסח" footer="בוחרים נוסח, ואז אפשר לערוך כל סעיף.">
           {contractTemplates.map(t => (
             <Row key={t.id} title={t.name} onPress={() => setTpl(t.id)}
-              accessory={tpl === t.id ? <Text style={{ fontFamily: font.handMedium, fontSize: 16, color: c.accent }}>נבחר ✓</Text> : undefined} />
+              accessory={tpl === t.id ? <Text style={{ fontFamily: font.medium, fontSize: 15, color: c.accent }}>נבחר</Text> : undefined} />
           ))}
         </Section>
       ) : null}
@@ -152,7 +152,7 @@ export function Sign() {
           </Fields>
           <Pressable onPress={() => setSigned(true)} accessibilityRole="button" accessibilityLabel="חתימה"
             style={{ marginHorizontal: 16, height: 130, backgroundColor: c.cell, borderRadius: 14, borderWidth: 1, borderStyle: "dashed", borderColor: c.separator, alignItems: "center", justifyContent: "center" }}>
-            {signed ? <Text style={{ fontFamily: font.handMedium, fontSize: 38, color: c.label }}>{name || "נועה כהן"}</Text>
+            {signed ? <Text style={{ fontFamily: font.medium, fontSize: 28, color: c.label }}>{name || "נועה כהן"}</Text>
               : <Text style={[type.subhead as any, { color: c.tertiaryLabel }]}>חתמי כאן באצבע</Text>}
           </Pressable>
           <Buttons><Button flex title="אני מאשרת וחותמת" onPress={() => signed && setSent(true)} /></Buttons>
@@ -173,7 +173,7 @@ export function Quote() {
       {quote.packages.map(p => (
         <View key={p.id} style={{ marginHorizontal: 16, backgroundColor: c.cell, borderRadius: 14, padding: 16, gap: 10, borderWidth: picked === p.id || (view === "edit" && p.recommended) ? 1.5 : 0, borderColor: c.tint }}>
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" }}>
-            <Text style={[type.title3 as any, { color: c.label }]}>{p.name}{p.recommended ? <Text style={{ fontFamily: font.hand, fontSize: 15, color: c.accent }}>  מומלץ</Text> : null}</Text>
+            <Text style={[type.title3 as any, { color: c.label }]}>{p.name}{p.recommended ? <Text style={{ fontFamily: font.regular, fontSize: 14, color: c.accent }}>  מומלץ</Text> : null}</Text>
             <Text style={{ fontFamily: font.numLight, fontSize: 26, color: c.label }}>₪{p.price.toLocaleString("he-IL")}</Text>
           </View>
           {p.items.map(it => <Text key={it} style={[type.callout as any, { color: c.secondaryLabel }]}>· {it}</Text>)}

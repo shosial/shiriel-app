@@ -21,7 +21,7 @@ export function Settings() {
     <Screen back title="הגדרות">
       <Section header="אני והמותג שלי" footer="הלוגו והצבע שלך מופיעים בדוחות, בחוזים ובדפים שהלקוחות רואים.">
         <Row title="השם שלי" value="שיריאל" />
-        <Row title="הלוגו שלי" sf="photo" md="image" value="הועלה ✓" valueColor={c.green} onPress={() => {}} />
+        <Row title="הלוגו שלי" sf="photo" md="image" value="הועלה" valueColor={c.green} onPress={() => {}} />
         <Row title="הצבע שלי" value="נלקח מהלוגו" onPress={() => {}} />
       </Section>
       <Section header="הודעות בוואטסאפ" footer="ההודעות מגיעות רק בשעות שבחרת, ובלי שמות או טלפונים של הלקוחות שלך.">
@@ -39,7 +39,7 @@ export function Settings() {
         <Row title="אני רוצה עזרה בחיבור" sf="questionmark.circle" md="help" onPress={() => setDone("שלחנו בקשה. נחזור אלייך בהקדם")} />
       </Section>
       <Section header="גוגל דרייב">
-        <Row title="שמירה לדרייב שלי" subtitle="רק לקבצים שהאפליקציה יוצרת" value="מחובר ✓" valueColor={c.green} />
+        <Row title="שמירה לדרייב שלי" subtitle="רק לקבצים שהאפליקציה יוצרת" value="מחובר" valueColor={c.green} />
         <Row title="גיליונות משותפים עם לקוחות" subtitle="לידים, תיקונים וגאנט, מסתנכרנים כל 5 דקות" value="2" onPress={() => {}} />
       </Section>
       <Section header="הנתונים שלי">

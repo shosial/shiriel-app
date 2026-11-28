@@ -32,7 +32,7 @@ function Feed({ all }: { all: ContentItem[] }) {
           <View style={{ width: size, height: size * 1.25, backgroundColor: i.tone, padding: 8, justifyContent: "space-between", opacity: i.stage === "edited" ? 0.45 : 1 }}>
             <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
               <Text style={{ color: "#fff", fontSize: 11, fontFamily: font.bold }}>{i.kind}</Text>
-              {i.clientAnswer === "fix" ? <Text style={{ color: "#ffd2c4", fontSize: 12, fontFamily: font.handMedium }}>תיקון</Text> : null}
+              {i.clientAnswer === "fix" ? <Text style={{ color: "#ffd2c4", fontSize: 12, fontFamily: font.medium }}>תיקון</Text> : null}
             </View>
             <View style={{ gap: 2 }}>
               <Text numberOfLines={3} style={{ color: "#fff", fontSize: 12, fontFamily: font.bold }}>{i.title}</Text>

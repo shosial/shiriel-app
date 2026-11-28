@@ -55,7 +55,7 @@ function Boosts() {
           <Text style={{ fontFamily: font.num, color: c.label }}>{shekel(boosts.spent)} / {shekel(boosts.budget)}</Text>
         </View>
         <Progress value={pct} color={pct >= 0.8 ? c.orange : c.tint} />
-        <Text style={{ fontFamily: font.hand, fontSize: 16, color: c.orange }}>{Math.round(pct * 100)}% מהתקציב · {boosts.forecast}</Text>
+        <Text style={{ fontFamily: font.regular, fontSize: 15, color: c.orange }}>{Math.round(pct * 100)}% מהתקציב · {boosts.forecast}</Text>
         <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>מי משלם: {boosts.payer}</Text>
       </View>
       {boosts.rows.map(b => (
@@ -79,7 +79,7 @@ function Campaigns() {
   return (
     <Screen back title="ניתוח קמפיינים" subtitle={`${client.name} · ${r.platform} · נובמבר`}>
       <Note>{`מעלים פעם בחודש קובץ ייצוא (CSV או אקסל) ממנהל המודעות. הוא נקרא לבד, גם בעברית וגם באנגלית. לניתוח נשלחים רק המספרים, בלי שם הלקוח.`}</Note>
-      <Section><Row title={r.file} subtitle="הועלה היום" sf="doc" md="description" value="נקרא ✓" valueColor={c.green} /></Section>
+      <Section><Row title={r.file} subtitle="הועלה היום" sf="doc" md="description" value="נקרא" valueColor={c.green} /></Section>
       <Bigs>{r.metrics.map(m => <Big key={m.label} value={m.value} label={m.label} sub={m.change} />)}</Bigs>
       <View style={{ paddingHorizontal: 20, gap: 8 }}>
         <Text style={[type.headline as any, { color: c.label, fontFamily: font.black, fontSize: 19 }]}>השורה התחתונה</Text>
@@ -115,7 +115,7 @@ function Leads() {
       </Bigs>
       <Section header="לפי מקור">{l.bySource.map(s => <Row key={s.name} title={s.name} value={String(s.n)} />)}</Section>
       <Section header="אחרונים" footer="על ליד חדש מגיעה אלייך הודעה בוואטסאפ, בלי השם של הלקוח.">
-        {l.recent.map(x => <Row key={x.id} hand title={x.name} subtitle={x.source} value={x.status} valueColor={x.status.includes("✓") ? c.green : undefined} />)}
+        {l.recent.map(x => <Row key={x.id} hand title={x.name} subtitle={x.source} value={x.status} valueColor={x.status === "קנה" ? c.green : undefined} />)}
       </Section>
     </Screen>
   );
@@ -179,7 +179,7 @@ function Fixes() {
             onPress={() => setList(l => l.map(x => (x.id === f.id ? { ...x, done: true } : x)))} />
         ))}
       </Section>
-      <Section header="בוצעו">{list.filter(f => f.done).map(f => <Row key={f.id} title={f.video} subtitle={f.text} value="✓" valueColor={c.green} />)}</Section>
+      <Section header="בוצעו">{list.filter(f => f.done).map(f => <Row key={f.id} title={f.video} subtitle={f.text} value="בוצע" valueColor={c.green} />)}</Section>
       <Fields header="בקשה חדשה"><Field label="מה לתקן" placeholder="למשל: לקצר את הפתיחה" last /></Fields>
     </Screen>
   );

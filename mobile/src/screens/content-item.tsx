@@ -31,7 +31,7 @@ export function ContentItemScreen({ id }: { id: string }) {
   return (
     <Screen back title={item.title} subtitle={`${item.kind}${item.platform ? ` · ${item.platform}` : ""}${forClient ? " · יואב, חנות אופניים" : ""}`}>
       <View style={{ marginHorizontal: 16, flexDirection: "row", gap: 14, alignItems: "flex-end" }}>
-        <View style={{ width: 120, aspectRatio: 4 / 5, backgroundColor: item.tone, borderRadius: 6, padding: 10, justifyContent: "space-between" }}>
+        <View style={{ width: 120, aspectRatio: 4 / 5, backgroundColor: item.tone, borderRadius: 12, padding: 10, justifyContent: "space-between" }}>
           <Icon sf={item.kind === "ריל" ? "play.fill" : "square.on.square"} md={item.kind === "ריל" ? "play_arrow" : "filter_none"} size={16} color="#fff" />
           <Text numberOfLines={4} style={{ color: "#fff", fontFamily: font.bold, fontSize: 12 }}>{item.title}</Text>
         </View>
@@ -58,10 +58,10 @@ export function ContentItemScreen({ id }: { id: string }) {
       {forClient && item.clientAnswer ? (
         <View style={{ marginHorizontal: 16, backgroundColor: c.cell, borderRadius: 14, padding: 16, gap: 4 }}>
           <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>התשובה של הלקוח</Text>
-          <Text style={{ fontFamily: font.handMedium, fontSize: 18, color: item.clientAnswer === "approved" ? c.green : c.orange }}>
-            {item.clientAnswer === "approved" ? "מאשר ✓" : "צריך תיקון"}
+          <Text style={{ fontFamily: font.medium, fontSize: 16, color: item.clientAnswer === "approved" ? c.green : c.orange }}>
+            {item.clientAnswer === "approved" ? "מאשר" : "צריך תיקון"}
           </Text>
-          {item.fixNote ? <Text style={{ fontFamily: font.hand, fontSize: 16, lineHeight: 24, color: c.label }}>"{item.fixNote}"</Text> : null}
+          {item.fixNote ? <Text style={{ fontFamily: font.regular, fontSize: 15, lineHeight: 24, color: c.label }}>"{item.fixNote}"</Text> : null}
         </View>
       ) : null}
 

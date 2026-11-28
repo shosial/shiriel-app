@@ -1,5 +1,5 @@
 // "היום שלי": the home screen, laid out like a page from the brand, not like a dashboard.
-// The logo and the date on top, a big greeting, then the one next step in a black block.
+// The logo and the date on top, a big greeting, then the one next step in a soft terracotta card.
 // Below: today's steps as a numbered list (01-05), tomorrow, the goal in big numbers, the month, and the rest.
 import { useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
@@ -57,7 +57,7 @@ function NextStep({ steps, onDone }: { steps: typeof today.steps; onDone: (id: s
   const i = steps.findIndex(s => !s.done);
   const next = steps[i];
   return (
-    <Animated.View entering={FadeInDown.duration(380)} style={{ marginHorizontal: 20, backgroundColor: c.hero, borderRadius: 6, padding: 22, gap: 18 }}>
+    <Animated.View entering={FadeInDown.duration(380)} style={{ marginHorizontal: 20, backgroundColor: c.hero, borderRadius: 24, borderCurve: "continuous", padding: 22, gap: 18 }}>
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
         <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>{next ? "הצעד הבא" : "סיימת להיום"}</Text>
         {next ? <Text style={{ fontFamily: font.num, fontSize: 13, color: c.onHero, opacity: 0.55 }}>{two(i + 1)} / {two(steps.length)}</Text> : null}
@@ -71,7 +71,7 @@ function NextStep({ steps, onDone }: { steps: typeof today.steps; onDone: (id: s
       {next ? (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 20 }}>
           <Press onPress={() => onDone(next.id)} label="עשיתי">
-            <View style={{ backgroundColor: c.onHero, borderRadius: 4, paddingVertical: 12, paddingHorizontal: 26 }}>
+            <View style={{ backgroundColor: c.onHero, borderRadius: 999, paddingVertical: 12, paddingHorizontal: 26 }}>
               <Text style={[type.headline as any, { color: c.hero }]}>עשיתי</Text>
             </View>
           </Press>
@@ -139,7 +139,7 @@ export function Overview() {
       </View>
 
       <Press role="link" onPress={() => router.push("/ask")} label="שאלי את העוזרת" style={{ marginHorizontal: 20 }}>
-        <View style={{ borderWidth: 1, borderColor: c.label, borderRadius: 4, paddingVertical: 14, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 10 }}>
+        <View style={{ backgroundColor: c.cell, borderRadius: 18, borderCurve: "continuous", paddingVertical: 14, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 10 }}>
           <Text style={[type.body as any, { color: c.label, flex: 1 }]}>נתקעת? <Text style={{ fontFamily: font.bold }}>שאלי את העוזרת</Text></Text>
           <Icon sf="arrow.left" md="arrow_back" size={18} color={c.label} />
         </View>

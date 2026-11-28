@@ -19,7 +19,7 @@ function Post({ title, kind, date, tone, caption }: { title: string; kind: strin
       </View>
       <View style={{ padding: 16, gap: 12 }}>
         {caption ? <Text style={[type.body as any, { color: c.label }]}>{caption}</Text> : null}
-        {answer === "ok" ? <Text style={{ fontFamily: font.handMedium, fontSize: 18, color: c.green }}>אישרת ✓ תודה!</Text> : (
+        {answer === "ok" ? <Text style={{ fontFamily: font.medium, fontSize: 16, color: c.green }}>אישרת תודה!</Text> : (
           <View style={{ flexDirection: "row", gap: 10 }}>
             <Button flex title="מאשר" onPress={() => setAnswer("ok")} />
             <Button flex outline title="צריך תיקון" onPress={() => setAnswer("fix")} />
@@ -27,7 +27,7 @@ function Post({ title, kind, date, tone, caption }: { title: string; kind: strin
         )}
         {answer === "fix" ? (
           <TextInput placeholder="מה לתקן?" placeholderTextColor={c.tertiaryLabel} multiline accessibilityLabel="מה לתקן"
-            style={[type.body as any, { color: c.label, borderWidth: 1, borderColor: c.separator, borderRadius: 6, padding: 10, minHeight: 70, textAlign: "right" }]} />
+            style={[type.body as any, { color: c.label, borderWidth: 1, borderColor: c.separator, borderRadius: 12, padding: 10, minHeight: 70, textAlign: "right" }]} />
         ) : null}
       </View>
     </View>

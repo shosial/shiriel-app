@@ -14,7 +14,7 @@ export function Calls() {
         {calls.map(call => (
           <Row key={call.id} href={call.status === "done" ? `/call/${call.id}` : undefined} title={call.label} hand
             subtitle={`${call.date} · ${call.duration}`} note={call.result}
-            value={call.status === "done" ? "נותחה ✓" : "ממתינה לניתוח…"} valueColor={call.status === "done" ? c.green : c.orange} />
+            value={call.status === "done" ? "נותחה" : "ממתינה לניתוח…"} valueColor={call.status === "done" ? c.green : c.orange} />
         ))}
       </Section>
     </Screen>
