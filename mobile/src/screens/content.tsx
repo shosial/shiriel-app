@@ -21,7 +21,7 @@ function Feed() {
   return (
     <View style={{ paddingHorizontal: 16, gap: 8 }}>
       <Text style={[type.footnote as any, { color: c.secondaryLabel, paddingHorizontal: 16 }]}>כך ייראה הפיד. מה שעוד לא עבר אישור סופי מופיע שקוף.</Text>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 2, borderRadius: 12, borderCurve: "continuous", overflow: "hidden" }}>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 2, borderRadius: 16, borderCurve: "continuous", overflow: "hidden" }}>
         {items.map(i => (
           <View key={i.id} style={{ width: size, height: size * 1.25, backgroundColor: i.tone, padding: 8, justifyContent: "space-between", opacity: i.stage === "edited" ? 0.45 : 1 }}>
             <Text style={{ color: "#fff", fontSize: 11, fontWeight: "600" }}>{i.kind}</Text>

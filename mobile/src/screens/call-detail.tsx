@@ -34,7 +34,7 @@ export function CallDetail({ id }: { id: string }) {
 
   return (
     <Screen back title={call.label} subtitle={`${call.date} · ${call.duration}${call.result ? ` · ${call.result}` : ""}`}>
-      <View style={{ marginHorizontal: 16, backgroundColor: c.cell, borderRadius: 12, borderCurve: "continuous", padding: 16, gap: 12 }}>
+      <View style={{ marginHorizontal: 16, backgroundColor: c.cell, borderRadius: 20, borderCurve: "continuous", padding: 18, gap: 12 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
           <Pressable onPress={() => setPlaying(p => !p)} accessibilityRole="button" accessibilityLabel={playing ? "השהיה" : "ניגון"}
             style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.tint, alignItems: "center", justifyContent: "center" }}>

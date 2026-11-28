@@ -1,4 +1,4 @@
-// Inset grouped list, like iOS Settings: a section with a small header, rounded white rows,
+// Grouped list: a section with a friendly header, one soft rounded card of rows,
 // hairline separators that start after the icon, and a chevron on rows that open something.
 import { Children, isValidElement, type ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
@@ -11,17 +11,17 @@ export function Section({ header, footer, children }: { header?: string; footer?
   const c = useColors();
   const rows = Children.toArray(children).filter(isValidElement);
   return (
-    <View style={{ paddingHorizontal: 16, gap: 7 }}>
-      {header ? <Text style={[type.footnote as any, { color: c.secondaryLabel, paddingHorizontal: 16 }]}>{header}</Text> : null}
-      <View style={{ backgroundColor: c.cell, borderRadius: 12, borderCurve: "continuous", overflow: "hidden" }}>
+    <View style={{ paddingHorizontal: 16, gap: 10 }}>
+      {header ? <Text accessibilityRole="header" style={[type.headline as any, { color: c.label, paddingHorizontal: 4 }]}>{header}</Text> : null}
+      <View style={{ backgroundColor: c.cell, borderRadius: 20, borderCurve: "continuous", overflow: "hidden", boxShadow: "0 1px 2px rgba(60,40,20,0.05)" }}>
         {rows.map((row, i) => (
           <View key={i}>
-            {i > 0 && <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: c.separator, marginStart: (row.props as any).sf ? 58 : 16 }} />}
+            {i > 0 && <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: c.separator, marginStart: (row.props as any).sf ? 64 : 16 }} />}
             {row}
           </View>
         ))}
       </View>
-      {footer ? <Text style={[type.footnote as any, { color: c.secondaryLabel, paddingHorizontal: 16 }]}>{footer}</Text> : null}
+      {footer ? <Text style={[type.footnote as any, { color: c.secondaryLabel, paddingHorizontal: 4 }]}>{footer}</Text> : null}
     </View>
   );
 }
@@ -43,10 +43,10 @@ export function Row({ title, subtitle, value, valueColor, sf, md, iconBg, href, 
   const c = useColors();
   const pressable = !!(href || onPress);
   const body = (pressed: boolean) => (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 14, minHeight: 44, paddingVertical: subtitle ? 10 : 11, paddingHorizontal: 16, backgroundColor: pressed ? c.fill : "transparent" }}>
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 14, minHeight: 52, paddingVertical: subtitle ? 12 : 13, paddingHorizontal: 16, backgroundColor: pressed ? c.fill : "transparent" }}>
       {sf && md ? (
-        <View style={{ width: 30, height: 30, borderRadius: 7, borderCurve: "continuous", backgroundColor: iconBg ?? c.tint, alignItems: "center", justifyContent: "center" }}>
-          <Icon sf={sf} md={md} size={18} color={c.onTint} />
+        <View style={{ width: 34, height: 34, borderRadius: 11, borderCurve: "continuous", backgroundColor: iconBg ?? c.accentSoft, alignItems: "center", justifyContent: "center" }}>
+          <Icon sf={sf} md={md} size={18} color={iconBg ? c.onTint : c.onAccentSoft} />
         </View>
       ) : null}
       <View style={{ flex: 1, gap: 2 }}>

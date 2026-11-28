@@ -13,8 +13,8 @@ export function AskBar() {
   const c = useColors();
   const router = useRouter();
   return (
-    <Pressable accessibilityRole="link" onPress={() => router.push("/ask")} style={({ pressed }) => ({ marginHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: pressed ? c.fill : c.cell, borderRadius: 12, borderCurve: "continuous", paddingHorizontal: 14, paddingVertical: 12 })}>
-        <Icon sf="sparkles" md="auto_awesome" size={20} color={c.tint} />
+    <Pressable accessibilityRole="link" onPress={() => router.push("/ask")} style={({ pressed }) => ({ marginHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: pressed ? c.fill : c.cell, borderRadius: 18, borderCurve: "continuous", paddingHorizontal: 16, paddingVertical: 14 })}>
+        <Icon sf="bubble.left.and.text.bubble.right" md="forum" size={20} color={c.accent} />
         <Text style={[type.body as any, { color: c.secondaryLabel, flex: 1 }]}>שאלי את העוזרת שלך…</Text>
     </Pressable>
   );

@@ -3,6 +3,9 @@ export type LeadStatus = "new" | "followup" | "meeting" | "closed" | "lost";
 
 export const me = { name: "שיריאל", goal: "8 לקוחות ריטיינר עד סוף פברואר", goalDone: 5, goalTotal: 8 };
 
+// The one step for today: a single small, clear task, so she always knows where to start.
+export const today = { actionId: "a1", title: "לחזור לנועה עם הצעת מחיר", why: "היא ביקשה לחשוב על זה. הודעה קצרה היום שומרת אותה חמה.", minutes: 10, streak: 4 };
+
 export const month = {
   label: "נובמבר",
   clients: 6, newClients: 2, kept: 4, left: 1, newLeads: 14,
