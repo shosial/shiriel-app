@@ -31,7 +31,7 @@ export function ContentItemScreen({ id }: { id: string }) {
   return (
     <Screen back title={item.title} subtitle={`${item.kind}${item.platform ? ` · ${item.platform}` : ""}${forClient ? " · יואב, חנות אופניים" : ""}`}>
       <View style={{ marginHorizontal: 16, flexDirection: "row", gap: 14, alignItems: "flex-end" }}>
-        <View style={{ width: 120, aspectRatio: 4 / 5, backgroundColor: item.tone, borderRadius: 6, padding: 10, justifyContent: "space-between" }}>
+        <View style={{ width: 120, aspectRatio: 4 / 5, backgroundColor: item.tone, borderRadius: 12, padding: 10, justifyContent: "space-between" }}>
           <Icon sf={item.kind === "ריל" ? "play.fill" : "square.on.square"} md={item.kind === "ריל" ? "play_arrow" : "filter_none"} size={16} color="#fff" />
           <Text numberOfLines={4} style={{ color: "#fff", fontFamily: font.bold, fontSize: 12 }}>{item.title}</Text>
         </View>

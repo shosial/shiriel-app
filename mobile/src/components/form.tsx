@@ -37,7 +37,7 @@ export function Button({ title, onPress, outline, sf, md, flex }: { title: strin
   const c = useColors();
   return (
     <Press onPress={onPress} label={title} style={flex ? { flex: 1 } : undefined}>
-      <View style={{ backgroundColor: outline ? "transparent" : c.tint, borderWidth: 1, borderColor: c.tint, borderRadius: 4, paddingVertical: 13, paddingHorizontal: 18, flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 8 }}>
+      <View style={{ backgroundColor: outline ? "transparent" : c.tint, borderWidth: 1, borderColor: c.tint, borderRadius: 999, paddingVertical: 13, paddingHorizontal: 18, flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 8 }}>
         {sf && md ? <Icon sf={sf} md={md} size={18} color={outline ? c.tint : c.onTint} /> : null}
         <Text style={[type.headline as any, { color: outline ? c.tint : c.onTint }]}>{title}</Text>
       </View>

@@ -27,7 +27,7 @@ function Post({ title, kind, date, tone, caption }: { title: string; kind: strin
         )}
         {answer === "fix" ? (
           <TextInput placeholder="מה לתקן?" placeholderTextColor={c.tertiaryLabel} multiline accessibilityLabel="מה לתקן"
-            style={[type.body as any, { color: c.label, borderWidth: 1, borderColor: c.separator, borderRadius: 6, padding: 10, minHeight: 70, textAlign: "right" }]} />
+            style={[type.body as any, { color: c.label, borderWidth: 1, borderColor: c.separator, borderRadius: 12, padding: 10, minHeight: 70, textAlign: "right" }]} />
         ) : null}
       </View>
     </View>

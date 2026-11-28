@@ -73,15 +73,15 @@ export const stageLabel: Record<ContentStage, string> = {
   idea: "רעיונות", script: "תסריט מאושר", shot: "צולם", edited: "ערוך", approved: "אישור סופי", live: "עלה",
 };
 export const content = [
-  { id: "p1", title: "3 טעויות שעסקים עושים באינסטגרם", kind: "ריל", stage: "live" as ContentStage, date: "10.11", tone: "#1c1c1e" },
-  { id: "p2", title: "לפני ואחרי: סטודיו פילאטיס", kind: "קרוסלה", stage: "live" as ContentStage, date: "12.11", tone: "#3a3a3c" },
-  { id: "p3", title: "איך בוחרים קהל יעד לקמפיין", kind: "ריל", stage: "live" as ContentStage, date: "14.11", tone: "#636366" },
-  { id: "p4", title: "יום צילומים אצל לקוחה", kind: "סטורי", stage: "approved" as ContentStage, date: "17.11", tone: "#8e8e93" },
-  { id: "p5", title: "כמה עולה ניהול סושיאל באמת", kind: "ריל", stage: "edited" as ContentStage, date: "19.11", tone: "#aeaeb2" },
-  { id: "p6", title: "המלצה של יואב (חנות אופניים)", kind: "פוסט", stage: "shot" as ContentStage, date: "21.11" , tone: "#c7c7cc" },
-  { id: "p7", title: "5 רעיונות לתוכן לעסק מקומי", kind: "קרוסלה", stage: "script" as ContentStage, tone: "#d1d1d6" },
-  { id: "p8", title: "שאלות ותשובות על קמפיינים", kind: "ריל", stage: "idea" as ContentStage, tone: "#e5e5ea" },
-  { id: "p9", title: "מאחורי הקלעים של העסק", kind: "סטורי", stage: "idea" as ContentStage, tone: "#e5e5ea" },
+  { id: "p1", title: "3 טעויות שעסקים עושים באינסטגרם", kind: "ריל", stage: "live" as ContentStage, date: "10.11", tone: "#2f2721" },
+  { id: "p2", title: "לפני ואחרי: סטודיו פילאטיס", kind: "קרוסלה", stage: "live" as ContentStage, date: "12.11", tone: "#b9532e" },
+  { id: "p3", title: "איך בוחרים קהל יעד לקמפיין", kind: "ריל", stage: "live" as ContentStage, date: "14.11", tone: "#6b5444" },
+  { id: "p4", title: "יום צילומים אצל לקוחה", kind: "סטורי", stage: "approved" as ContentStage, date: "17.11", tone: "#4c6a55" },
+  { id: "p5", title: "כמה עולה ניהול סושיאל באמת", kind: "ריל", stage: "edited" as ContentStage, date: "19.11", tone: "#a5694f" },
+  { id: "p6", title: "המלצה של יואב (חנות אופניים)", kind: "פוסט", stage: "shot" as ContentStage, date: "21.11" , tone: "#7d6656" },
+  { id: "p7", title: "5 רעיונות לתוכן לעסק מקומי", kind: "קרוסלה", stage: "script" as ContentStage, tone: "#8c7a6b" },
+  { id: "p8", title: "שאלות ותשובות על קמפיינים", kind: "ריל", stage: "idea" as ContentStage, tone: "#9c8b7c" },
+  { id: "p9", title: "מאחורי הקלעים של העסק", kind: "סטורי", stage: "idea" as ContentStage, tone: "#9c8b7c" },
 ];
 export const contentWeek = { reels: 3, goalReels: 4, posts: 2, goalPosts: 3, stories: 9, goalStories: 10 };
 export const myCampaign = { name: "לידים לניהול סושיאל", spend: 1240, leads: 31, cpl: 40, budget: 2000 };
@@ -122,12 +122,12 @@ export const client = {
   approvalLink: "app.shiriel/a/7KQ2M", reportLink: "app.shiriel/r/R9X4P",
 };
 export const clientContent: ContentItem[] = [
-  { id: "q1", title: "רכיבת בוקר בכרמל", kind: "ריל", stage: "live", date: "10.11", tone: "#1c1c1e", platform: "אינסטגרם", clientAnswer: "approved" },
-  { id: "q2", title: "איך בוחרים אופניים לילדים", kind: "קרוסלה", stage: "live", date: "13.11", tone: "#3a3a3c", platform: "אינסטגרם", clientAnswer: "approved" },
-  { id: "q3", title: "מבצע סוף עונה", kind: "פוסט", stage: "approved", date: "18.11", tone: "#48484a", platform: "פייסבוק", caption: "סוף עונה בחנות 🚲 20% על כל אופני העיר עד סוף החודש. מחכים לכם ברחוב הנביאים.", videoUrl: "drive.google.com/file/…/sale", clientAnswer: "approved" },
-  { id: "q4", title: "טיפול שנתי לאופניים ב-60 שניות", kind: "ריל", stage: "approved", date: "20.11", tone: "#636366", platform: "אינסטגרם", caption: "כמה זמן לא עשיתם טיפול לאופניים? 60 שניות של בדיקה שחוסכות תקלה בדרך.", videoUrl: "drive.google.com/file/…/service", clientAnswer: "fix", fixNote: "להוריד את המחיר מהסוף, הוא השתנה" },
-  { id: "q5", title: "הכירו את הצוות", kind: "ריל", stage: "edited", date: "24.11", tone: "#8e8e93", platform: "אינסטגרם" },
-  { id: "q6", title: "שאלות ותשובות על אופניים חשמליים", kind: "סטורי", stage: "script", tone: "#aeaeb2" },
+  { id: "q1", title: "רכיבת בוקר בכרמל", kind: "ריל", stage: "live", date: "10.11", tone: "#2f2721", platform: "אינסטגרם", clientAnswer: "approved" },
+  { id: "q2", title: "איך בוחרים אופניים לילדים", kind: "קרוסלה", stage: "live", date: "13.11", tone: "#b9532e", platform: "אינסטגרם", clientAnswer: "approved" },
+  { id: "q3", title: "מבצע סוף עונה", kind: "פוסט", stage: "approved", date: "18.11", tone: "#6b5444", platform: "פייסבוק", caption: "סוף עונה בחנות 🚲 20% על כל אופני העיר עד סוף החודש. מחכים לכם ברחוב הנביאים.", videoUrl: "drive.google.com/file/…/sale", clientAnswer: "approved" },
+  { id: "q4", title: "טיפול שנתי לאופניים ב-60 שניות", kind: "ריל", stage: "approved", date: "20.11", tone: "#4c6a55", platform: "אינסטגרם", caption: "כמה זמן לא עשיתם טיפול לאופניים? 60 שניות של בדיקה שחוסכות תקלה בדרך.", videoUrl: "drive.google.com/file/…/service", clientAnswer: "fix", fixNote: "להוריד את המחיר מהסוף, הוא השתנה" },
+  { id: "q5", title: "הכירו את הצוות", kind: "ריל", stage: "edited", date: "24.11", tone: "#a5694f", platform: "אינסטגרם" },
+  { id: "q6", title: "שאלות ותשובות על אופניים חשמליים", kind: "סטורי", stage: "script", tone: "#8c7a6b" },
 ];
 
 // Calendar, contracts, quotes, booking (demo).

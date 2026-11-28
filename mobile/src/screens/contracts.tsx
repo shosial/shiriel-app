@@ -68,7 +68,7 @@ function ClauseEditor({ initial, locked, onSaved }: { initial: string[]; locked?
                 <Text style={{ fontFamily: font.num, color: c.accent }}>סעיף {i + 1}</Text>
                 <TextInput defaultValue={t} onChangeText={v => update(i, v)} multiline autoFocus accessibilityLabel={`סעיף ${i + 1}`}
                   placeholder="כתבי את הסעיף. שדות משתנים בסוגריים, למשל {שם הלקוח}" placeholderTextColor={c.tertiaryLabel}
-                  style={[type.callout as any, { color: c.label, minHeight: 70, textAlign: "right", textAlignVertical: "top", backgroundColor: c.cell, borderRadius: 6, padding: 10 }]} />
+                  style={[type.callout as any, { color: c.label, minHeight: 70, textAlign: "right", textAlignVertical: "top", backgroundColor: c.cell, borderRadius: 12, padding: 10 }]} />
                 <View style={{ flexDirection: "row", gap: 16, flexWrap: "wrap" }}>
                   <Small t="סיום" onPress={() => setEditing(null)} />
                   <Small t="למעלה" onPress={() => { move(i, -1); setEditing(Math.max(0, i - 1)); }} />

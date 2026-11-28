@@ -37,7 +37,7 @@ export function Admin() {
             <View style={{ marginHorizontal: 16, backgroundColor: c.cell, borderRadius: 14, padding: 16, gap: 10 }}>
               <Text style={[type.headline as any, { color: c.label }]}>הניתוח (התבנית של 8 החלקים כבר בפנים)</Text>
               <TextInput multiline defaultValue={template} accessibilityLabel="ניתוח"
-                style={[type.callout as any, { color: c.label, minHeight: 200, textAlign: "right", borderWidth: 1, borderColor: c.separator, borderRadius: 6, padding: 10, textAlignVertical: "top" }]} />
+                style={[type.callout as any, { color: c.label, minHeight: 200, textAlign: "right", borderWidth: 1, borderColor: c.separator, borderRadius: 12, padding: 10, textAlignVertical: "top" }]} />
               <Button title="שמירה ושליחה למשתמשת" onPress={() => { setWriting(false); setDone("נשמר. היא קיבלה הודעה בוואטסאפ"); }} />
             </View>
           ) : null}
