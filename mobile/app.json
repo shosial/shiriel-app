@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Si Studio",
+    "name": "Si שיווק חכם",
     "slug": "shiriel-app",
     "version": "0.1.0",
     "orientation": "portrait",
@@ -23,7 +23,7 @@
     "web": {
       "output": "single",
       "favicon": "./assets/images/favicon.png",
-      "name": "Si Studio",
+      "name": "Si שיווק חכם",
       "lang": "he"
     },
     "plugins": [
