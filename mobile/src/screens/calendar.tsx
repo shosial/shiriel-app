@@ -27,7 +27,7 @@ export function Calendar() {
                   <Text style={[type.body as any, { color: c.label }]}>{m.title}</Text>
                   <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{m.sub}</Text>
                 </View>
-                {m.source === "booking" ? <Text style={{ fontFamily: font.hand, fontSize: 14, color: c.accent }}>נקבע בקישור</Text> : null}
+                {m.source === "booking" ? <Text style={{ fontFamily: font.regular, fontSize: 13, color: c.accent }}>נקבע בקישור</Text> : null}
               </View>
             ))}
           </View>

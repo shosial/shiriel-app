@@ -32,14 +32,14 @@ export function Invoices() {
             <Field label="תיאור" placeholder="ניהול סושיאל, דצמבר" last />
           </Fields>
           <Section>
-            <Row title="קבלה" value="✓" valueColor={c.green} />
+            <Row title="קבלה" value="בוצע" valueColor={c.green} />
             <Row title="דרישת תשלום (לא מסמך מס)" />
           </Section>
           <Buttons><Button flex title="הפקה במורנינג" onPress={() => { setAdding(false); setDone("המסמך הופק ונשלח ללקוח במייל"); }} /></Buttons>
         </>
       ) : <Buttons><Button flex title="מסמך חדש" sf="plus" md="add" onPress={() => setAdding(true)} /></Buttons>}
       <Section header="מורנינג" footer="המפתח נשמר מוצפן. מושכים מסמכים מ-12 החודשים האחרונים ומשייכים ללקוח לפי מייל או שם.">
-        <Row title="חיבור" value="מחובר ✓" valueColor={c.green} />
+        <Row title="חיבור" value="מחובר" valueColor={c.green} />
         <Row title="סוג עוסק" value="עוסקת פטורה" />
         <Row title="משיכת מסמכים" subtitle="פעם אחרונה: היום 08:00" sf="arrow.down.circle" md="download" onPress={() => setDone("נמשכו 3 מסמכים חדשים ושויכו ללקוחות")} />
       </Section>

@@ -33,7 +33,7 @@ Users get access after paying (Morning payment page → email added to the allow
   All values live in `src/theme/colors.ts`, with a dark version. Type: Heebo (heavy for headlines) and Poppins for numbers
   and Latin labels (`src/theme/type.ts`, files in `mobile/assets/fonts`). Editorial layout, not a dashboard: the logo on
   the home screen, hairline rules, numbered lists, big light numerals, plain line icons, soft rounded cards and buttons.
-  Leads, clients and calls add a soft handwriting (Playpen Sans Hebrew, OFL) for names, notes and statuses.
+  No handwriting font (dropped 28.11.2026: Shiriel found it unprofessional). Names use Heebo medium.
   Avoid the "made with AI" look: no purple, gradients, glow, sparkle icons, emoji or pastel tiles everywhere.
   Home is "היום שלי": the one next step first (soft terracotta card), then today's steps 01-05 and small wins.
   Users are young beginners: encouraging, no jargon.

@@ -62,5 +62,5 @@ export function Note({ children }: { children: ReactNode }) {
 export function Done({ text }: { text?: string }) {
   const c = useColors();
   if (!text) return null;
-  return <Text style={{ fontFamily: font.handMedium, fontSize: 17, color: c.green, paddingHorizontal: 20 }}>{text} ✓</Text>;
+  return <Text style={{ fontFamily: font.medium, fontSize: 16, color: c.green, paddingHorizontal: 20 }}>{text}</Text>;
 }

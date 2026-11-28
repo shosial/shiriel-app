@@ -58,10 +58,10 @@ export function ContentItemScreen({ id }: { id: string }) {
       {forClient && item.clientAnswer ? (
         <View style={{ marginHorizontal: 16, backgroundColor: c.cell, borderRadius: 14, padding: 16, gap: 4 }}>
           <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>התשובה של הלקוח</Text>
-          <Text style={{ fontFamily: font.handMedium, fontSize: 18, color: item.clientAnswer === "approved" ? c.green : c.orange }}>
-            {item.clientAnswer === "approved" ? "מאשר ✓" : "צריך תיקון"}
+          <Text style={{ fontFamily: font.medium, fontSize: 16, color: item.clientAnswer === "approved" ? c.green : c.orange }}>
+            {item.clientAnswer === "approved" ? "מאשר" : "צריך תיקון"}
           </Text>
-          {item.fixNote ? <Text style={{ fontFamily: font.hand, fontSize: 16, lineHeight: 24, color: c.label }}>"{item.fixNote}"</Text> : null}
+          {item.fixNote ? <Text style={{ fontFamily: font.regular, fontSize: 15, lineHeight: 24, color: c.label }}>"{item.fixNote}"</Text> : null}
         </View>
       ) : null}
 

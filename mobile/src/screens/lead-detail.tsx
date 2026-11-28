@@ -13,7 +13,7 @@ export function LeadDetail({ id }: { id: string }) {
       {l.note ? (
         <View style={{ marginHorizontal: 16, backgroundColor: c.cell, borderRadius: 14, padding: 18, gap: 6, borderStartWidth: 3, borderStartColor: c.accent }}>
           <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>הפתק שלי</Text>
-          <Text style={{ fontFamily: font.hand, fontSize: 18, lineHeight: 28, color: c.label, writingDirection: "rtl" }}>{l.note}</Text>
+          <Text style={{ fontFamily: font.regular, fontSize: 16, lineHeight: 24, color: c.label, writingDirection: "rtl" }}>{l.note}</Text>
         </View>
       ) : null}
       <Section header="פרטים">

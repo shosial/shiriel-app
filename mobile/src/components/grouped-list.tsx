@@ -35,7 +35,7 @@ type RowProps = {
   md?: string;
   iconBg?: any;
   tone?: Tone;
-  // handwritten: the title (and the value) in the handwriting font, and an optional handwritten note under it
+  // a person (lead, client, call): the name in medium weight, a smaller status value, and an optional note under it
   hand?: boolean;
   note?: string;
   href?: Href;
@@ -54,11 +54,11 @@ export function Row({ title, subtitle, value, valueColor, sf, md, iconBg, hand, 
         </View>
       ) : null}
       <View style={{ flex: 1, gap: 2 }}>
-        <Text style={[type.body as any, { color: c.label, writingDirection: "rtl" }, hand && { fontFamily: font.handMedium, fontSize: 19, lineHeight: 26 }]} numberOfLines={3}>{title}</Text>
+        <Text style={[type.body as any, { color: c.label, writingDirection: "rtl" }, hand && { fontFamily: font.medium, fontSize: 17, lineHeight: 23 }]} numberOfLines={3}>{title}</Text>
         {subtitle ? <Text style={[type.subhead as any, { color: c.secondaryLabel, writingDirection: "rtl" }]} numberOfLines={2}>{subtitle}</Text> : null}
-        {note ? <Text style={{ fontFamily: font.hand, fontSize: 15, lineHeight: 22, color: c.accent, writingDirection: "rtl" }} numberOfLines={2}>{note}</Text> : null}
+        {note ? <Text style={{ fontFamily: font.regular, fontSize: 14, lineHeight: 20, color: c.accent, writingDirection: "rtl" }} numberOfLines={2}>{note}</Text> : null}
       </View>
-      {value ? <Text selectable style={[type.body as any, { color: valueColor ?? c.secondaryLabel, fontVariant: ["tabular-nums"], writingDirection: "rtl" }, hand && { fontFamily: font.handMedium, fontSize: 16 }]}>{value}</Text> : null}
+      {value ? <Text selectable style={[type.body as any, { color: valueColor ?? c.secondaryLabel, fontVariant: ["tabular-nums"], writingDirection: "rtl" }, hand && { fontFamily: font.medium, fontSize: 15 }]}>{value}</Text> : null}
       {accessory}
       {pressable ? <Icon sf="chevron.forward" md="chevron_left" size={14} color={c.tertiaryLabel} weight="semibold" /> : null}
     </View>

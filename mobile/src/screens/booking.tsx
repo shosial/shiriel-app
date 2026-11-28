@@ -50,7 +50,7 @@ export function Booking() {
         </>
       ) : booked ? (
         <View style={{ marginHorizontal: 16, backgroundColor: c.cell, borderRadius: 14, padding: 20, gap: 10 }}>
-          <Text style={{ fontFamily: font.handMedium, fontSize: 22, color: c.green }}>נקבע ✓</Text>
+          <Text style={{ fontFamily: font.medium, fontSize: 18, color: c.green }}>נקבע</Text>
           <Text style={[type.body as any, { color: c.label }]}>יום שלישי 17.11, {slot}, שיחת היכרות של 30 דקות עם שיריאל.</Text>
           <View style={{ flexDirection: "row", gap: 10, flexWrap: "wrap" }}>
             <Button outline title="הוספה ליומן" />

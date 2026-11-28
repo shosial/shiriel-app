@@ -145,7 +145,7 @@ export const contracts = [
   { id: "k4", client: "רוני שמש", kind: "ניהול קמפיינים ממומנים", status: "draft" as ContractStatus, date: "16.11" },
   { id: "k3", client: "דנה (צלמת)", kind: "הסכם עם ספק: צילום", status: "draft" as ContractStatus, date: "16.11", supplier: true },
 ];
-export const contractStatusLabel: Record<ContractStatus, string> = { draft: "טיוטה", sent: "נשלח, מחכה לחתימה", signed: "נחתם ✓" };
+export const contractStatusLabel: Record<ContractStatus, string> = { draft: "טיוטה", sent: "נשלח, מחכה לחתימה", signed: "נחתם" };
 export const contractClauses = [
   "השירות: ניהול עמוד האינסטגרם והפייסבוק של {שם העסק}, כולל 12 פוסטים ו-8 רילס בחודש.",
   "התמורה: {מחיר} ₪ לחודש בתוספת מע\"מ, בתשלום עד ה-5 בכל חודש.",
@@ -201,7 +201,7 @@ export const campaignLeads = {
   recent: [
     { id: "x1", name: "ליד מ-16.11, 20:41", source: "פייסבוק · מבצע סוף עונה", status: "חדש" },
     { id: "x2", name: "ליד מ-16.11, 18:02", source: "אינסטגרם · טיפול שנתי", status: "חזרו אליו" },
-    { id: "x3", name: "ליד מ-15.11, 11:15", source: "גוגל · טופס באתר", status: "קנה ✓" },
+    { id: "x3", name: "ליד מ-15.11, 11:15", source: "גוגל · טופס באתר", status: "קנה" },
   ],
 };
 export const fixes = [
