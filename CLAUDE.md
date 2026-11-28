@@ -5,7 +5,7 @@ built on the "recruitment app" of the academy (shosial/recruitment-app, which st
 Users get access after paying (Morning payment page → email added to the allowed list), then log in with email + one-time code.
 
 ## Must keep
-- Hebrew, RTL, Israel time (Asia/Jerusalem), week = Sunday to Saturday. UI text addresses the user in the feminine form, simple and conversational.
+- Hebrew, RTL, Israel time (Asia/Jerusalem), week = Sunday to Saturday. UI text uses gender-neutral Hebrew that fits women and men (decided 28.11.2026, replaces the feminine form), simple and conversational.
 - Split by area from day one: one routes file per area in `src/routes/`, one schema file per area in `src/db/schema/`
   (`999-lockdown.sql` stays last), one front-end module per area in `public/js/`. Never grow one giant file.
 - Security from day one: `/api` closed by default (`src/http/security.js`), cross-site writes get 403,
