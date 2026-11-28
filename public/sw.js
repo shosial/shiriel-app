@@ -1,7 +1,7 @@
 // Service worker: keeps the app shell on the phone so it opens fast and works without a connection.
 // Never caches /api or any personal data: those always come from the server.
 // Raise VERSION whenever a file in SHELL changes, so phones pick up the new version.
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = `shell-${VERSION}`;
 const SHELL = [
   "/", "/app.css", "/app.js", "/logo.png", "/manifest.webmanifest",
