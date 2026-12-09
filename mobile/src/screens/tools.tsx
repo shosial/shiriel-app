@@ -4,6 +4,8 @@ import { Section, Row } from "@/components/grouped-list";
 export function Tools() {
   return (
     <Section header="כל הכלים">
+      <Row title="סטודיו תוכן" subtitle="מדברים כמה דקות, מקבלים תכנים בסגנון שלך" sf="mic" md="mic" tone="blush" href="/studio" />
+      <Row title="הסגנון שלי" subtitle="הקול של העסק שלך ושל כל לקוח" sf="textformat" md="text_fields" tone="sand" href="/style" />
       <Row title="יומן ושיחות שקבעתי" sf="calendar" md="calendar_month" tone="sage" href="/calendar" />
       <Row title="חוזים, הצעות מחיר וחתימות" sf="signature" md="draw" tone="blush" href="/contracts" />
       <Row title="קישור לקביעת פגישות" sf="link" md="link" tone="lavender" href="/booking" />

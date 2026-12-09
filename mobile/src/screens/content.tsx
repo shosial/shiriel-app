@@ -10,6 +10,7 @@ import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";
 import { Segmented } from "@/components/segmented";
 import { Progress } from "@/components/progress";
+import { ActionCard } from "@/screens/studio/parts";
 import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
 import { client, clientContent, content, contentWeek, myCampaign, shekel, stageLabel, type ContentItem, type ContentStage } from "@/data/demo";
@@ -144,6 +145,8 @@ export function Content({ forClient }: { forClient?: boolean }) {
   const router = useRouter();
   return (
     <Screen back={forClient} title={forClient ? client.name : "התוכן שלי"} subtitle={forClient ? `${client.business} · נובמבר` : "ניהול הסושיאל של העסק שלך, בדיוק כמו של לקוחה."}>
+      <ActionCard hero title={forClient ? "תוכן ליואב, בסגנון שלו" : "סטודיו תוכן"} sub={forClient ? "שיחה קצרה איתו או עלייך, והסטודיו כותב בקול של העסק שלו" : "מדברים 5 דקות, יוצאים עם ריל, קרוסלה, סטורי ופוסט"}
+        sf="mic" md="mic" onPress={() => router.push("/studio")} />
       <Segmented<View4> value={view} onChange={setView}
         options={[{ key: "board", label: "לוח" }, { key: "gantt", label: "גאנט" }, { key: "feed", label: "פיד" }, { key: "track", label: forClient ? "עוד" : "מעקב" }]} />
       {forClient && view === "feed" ? <ShareWithClient /> : null}

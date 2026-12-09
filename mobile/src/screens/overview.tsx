@@ -1,5 +1,5 @@
 // "היום שלי": the home screen, laid out like a page from the brand, not like a dashboard.
-// The logo and the date on top, a big greeting, then the one next step in a soft terracotta card.
+// The Si mark and the app name ("Si שיווק חכם") and the date on top, a big greeting, then the one next step in a soft terracotta card.
 // Below: today's steps as a numbered list (01-05), tomorrow, the goal in big numbers, the month, and the rest.
 import { useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
@@ -40,8 +40,13 @@ function Masthead() {
   return (
     <View style={{ paddingHorizontal: 20, gap: 18 }}>
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-        <Image source={dark ? require("../../assets/brand/wordmark-white.png") : require("../../assets/brand/wordmark-black.png")}
-          style={{ width: 150, height: 20.5 }} contentFit="contain" accessibilityLabel="Shiriel Turgeman" />
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }} accessible accessibilityLabel="Si שיווק חכם">
+          <Image source={require("../../assets/brand/si-mark.png")}
+            style={{ width: 34, height: 34, borderRadius: 9, borderWidth: dark ? 1 : 0, borderColor: c.separator }} contentFit="contain" />
+          <Text style={{ fontFamily: font.bold, fontSize: 17, color: c.label }}>
+            <Text style={{ fontFamily: font.numMedium }}>Si</Text> שיווק חכם
+          </Text>
+        </View>
         <Text style={[type.eyebrow as any, { color: c.secondaryLabel }]}>16.11.26</Text>
       </View>
       <View style={{ gap: 6 }}>
