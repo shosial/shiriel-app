@@ -13,6 +13,9 @@ export type Item = {
 };
 
 export const items: Item[] = [
+  // the first lesson that is a real video (src/content/media), first in "continue" and in the library
+  { id: "i0", kind: "course", title: "שיחת היכרות שהופכת ללקוח", line: "סרטון חדש: איך מנהלים שיחת היכרות בלי לשכנע, ואיך אומרים מחיר בביטחון", minutes: 2, level: "מתחילים", plan: "base",
+    cover: require("../../assets/lessons/sales-1/cover.jpg"), lessonId: "sales-1", progress: 0, updated: "14.12.26" },
   { id: "i1", kind: "course", title: "ההודעה הראשונה שפותחת שיחה", line: "איך כותבים לעסק שלא מכיר אותך, בלי להישמע כמו ספאם", minutes: 8, level: "מתחילים", plan: "base",
     cover: require("../../assets/covers/first-message.jpg"), lessonId: "l8", progress: 0.55, updated: "26.11.26" },
   { id: "i2", kind: "guide", title: "מה עונים כשמבקשים מחיר", line: "שלוש תשובות שמחזירות את השיחה לערך, לא למחיר", minutes: 7, level: "מתחילים", plan: "base",

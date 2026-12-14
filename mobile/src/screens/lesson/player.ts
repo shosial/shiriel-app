@@ -11,7 +11,7 @@ export type Form = "video" | "audio" | "quiz";
 // A lesson is complete only with both: the quiz is in addition to the lesson, not instead of it.
 type State = { lessonId: string; chapter: number; part: number; playing: boolean; speed: number; form: Form; drive: boolean; touched: boolean; heard: string[]; quizzed: string[] };
 
-let state: State = { lessonId: "l8", chapter: 2, part: 0.4, playing: false, speed: 1, form: "video", drive: false, touched: false, heard: [], quizzed: [] };
+let state: State = { lessonId: "sales-1", chapter: 0, part: 0, playing: false, speed: 1, form: "video", drive: false, touched: false, heard: [], quizzed: [] };
 const listeners = new Set<() => void>();
 let timer: ReturnType<typeof setInterval> | undefined;
 
