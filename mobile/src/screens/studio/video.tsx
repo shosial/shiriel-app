@@ -26,7 +26,7 @@ function Preview({ caption, styleId, playing, onPlay, position }: { caption: str
   const yellow = styleId === "yoav";
   const place = yellow || position === "top" ? { top: 48 } : position === "middle" ? { top: "45%" as const } : { bottom: 70 };
   return (
-    <View style={{ alignSelf: "center", width: 220, aspectRatio: 9 / 16, borderRadius: 22, borderCurve: "continuous", overflow: "hidden", backgroundColor: "#2f2721" }}>
+    <View style={{ alignSelf: "center", width: 220, aspectRatio: 9 / 16, borderRadius: 14, borderCurve: "continuous", overflow: "hidden", backgroundColor: "#2f2721" }}>
       <View style={{ position: "absolute", bottom: 0, alignSelf: "center", width: 150, height: 210, borderTopLeftRadius: 75, borderTopRightRadius: 75, backgroundColor: "#6b5444" }} />
       <View style={{ position: "absolute", bottom: 175, alignSelf: "center", width: 86, height: 86, borderRadius: 43, backgroundColor: "#a5694f" }} />
       <View style={{ position: "absolute", left: 12, right: 12, alignItems: "center", ...place }}>
@@ -66,7 +66,7 @@ export function VideoEditor({ id }: { id: string }) {
       <View style={{ alignItems: "center" }}><Match value={prof.match} small /></View>
 
       <View style={{ gap: 8 }}>
-        <Text style={[type.headline as any, { color: c.label, fontFamily: font.black, fontSize: 19, paddingHorizontal: 20 }]}>3 גרסאות מאותה שיחה</Text>
+        <Text style={[type.headline as any, { color: c.label, fontFamily: font.display, fontSize: 21, paddingHorizontal: 20 }]}>3 גרסאות מאותה שיחה</Text>
         <Segmented value={version} onChange={setVersion} options={videoVersions.map(x => ({ key: x.id, label: `${x.label} · ${x.length}` }))} />
         <Text style={[type.footnote as any, { color: c.secondaryLabel, paddingHorizontal: 20 }]}>{v.note}</Text>
       </View>
@@ -80,12 +80,12 @@ export function VideoEditor({ id }: { id: string }) {
 
       {tab === "words" && (
         <>
-          <View style={{ marginHorizontal: 16, backgroundColor: c.cell, borderRadius: 14, padding: 16, flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
+          <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 14, padding: 16, flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
             {transcript.map((w, i) => {
               const off = cut.has(i);
               return (
                 <Press key={i} onPress={() => toggle(i)} label={off ? `להחזיר "${w.w}"` : `לחתוך "${w.w}"`}>
-                  <Text style={{ fontFamily: w.filler ? font.medium : font.regular, fontSize: 18, lineHeight: 28, color: off ? c.tertiaryLabel : c.label, textDecorationLine: off ? "line-through" : "none", backgroundColor: off ? c.fill : "transparent", borderRadius: 4, paddingHorizontal: 2 }}>{w.w}</Text>
+                  <Text style={{ fontFamily: w.filler ? font.medium : font.regular, fontSize: 18, lineHeight: 28, color: off ? c.tertiaryLabel : c.label, textDecorationLine: off ? "line-through" : "none", backgroundColor: off ? c.fill : "transparent", borderRadius: 14, paddingHorizontal: 2 }}>{w.w}</Text>
                 </Press>
               );
             })}

@@ -33,18 +33,18 @@ export function StudioHome() {
 
   return (
     <Screen back title="סטודיו תוכן" subtitle="מדברים כמה דקות, יוצאים עם תוכן לשבוע. במילים שלך, בסגנון שלך.">
-      <View style={{ marginHorizontal: 16, backgroundColor: c.hero, borderRadius: 24, borderCurve: "continuous", padding: 22, gap: 14 }}>
+      <View style={{ marginHorizontal: 20, backgroundColor: c.soft, borderRadius: 14, borderCurve: "continuous", padding: 22, gap: 14 }}>
         <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>איך זה עובד</Text>
         {[["01", "מדברים 3 עד 7 דקות. הסטודיו שואל, עונים במילים שלך."], ["02", "מקבלים ריל, קרוסלה, סטורי ופוסט מהשיחה."], ["03", "מתקנים בצ'אט או ביד, והכל נכתב בסגנון שלך."], ["04", "שולחים ללוח התוכן, לגאנט או ללקוח לאישור."]].map(([n, t]) => (
           <View key={n} style={{ flexDirection: "row", gap: 14 }}>
             <Text style={{ fontFamily: font.numMedium, fontSize: 15, lineHeight: 23, color: c.accent, width: 22 }}>{n}</Text>
-            <Text style={[type.body as any, { color: c.onHero, flex: 1 }]}>{t}</Text>
+            <Text style={[type.body as any, { color: c.onSoft, flex: 1 }]}>{t}</Text>
           </View>
         ))}
       </View>
 
       <View style={{ gap: 10 }}>
-        <Text style={[type.headline as any, { color: c.label, fontFamily: font.black, fontSize: 19, paddingHorizontal: 20 }]}>איך מדברים היום?</Text>
+        <Text style={[type.headline as any, { color: c.label, fontFamily: font.display, fontSize: 21, paddingHorizontal: 20 }]}>איך מדברים היום?</Text>
         <Segmented<TalkMode> value={mode} onChange={setMode} options={[{ key: "voice", label: "קול בלבד" }, { key: "video", label: "עם פנים" }, { key: "text", label: "בכתיבה" }]} />
         <Text style={[type.footnote as any, { color: c.secondaryLabel, paddingHorizontal: 20 }]}>{modeNote[mode]}</Text>
       </View>
@@ -53,7 +53,7 @@ export function StudioHome() {
         {flows.map(f => <Row key={f.id} title={f.title} subtitle={`${f.sub} · כ-${f.minutes} דקות`} sf={f.sf} md={f.md} onPress={() => start(f.title)} />)}
       </Section>
 
-      <View style={{ marginHorizontal: 16, backgroundColor: c.cell, borderRadius: 20, borderCurve: "continuous", padding: 18, gap: 12, boxShadow: c.shadow }}>
+      <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 14, borderCurve: "continuous", padding: 18, gap: 12, boxShadow: c.shadow }}>
         <Text style={[type.headline as any, { color: c.label }]}>אין רעיון? גלגל נושאים</Text>
         <Text style={{ fontFamily: font.bold, fontSize: 22, lineHeight: 30, color: topic ? c.label : c.tertiaryLabel, writingDirection: "rtl" }}>{topic ?? "לוחצים, ומקבלים נושא לשיחה"}</Text>
         <Buttons>

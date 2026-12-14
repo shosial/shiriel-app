@@ -6,7 +6,7 @@ import { type } from "@/theme/type";
 
 export const soonTitles: Record<string, string> = {
   calendar: "יומן", contracts: "חוזים והצעות מחיר", quotes: "הצעות מחיר", booking: "קביעת פגישות",
-  clients: "ניהול לקוחות", campaigns: "ניתוח קמפיינים", invoices: "חשבוניות", settings: "הגדרות",
+  clients: "ניהול לקוחות", campaigns: "ניתוח קמפיינים", invoices: "חשבוניות", settings: "הגדרות", community: "הקהילה",
 };
 
 export function Soon({ slug, title }: { slug: string; title?: string }) {

@@ -49,7 +49,7 @@ function Boosts() {
   const pct = boosts.spent / boosts.budget;
   return (
     <Screen back title="בוסטים" subtitle={`${client.name} · נובמבר`}>
-      <View style={{ marginHorizontal: 16, backgroundColor: c.cell, borderRadius: 14, padding: 16, gap: 10 }}>
+      <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 14, padding: 16, gap: 10 }}>
         <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
           <Text style={[type.headline as any, { color: c.label }]}>תקציב חודשי</Text>
           <Text style={{ fontFamily: font.num, color: c.label }}>{shekel(boosts.spent)} / {shekel(boosts.budget)}</Text>
@@ -82,7 +82,7 @@ function Campaigns() {
       <Section><Row title={r.file} subtitle="הועלה היום" sf="doc" md="description" value="נקרא" valueColor={c.green} /></Section>
       <Bigs>{r.metrics.map(m => <Big key={m.label} value={m.value} label={m.label} sub={m.change} />)}</Bigs>
       <View style={{ paddingHorizontal: 20, gap: 8 }}>
-        <Text style={[type.headline as any, { color: c.label, fontFamily: font.black, fontSize: 19 }]}>השורה התחתונה</Text>
+        <Text style={[type.headline as any, { color: c.label, fontFamily: font.display, fontSize: 21 }]}>השורה התחתונה</Text>
         <Text style={[type.body as any, { color: c.label }]}>{r.bottomLine}</Text>
       </View>
       <Section header="מה עבד">{r.worked.map(t => <Row key={t} title={t} sf="checkmark" md="check" />)}</Section>
@@ -99,7 +99,7 @@ function Leads() {
   const [done, setDone] = useState<string>();
   return (
     <Screen back title="לידים מהקמפיינים" subtitle={`${client.name} · נובמבר`}>
-      <View style={{ marginHorizontal: 16, backgroundColor: c.cell, borderRadius: 14, padding: 16, gap: 8 }}>
+      <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 14, padding: 16, gap: 8 }}>
         <Text style={[type.headline as any, { color: c.label }]}>קישור קליטה</Text>
         <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>מחברים אותו לטופס של פייסבוק, גוגל, Zapier, Make, אלמנטור או לבוט בוואטסאפ, וכל ליד נכנס לכאן לבד.</Text>
         <Text selectable style={{ fontFamily: font.num, fontSize: 14, color: c.label, writingDirection: "ltr", textAlign: "right" }}>{l.link}</Text>

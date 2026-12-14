@@ -12,7 +12,7 @@ export function Leads() {
   const [filter, setFilter] = useState<Filter>("open");
   const shown = leads.filter(l => filter === "all" || (filter === "clients" ? l.status === "closed" : !["closed", "lost"].includes(l.status)));
   return (
-    <Screen title="לידים ולקוחות">
+    <Screen back title="לידים ולקוחות">
       <Segmented<Filter> value={filter} onChange={setFilter}
         options={[{ key: "open", label: "בתהליך" }, { key: "clients", label: "לקוחות" }, { key: "all", label: "הכול" }]} />
       <Section header={filter === "clients" ? "תשלום לחודש נובמבר" : undefined}>

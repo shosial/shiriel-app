@@ -1,6 +1,6 @@
 // Small pieces shared by the studio screens: a chip, a chat bubble, a style-match badge and a 1-5 scale.
 import type { ReactNode } from "react";
-import { Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { Press } from "@/components/press";
 import { Icon } from "@/components/icon";
 import { useColors } from "@/theme/colors";
@@ -9,7 +9,7 @@ import { font, type } from "@/theme/type";
 export function Chip({ label, on, onPress, strike }: { label: string; on?: boolean; onPress?: () => void; strike?: boolean }) {
   const c = useColors();
   const body = (
-    <View style={{ borderRadius: 999, paddingHorizontal: 12, paddingVertical: 7, backgroundColor: on ? c.tint : c.cell, borderWidth: 1, borderColor: on ? c.tint : c.separator }}>
+    <View style={{ borderRadius: 14, paddingHorizontal: 12, paddingVertical: 7, backgroundColor: on ? c.tint : c.cell, borderWidth: 1, borderColor: on ? c.tint : c.separator }}>
       <Text style={{ fontFamily: font.medium, fontSize: 14, color: on ? c.onTint : c.label, textDecorationLine: strike ? "line-through" : "none" }}>{label}</Text>
     </View>
   );
@@ -24,7 +24,7 @@ export function Chips({ children }: { children: ReactNode }) {
 export function Bubble({ mine, text, note }: { mine?: boolean; text: string; note?: string }) {
   const c = useColors();
   return (
-    <View style={{ alignSelf: mine ? "flex-end" : "flex-start", maxWidth: "84%", backgroundColor: mine ? c.cell : c.hero, borderRadius: 16, borderCurve: "continuous", paddingHorizontal: 14, paddingVertical: 10, gap: 4, boxShadow: mine ? c.shadow : undefined }}>
+    <View style={{ alignSelf: mine ? "flex-end" : "flex-start", maxWidth: "84%", backgroundColor: mine ? c.cell : c.soft, borderRadius: 10, borderCurve: "continuous", paddingHorizontal: 14, paddingVertical: 10, gap: 4, boxShadow: mine ? c.shadow : undefined }}>
       <Text selectable style={[type.body as any, { color: c.label, writingDirection: "rtl" }]}>{text}</Text>
       {note ? <Text style={[type.caption as any, { color: c.secondaryLabel }]}>{note}</Text> : null}
     </View>
@@ -35,7 +35,7 @@ export function Bubble({ mine, text, note }: { mine?: boolean; text: string; not
 export function Match({ value, small }: { value: number; small?: boolean }) {
   const c = useColors();
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: c.blush, borderRadius: 999, paddingHorizontal: small ? 8 : 10, paddingVertical: small ? 3 : 5, alignSelf: "flex-start" }}>
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: c.blush, borderRadius: 14, paddingHorizontal: small ? 8 : 10, paddingVertical: small ? 3 : 5, alignSelf: "flex-start" }}>
       <Text style={{ fontFamily: font.numMedium, fontSize: small ? 12 : 13, color: c.blushInk }}>{value}%</Text>
       <Text style={{ fontFamily: font.medium, fontSize: small ? 12 : 13, color: c.blushInk }}>בסגנון</Text>
     </View>
@@ -55,7 +55,7 @@ export function ScaleRow({ from, to, value, onChange }: { from: string; to: stri
         {[1, 2, 3, 4, 5].map(n => (
           <Press key={n} onPress={() => onChange?.(n)} label={`${from} ${n} מתוך 5 ${to}`} style={{ flex: 1 }}>
             <View style={{ height: 22, justifyContent: "center", alignItems: "center" }}>
-              <View style={{ position: "absolute", left: 0, right: 0, height: 4, borderRadius: 2, backgroundColor: c.fill }} />
+              <View style={{ position: "absolute", left: 0, right: 0, height: 4, borderRadius: 12, backgroundColor: c.fill }} />
               {n === value ? <View style={{ width: 20, height: 20, borderRadius: 10, backgroundColor: c.accent, borderWidth: 3, borderColor: c.cell }} /> : null}
             </View>
           </Press>
@@ -65,12 +65,12 @@ export function ScaleRow({ from, to, value, onChange }: { from: string; to: stri
   );
 }
 
-// A wide action card: icon, title, one line, arrow.
+// A wide action line between rules: icon, title, one line, arrow.
 export function ActionCard({ title, sub, sf, md, onPress, hero }: { title: string; sub: string; sf: string; md: string; onPress: () => void; hero?: boolean }) {
   const c = useColors();
   return (
-    <Press onPress={onPress} label={title} style={{ marginHorizontal: 16 }}>
-      <View style={{ backgroundColor: hero ? c.hero : c.cell, borderRadius: 20, borderCurve: "continuous", padding: 18, flexDirection: "row", alignItems: "center", gap: 14, boxShadow: hero ? undefined : c.shadow }}>
+    <Press onPress={onPress} label={title} style={{ marginHorizontal: 20 }}>
+      <View style={{ borderTopWidth: hero ? 1.5 : StyleSheet.hairlineWidth, borderTopColor: hero ? c.label : c.separator, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: c.separator, paddingVertical: 16, flexDirection: "row", alignItems: "center", gap: 14 }}>
         <Icon sf={sf} md={md} size={24} color={hero ? c.accent : c.label} />
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={[type.headline as any, { color: c.label }]}>{title}</Text>

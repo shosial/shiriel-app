@@ -36,7 +36,7 @@ export function Talk() {
     <Screen back title={flow ?? talk.flow} subtitle={mode === "video" ? "מצלמים תוך כדי. אפשר להסתכל על השאלה ולא על המצלמה." : mode === "text" ? "כותבים כמו בוואטסאפ. לא צריך לנסח יפה." : "רק קול. אין מצלמה, אין עריכה, רק לדבר."}>
       <View style={{ paddingHorizontal: 20, flexDirection: "row", alignItems: "center", gap: 10 }}>
         <View style={{ flex: 1, flexDirection: "row", gap: 4 }}>
-          {talk.turns.map((_, i) => <View key={i} style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: i < answered ? c.accent : c.fill }} />)}
+          {talk.turns.map((_, i) => <View key={i} style={{ flex: 1, height: 4, borderRadius: 12, backgroundColor: i < answered ? c.accent : c.fill }} />)}
         </View>
         <Text style={{ fontFamily: font.num, fontSize: 13, color: c.secondaryLabel }}>{two(Math.min(answered + 1, total))} / {two(total)}</Text>
       </View>
@@ -52,7 +52,7 @@ export function Talk() {
 
       {!finished ? (
         mode === "text" ? (
-          <View style={{ marginHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 8, backgroundColor: c.cell, borderRadius: 22, paddingStart: 16, paddingEnd: 6, paddingVertical: 6 }}>
+          <View style={{ marginHorizontal: 20, flexDirection: "row", alignItems: "center", gap: 8, backgroundColor: c.cell, borderRadius: 14, paddingStart: 16, paddingEnd: 6, paddingVertical: 6 }}>
             <TextInput placeholder="לכתוב תשובה" placeholderTextColor={c.tertiaryLabel} onSubmitEditing={answer} accessibilityLabel="תשובה"
               style={{ flex: 1, fontSize: 17, color: c.label, textAlign: "right", paddingVertical: 6, fontFamily: font.regular }} />
             <Press onPress={answer} label="שליחה">
@@ -73,9 +73,9 @@ export function Talk() {
         )
       ) : (
         <View style={{ gap: 12 }}>
-          <View style={{ marginHorizontal: 16, backgroundColor: c.hero, borderRadius: 20, padding: 18, gap: 6 }}>
-            <Text style={[type.headline as any, { color: c.onHero }]}>{making ? "כותבים לך את התכנים…" : "איזה סיפור. יש פה חומר לשבוע שלם."}</Text>
-            <Text style={[type.subhead as any, { color: c.onHero, opacity: 0.7 }]}>{making ? "ריל, קרוסלה, סטורי ופוסט, בסגנון של \"העסק שלי\"." : `${talk.duration} דקות, 5 תשובות. אפשר לסגור את האפליקציה, נשלח התראה כשמוכן.`}</Text>
+          <View style={{ marginHorizontal: 20, backgroundColor: c.soft, borderRadius: 14, padding: 18, gap: 6 }}>
+            <Text style={[type.headline as any, { color: c.onSoft }]}>{making ? "כותבים לך את התכנים…" : "איזה סיפור. יש פה חומר לשבוע שלם."}</Text>
+            <Text style={[type.subhead as any, { color: c.onSoft, opacity: 0.7 }]}>{making ? "ריל, קרוסלה, סטורי ופוסט, בסגנון של \"העסק שלי\"." : `${talk.duration} דקות, 5 תשובות. אפשר לסגור את האפליקציה, נשלח התראה כשמוכן.`}</Text>
           </View>
           {!making ? (
             <Buttons>

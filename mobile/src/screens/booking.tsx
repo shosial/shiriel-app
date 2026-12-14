@@ -22,7 +22,7 @@ export function Booking() {
       <Segmented<"settings" | "client"> value={view} onChange={setView} options={[{ key: "settings", label: "ההגדרות שלי" }, { key: "client", label: "מה הלקוח רואה" }]} />
       {view === "settings" ? (
         <>
-          <View style={{ marginHorizontal: 16, backgroundColor: c.cell, borderRadius: 14, padding: 16, gap: 10 }}>
+          <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 14, padding: 16, gap: 10 }}>
             <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>הקישור שלך</Text>
             <Text selectable style={{ fontFamily: font.num, fontSize: 15, color: c.label, writingDirection: "ltr", textAlign: "right" }}>{booking.link}</Text>
             <View style={{ flexDirection: "row", gap: 10 }}>
@@ -49,7 +49,7 @@ export function Booking() {
           </Section>
         </>
       ) : booked ? (
-        <View style={{ marginHorizontal: 16, backgroundColor: c.cell, borderRadius: 14, padding: 20, gap: 10 }}>
+        <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 14, padding: 20, gap: 10 }}>
           <Text style={{ fontFamily: font.medium, fontSize: 18, color: c.green }}>נקבע</Text>
           <Text style={[type.body as any, { color: c.label }]}>יום שלישי 17.11, {slot}, שיחת היכרות של 30 דקות עם שיריאל.</Text>
           <View style={{ flexDirection: "row", gap: 10, flexWrap: "wrap" }}>

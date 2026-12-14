@@ -1,5 +1,5 @@
-// A warm card: white on the cream background, rounded, soft shadow. Cards enter with a short fade-up,
-// staggered by their order, so the screen settles in instead of popping.
+// A white card with soft corners and a faint outline (style 2 "airy and soft", 14.12.2026).
+// It enters with a short fade-up, staggered by its order, so the screen settles in instead of popping.
 import type { ReactNode } from "react";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { useColors } from "@/theme/colors";
@@ -8,7 +8,7 @@ export function Card({ children, order = 0, bg, style }: { children: ReactNode; 
   const c = useColors();
   return (
     <Animated.View entering={FadeInDown.duration(380).delay(order * 60)}
-      style={[{ marginHorizontal: 16, backgroundColor: bg ?? c.cell, borderRadius: 20, borderCurve: "continuous", padding: 18, gap: 12, boxShadow: c.shadow }, style]}>
+      style={[{ marginHorizontal: 20, padding: 18, gap: 12, borderRadius: 18, borderCurve: "continuous", backgroundColor: bg ?? c.cell, borderWidth: bg ? 0 : 1, borderColor: c.separator }, style]}>
       {children}
     </Animated.View>
   );

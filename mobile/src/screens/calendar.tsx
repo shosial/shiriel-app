@@ -18,7 +18,7 @@ export function Calendar() {
     <Screen back title="יומן" subtitle="השיחות והפגישות שלך. תזכורת בוואטסאפ יום לפני וחצי שעה לפני.">
       {days.map(d => (
         <View key={d} style={{ gap: 4 }}>
-          <Text style={[type.headline as any, { color: c.label, fontFamily: font.black, fontSize: 19, paddingHorizontal: 20 }]}>{d}</Text>
+          <Text style={[type.headline as any, { color: c.label, fontFamily: font.display, fontSize: 21, paddingHorizontal: 20 }]}>{d}</Text>
           <View style={{ paddingHorizontal: 20 }}>
             {meetings.filter(m => m.day === d).map((m, i) => (
               <View key={m.id} style={{ flexDirection: "row", gap: 16, paddingVertical: 12, borderTopWidth: i ? StyleSheet.hairlineWidth : 0, borderTopColor: c.separator }}>

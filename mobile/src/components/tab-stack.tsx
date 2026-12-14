@@ -18,7 +18,7 @@ export function TabStack({ root, title, bare }: { root: string; title: string; b
         headerLargeTitleShadowVisible: false,
         headerLargeStyle: { backgroundColor: "transparent" },
         headerTitleStyle: { color: c.label, fontFamily: font.bold },
-        headerLargeTitleStyle: { color: c.label, fontFamily: font.black },
+        headerLargeTitleStyle: { color: c.label, fontFamily: font.display },
         headerTintColor: c.tint,
         headerBlurEffect: "systemMaterial",
         headerBackButtonDisplayMode: "minimal",

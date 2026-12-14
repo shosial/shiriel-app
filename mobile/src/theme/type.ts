@@ -1,30 +1,37 @@
-// Type, from the brand: Heebo for Hebrew (heavy for headlines, like TURGEMAN in the logo) and
-// Poppins for numbers, dates and Latin labels (the logo's own typeface). Sizes follow Apple's text styles.
-// The font files are in assets/fonts and load in app/_layout.tsx.
+// Type. 14.12.2026 Shiriel chose style 2 "airy and soft": one Hebrew sans, Assistant, for everything
+// (headlines extra bold, text regular), Poppins only for small Latin labels and times.
+// Sizes follow Apple's text styles. The files are in assets/fonts and load in app/_layout.tsx.
 export const font = {
-  regular: "Heebo-400",
-  medium: "Heebo-500",
-  bold: "Heebo-700",
-  black: "Heebo-800",
+  regular: "Assistant-400",
+  medium: "Assistant-600",
+  bold: "Assistant-700",
+  black: "Assistant-800",
+  // headlines
+  display: "Assistant-800",
+  displayBold: "Assistant-800",
   num: "Poppins-400",
-  numLight: "Poppins-300",
+  // big numerals (streak, income, 01-05)
+  numLight: "Assistant-700",
   numMedium: "Poppins-500",
 } as const;
 
 export const fontFiles = {
-  "Heebo-400": require("../../assets/fonts/Heebo_400Regular.ttf"),
-  "Heebo-500": require("../../assets/fonts/Heebo_500Medium.ttf"),
-  "Heebo-700": require("../../assets/fonts/Heebo_700Bold.ttf"),
-  "Heebo-800": require("../../assets/fonts/Heebo_800ExtraBold.ttf"),
+  "Assistant-300": require("../../assets/fonts/Assistant_300.ttf"),
+  "Assistant-400": require("../../assets/fonts/Assistant_400.ttf"),
+  "Assistant-600": require("../../assets/fonts/Assistant_600.ttf"),
+  "Assistant-700": require("../../assets/fonts/Assistant_700.ttf"),
+  "Assistant-800": require("../../assets/fonts/Assistant_800.ttf"),
   "Poppins-300": require("../../assets/fonts/Poppins_300Light.ttf"),
   "Poppins-400": require("../../assets/fonts/Poppins_400Regular.ttf"),
   "Poppins-500": require("../../assets/fonts/Poppins_500Medium.ttf"),
 };
 
 export const type = {
-  largeTitle: { fontSize: 34, lineHeight: 40, fontFamily: font.black },
-  title2: { fontSize: 22, lineHeight: 28, fontFamily: font.bold },
-  title3: { fontSize: 20, lineHeight: 26, fontFamily: font.bold },
+  largeTitle: { fontSize: 32, lineHeight: 38, fontFamily: font.display, letterSpacing: -0.3 },
+  title2: { fontSize: 24, lineHeight: 30, fontFamily: font.display },
+  title3: { fontSize: 21, lineHeight: 27, fontFamily: font.display },
+  // a section heading inside a screen
+  section: { fontSize: 19, lineHeight: 24, fontFamily: font.display },
   headline: { fontSize: 17, lineHeight: 23, fontFamily: font.bold },
   body: { fontSize: 17, lineHeight: 23, fontFamily: font.regular },
   callout: { fontSize: 16, lineHeight: 22, fontFamily: font.regular },

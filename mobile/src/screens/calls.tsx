@@ -6,7 +6,7 @@ import { calls } from "@/data/demo";
 export function Calls() {
   const c = useColors();
   return (
-    <Screen title="שיחות מכירה" subtitle="מעלים הקלטה, ומקבלים ניתוח מלא בפורמט של 8 החלקים.">
+    <Screen back title="שיחות מכירה" subtitle="מעלים הקלטה, ומקבלים ניתוח מלא בפורמט של 8 החלקים.">
       <Section>
         <Row title="העלאת הקלטה חדשה" sf="plus" md="add" href="/upload" />
       </Section>

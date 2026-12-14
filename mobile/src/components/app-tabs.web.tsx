@@ -6,11 +6,11 @@ import { useColors } from "@/theme/colors";
 import { font } from "@/theme/type";
 
 const tabs = [
-  { name: "(home)", href: "/", label: "היום", md: "home" },
-  { name: "(content)", href: "/content", label: "התוכן שלי", md: "grid_view" },
-  { name: "(leads)", href: "/leads", label: "לידים", md: "group" },
-  { name: "(calls)", href: "/calls", label: "שיחות", md: "graphic_eq" },
-  { name: "(learn)", href: "/learn", label: "למידה", md: "school" },
+  { name: "(home)", href: "/", label: "בית", md: "home" },
+  { name: "(library)", href: "/library", label: "ספרייה", md: "local_library" },
+  { name: "(learn)", href: "/learn", label: "המסלול שלי", md: "route" },
+  { name: "(assistant)", href: "/ask", label: "העוזר", md: "forum" },
+  { name: "(business)", href: "/business", label: "העסק שלי", md: "work" },
 ] as const;
 
 type ButtonProps = Omit<TabTriggerSlotProps, "ref"> & { label: string; md: string };

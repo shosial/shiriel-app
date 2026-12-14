@@ -41,9 +41,14 @@ const defs = `<defs>
 
 const tile = `<rect width="100" height="100" fill="url(#tile)"/>`;
 const tileEdge = `<rect x="0.6" y="0.6" width="98.8" height="98.8" rx="22" fill="none" stroke="url(#edge)" stroke-width="1.2"/>`;
-const plate = `<rect x="20" y="20" width="60" height="60" rx="13.5" fill="url(#plate)" filter="url(#drop)"/>
+// the black plate, with a shape carved into it (or none)
+const plateWith = shape => `<rect x="20" y="20" width="60" height="60" rx="13.5" fill="url(#plate)" filter="url(#drop)"/>
   <rect x="20.3" y="20.3" width="59.4" height="59.4" rx="13.2" fill="none" stroke="url(#plateEdge)" stroke-width=".7"/>
-  <g transform="translate(50 50) scale(1.02) translate(-52 -49)">${carve("s", monogram, 4.2, CARVE)}</g>`;
+  ${shape ? `<g transform="translate(50 50) scale(1.02) translate(-52 -49)">${carve("s", shape, 4.2, CARVE)}</g>` : ""}`;
+const plate = plateWith(monogram);
+// the monogram without the sparkle (for the opening animation: the letters first, then the sparkle)
+const letters = (w, col, dx = 0, dy = 0) => `<g transform="translate(${dx} ${dy})" stroke="${col}" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="${S}" stroke-width="${w}"/><path d="M70 49 V64" stroke-width="${w}"/></g>`;
 
 const scaled = (scale, body) => `<g transform="translate(50 50) scale(${scale}) translate(-50 -50)">${body}</g>`;
 const svg = body => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">${defs}${body}</svg>`;
@@ -65,11 +70,16 @@ const out = [
   ["mobile/assets/images/android-icon-background.png", 1024, svg(tile)],
   ["mobile/assets/images/android-icon-foreground.png", 1024, plateOnly(1), true],
   ["mobile/assets/images/splash-icon.png", 1024, plateOnly(1.4), true],
+  // the opening animation (mobile/src/components/intro.tsx): plate, plate + letters, plate + letters + sparkle
+  ["mobile/assets/brand/intro-plate.png", 480, svg(scaled(1.4, plateWith(""))), true],
+  ["mobile/assets/brand/intro-letters.png", 480, svg(scaled(1.4, plateWith(letters))), true],
+  ["mobile/assets/brand/intro-full.png", 480, svg(scaled(1.4, plate)), true],
 ];
 
 const browser = await chromium.launch();
 const page = await browser.newPage();
-for (const [file, size, body, transparent] of out) {
+// ONLY=intro draws just the files whose name has that word
+for (const [file, size, body, transparent] of out.filter(o => !process.env.ONLY || o[0].includes(process.env.ONLY))) {
   await page.setViewportSize({ width: size, height: size });
   await page.setContent(`<!doctype html><html><body style="margin:0;width:${size}px;height:${size}px;background:transparent">${body}</body></html>`);
   await page.screenshot({ path: path.join(root, file), omitBackground: Boolean(transparent) });
