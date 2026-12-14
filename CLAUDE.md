@@ -37,8 +37,14 @@ Users get access after paying (Morning payment page → email added to the allow
   numbered lists, big light numerals, seals for milestones, soft rounded cards and buttons.
   No handwriting font (dropped 28.11.2026: Shiriel found it unprofessional). Names use Heebo medium.
   Avoid the "made with AI" look: no purple, gradients, glow, sparkle icons, confetti, emoji or pastel tiles everywhere.
-  Home is "היום שלי": the stage bar, the one next step first, streak and money, the next milestone, today's steps 01-05.
-  The journey tab "המסע" holds the stages, milestones and the library. Packages lock content by `plan` (`src/data/plans.ts`).
+  No rounded cards or pill buttons (14.12.2026: Shiriel felt they made it look AI): sections sit under a 1.5px ink rule
+  with hairlines between rows, radius 2-4, the next step is a full-bleed ink band. Real covers (`mobile/assets/covers`,
+  `scripts/make-covers.mjs`) make it feel real.
+  Every tab has the top bar (`components/app-header.tsx`: avatar, bell, logo, search). Tabs: בית, ספרייה, המסלול שלי,
+  העוזר, העסק שלי (leads, calls, content and money live under העסק שלי). Home: stage bar, the one next step first,
+  continue the lesson, streak and money, the next milestone, today's steps 01-05.
+  "המסלול שלי" starts from the goal the user writes in their own words (`screens/path-setup.tsx`, `data/path.ts`),
+  then the next step, continue learning and the path chapters. Packages lock content by `plan` (`src/data/plans.ts`).
   The app opens with the logo animation (`src/components/intro.tsx`).
   Users are young beginners: encouraging, no jargon.
 - Before merging: `cd mobile && npm run typecheck`.

@@ -24,6 +24,15 @@ boards in the project files `premium-design/`.
 | My money | `screens/money.tsx` | month vs goal, bars by month, who paid, add income |
 | Packages | `data/plans.ts`, `screens/plans.tsx` | every stage and course has `plan`; outside the package = lock chip -> packages screen |
 
+## 14.12, round 2: no cards, new structure
+Shiriel still felt "AI"; the rounded cards and pill buttons were the cause. Inspired (structure only) by her other app:
+- Editorial look: ink rules + hairlines instead of cards, radius 2-4, full-bleed ink band for the next step, covers for items.
+- Top bar on every tab: avatar, bell, logo, search.
+- Tabs: בית / ספרייה / המסלול שלי / העוזר / העסק שלי. Profile (from the avatar): notifications, community, events, plan, settings.
+- המסלול שלי: tabs (my path / in progress / saved / done), the goal in the user's words, next step, steps done, path chapters.
+- Path setup: where do you want to get (free text), where are you today, hours a week, what worries you -> a path with a time estimate.
+- העוזר: WhatsApp band, ready-made starters, chat.
+
 ## Open (for Shiriel)
 - Stage names and contents (first proposal in `data/journey.ts`), milestone list.
 - Packages: names, what each includes, prices. The lock must also be enforced on the server (later stage).
