@@ -17,7 +17,7 @@ export function Milestones() {
   const nextId = milestones.find(m => !m.date)?.id;
   return (
     <View style={{ flex: 1 }}>
-      <Screen back title="ציוני דרך" subtitle={`${earned} מתוך ${milestones.length}. כל אחד מהם קרה באמת, בזכותך.`}>
+      <Screen back title="ציוני דרך" subtitle={`${earned} מתוך ${milestones.length}.`}>
         <View style={{ flexDirection: "row", flexWrap: "wrap", paddingHorizontal: 12, rowGap: 26 }}>
           {milestones.map(m => {
             const state = m.date ? "earned" : m.id === nextId ? "next" : "locked";
@@ -33,7 +33,7 @@ export function Milestones() {
           })}
         </View>
       </Screen>
-      {show ? <Celebrate mark={show.mark} eyebrow={`ציון דרך · ${show.date}`} title={show.title} line={`${show.hint}. זה כבר שלך, ואף אחד לא לוקח את זה.`} onClose={() => setShow(undefined)} /> : null}
+      {show ? <Celebrate mark={show.mark} eyebrow={`ציון דרך · ${show.date}`} title={show.title} line={show.hint} onClose={() => setShow(undefined)} /> : null}
     </View>
   );
 }

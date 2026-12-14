@@ -72,7 +72,7 @@ export function Streak({ extra = 0 }: { extra?: number }) {
         <View style={{ flex: 1 }}>
           <Text style={[type.headline as any, { color: c.label }]}>ימים ברצף</Text>
           <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>
-            {extra ? "היום נספר. כל הכבוד!" : streak.week[streak.todayIndex] ? `היום כבר נספר. יש לכם ${streak.freezes} יום חופש השבוע, למקרה שצריך.` : `צעד אחד היום שומר על הרצף. יש לכם ${streak.freezes} יום חופש השבוע.`}
+            {extra ? "היום נספר." : streak.week[streak.todayIndex] ? `היום כבר נספר. יש לכם ${streak.freezes} יום חופש השבוע, למקרה שצריך.` : `צעד אחד היום שומר על הרצף. יש לכם ${streak.freezes} יום חופש השבוע.`}
           </Text>
         </View>
       </View>

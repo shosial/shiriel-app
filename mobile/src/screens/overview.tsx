@@ -90,7 +90,7 @@ function NextStep({ steps, onDone }: { steps: typeof today.steps; onDone: (id: s
       </View>
       <Animated.View key={next?.id ?? "done"} entering={FadeIn.duration(320)} style={{ gap: 6 }}>
         <Text style={{ fontFamily: font.display, fontSize: 27, lineHeight: 33, color: c.onHero, writingDirection: "rtl" }}>
-          {next ? next.text : "כל הצעדים של היום מאחוריך. מגיע לך ערב רגוע."}
+          {next ? next.text : "זהו להיום. נתראה מחר."}
         </Text>
         {next ? <Text style={[type.subhead as any, { color: c.heroSub }]}>{next.why}</Text> : null}
         {next?.unlocks ? (
@@ -153,7 +153,7 @@ function NextMilestone() {
         <View style={{ flex: 1, gap: 1 }}>
           <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>ציון הדרך הבא</Text>
           <Text style={[type.title3 as any, { color: c.label }]}>{next.title}</Text>
-          <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>{next.hint} · {earned} כבר בידיים שלך</Text>
+          <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>{next.hint}</Text>
         </View>
         <Icon sf="chevron.forward" md="chevron_left" size={14} color={c.tertiaryLabel} weight="semibold" />
       </View>
@@ -242,14 +242,14 @@ export function Overview() {
         </View>
 
         <Section header="מחכה לך">
-          {waiting.map(w => <Row key={w.id} title={w.title} sf={w.sf} md={w.md} href={w.href} />)}
+          {waiting.map(w => <Row key={w.id} title={w.title} href={w.href} />)}
         </Section>
 
         <Tools />
       </ScrollView>
       {party ? (
         <Celebrate mark={String(streak.days)} eyebrow="יום שלם" title="כל הצעדים של היום"
-          line={`הרצף שלך עכשיו ${streak.days} ימים. מחר ממשיכים בדיוק מכאן.`} onClose={() => setParty(false)} />
+          line={`${streak.days} ימים ברצף.`} onClose={() => setParty(false)} />
       ) : null}
     </View>
   );
