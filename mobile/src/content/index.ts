@@ -18,6 +18,7 @@ import ugc from "./ugc.json";
 import editing from "./editing.json";
 import acquisition from "./acquisition.json";
 import copywriting from "./copywriting.json";
+import contentWriting from "./content-writing.json";
 import clientWork from "./client-work.json";
 import mindset from "./mindset.json";
 import { chapterLengths, lessonMedia } from "./media";
@@ -37,7 +38,7 @@ export type Domain = {
 // the order the areas are learned in: mindset first, set up the business, know who to talk to, find and bring people,
 // sell, then run the work and the money
 export const domains = [
-  mindset, businessSetup, strategy, acquisition, organic, copywriting, editing, aiMarketing, ugc,
+  mindset, businessSetup, strategy, acquisition, organic, contentWriting, copywriting, editing, aiMarketing, ugc,
   sales, salesPsychology, clientPsychology, packages, paid, clientWork, management, finance,
 ] as unknown as Domain[];
 

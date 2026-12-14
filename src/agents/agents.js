@@ -9,7 +9,7 @@ export const NO_MATERIAL = "אין לי חומר על זה";
 export const agents = [
   {
     id: "assistant", name: "העוזר", areas: [
-      "mindset", "business-setup", "strategy", "acquisition", "organic", "copywriting", "editing", "ai-marketing", "ugc",
+      "mindset", "business-setup", "strategy", "acquisition", "organic", "content-writing", "copywriting", "editing", "ai-marketing", "ugc",
       "sales", "sales-psychology", "client-psychology", "packages", "paid", "client-work", "management", "finance",
     ],
     role: "העוזר האישי של האפליקציה. עונה על כל שאלה מתוך כל החומרים, ומזכיר את הצעד הבא.",
@@ -79,6 +79,11 @@ export const agents = [
     id: "acquisition", name: "השגת לקוחות", areas: ["acquisition", "sales", "mindset"],
     role: "עוזר לבנות תיק עבודות, לנסח הודעה ראשונה אישית ומעקב, ולשמור על קצב פניות.",
     extra: "לא לעודד הודעות המוניות או ספאם. כל פנייה אישית ומכבדת.",
+  },
+  {
+    id: "content-writing", name: "כתיבת תוכן לרשתות", areas: ["content-writing", "organic", "copywriting"],
+    role: "עוזר לכתוב הוקים, קרוסלה שקופית אחרי שקופית, כיתוב לפוסט, תסריט לרילס והנעה לפעולה.",
+    extra: "לכתוב בקול של העסק ולא להעתיק תוכן של אחרים. לא להבטיח תוצאות ולא לכתוב טענות שאי אפשר להוכיח.",
   },
   {
     id: "copywriting", name: "קופי ומודעות", areas: ["copywriting", "paid"],

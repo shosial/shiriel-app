@@ -46,6 +46,7 @@ function courseItems(): Item[] {
     "editing": require("../../assets/covers/editing.jpg"),
     "acquisition": require("../../assets/covers/acquisition.jpg"),
     "copywriting": require("../../assets/covers/copywriting.jpg"),
+    "content-writing": require("../../assets/covers/content-writing.jpg"),
     "client-work": require("../../assets/covers/client-work.jpg"),
     "mindset": require("../../assets/covers/mindset.jpg"),
   };
@@ -59,4 +60,4 @@ function courseItems(): Item[] {
   });
 }
 
-export const libraryCount = 81;
+export const libraryCount = 82;
