@@ -1,5 +1,7 @@
 // One lesson in three forms: video (to see), audio (to hear on the way) and a quiz (to check).
 // The same chapters in every form, and the place is kept: switching from video to audio continues in the same chapter.
+// The quiz comes in addition to the lesson, never instead of it: it opens once the video or audio was played to the end.
+// A visual lesson (lesson.visualOnly: screen demos, tools) has no audio form and no drive mode, only video and quiz.
 // See docs/learning-formats.md. Demo only: the players are drawn, a timer moves the time.
 import { useEffect } from "react";
 import { Text, View } from "react-native";
@@ -12,7 +14,7 @@ import { Note } from "@/components/form";
 import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
 import { findLesson, fmt, type Lesson } from "@/data/lessons";
-import { player, position, total, usePlayer, type Form } from "./player";
+import { isHeard, isQuizzed, player, position, total, usePlayer, type Form } from "./player";
 import { Chapters, TaskCard, TimeLine } from "./parts";
 import { Quiz } from "./quiz";
 
@@ -101,6 +103,27 @@ function Transcript({ lesson, chapter, form }: { lesson: Lesson; chapter: number
   );
 }
 
+// before the lesson was played to the end, the quiz waits: it checks what was learned, it does not replace it
+function QuizLocked({ lesson }: { lesson: Lesson }) {
+  const c = useColors();
+  return (
+    <View style={{ marginHorizontal: 20, gap: 14, backgroundColor: c.cell, borderRadius: 18, borderCurve: "continuous", padding: 20, boxShadow: c.shadow }}>
+      <Icon sf="lock" md="lock" size={24} color={c.accent} />
+      <Text style={[type.title3 as any, { color: c.label, writingDirection: "rtl" }]}>החידון נפתח בסוף השיעור</Text>
+      <Text style={[type.callout as any, { color: c.secondaryLabel, writingDirection: "rtl", lineHeight: 24 }]}>
+        {lesson.visualOnly
+          ? "החידון בא בנוסף לסרטון, לא במקומו. צופים בשיעור עד הסוף, ואז בודקים את עצמכם."
+          : "החידון בא בנוסף לסרטון או לשמע, לא במקומם. מסיימים את השיעור באחת הצורות, ואז בודקים את עצמכם."}
+      </Text>
+      <Press onPress={() => { player.setForm("video"); player.play(); }} label="להמשיך לצפות">
+        <View style={{ alignSelf: "flex-start", backgroundColor: c.tint, borderRadius: 14, paddingVertical: 12, paddingHorizontal: 18 }}>
+          <Text style={[type.headline as any, { color: c.onTint }]}>להמשיך את השיעור</Text>
+        </View>
+      </Press>
+    </View>
+  );
+}
+
 export function LessonScreen({ id }: { id?: string }) {
   const c = useColors();
   const lesson = findLesson(id);
@@ -111,17 +134,19 @@ export function LessonScreen({ id }: { id?: string }) {
   const play: Form = form === "video" ? "video" : "audio";
   const at = position(lesson, play, s);
   const of = total(lesson, play);
-  const finished = s.chapter === lesson.chapters.length - 1 && s.part >= 1;
+  const heard = isHeard(s, lesson.id) || (s.lessonId === lesson.id && s.chapter === lesson.chapters.length - 1 && s.part >= 1);
+  const quizzed = isQuizzed(s, lesson.id);
 
   return (
     <Screen back title={lesson.title} subtitle={`${lesson.course} · שיעור ${lesson.number}`}>
       <Segmented<Form> value={form} onChange={player.setForm} options={[
         { key: "video", label: `סרטון · ${Math.round(total(lesson, "video") / 60)} דק'` },
-        { key: "audio", label: `שמע · ${Math.round(total(lesson, "audio") / 60)} דק'` },
-        { key: "quiz", label: `חידון · ${lesson.quiz.length} שאלות` },
+        ...(lesson.visualOnly ? [] : [{ key: "audio" as Form, label: `שמע · ${Math.round(total(lesson, "audio") / 60)} דק'` }]),
+        { key: "quiz", label: heard ? `חידון · ${lesson.quiz.length} שאלות` : "חידון · אחרי השיעור" },
       ]} />
+      {lesson.visualOnly ? <Note>בשיעור הזה רואים פעולות על המסך, ולכן יש לו רק סרטון (בלי שמע ובלי מצב נסיעה).</Note> : null}
 
-      {form === "quiz" ? <Quiz lesson={lesson} /> : (
+      {form === "quiz" ? (heard ? <Quiz lesson={lesson} /> : <QuizLocked lesson={lesson} />) : (
         <>
           {form === "video" ? <VideoFrame lesson={lesson} /> : <AudioFrame lesson={lesson} />}
           <View style={{ paddingHorizontal: 20, gap: 18 }}>
@@ -129,7 +154,7 @@ export function LessonScreen({ id }: { id?: string }) {
             <Controls />
           </View>
           <Transcript lesson={lesson} chapter={s.chapter} form={play} />
-          {!s.touched ? <Note>ממשיכים מאיפה שעצרתם: פרק {s.chapter + 1}, {fmt(at)}. אפשר לעבור בין סרטון לשמע, והמקום נשמר.</Note> : null}
+          {!s.touched ? <Note>ממשיכים מאיפה שעצרתם: פרק {s.chapter + 1}, {fmt(at)}.{lesson.visualOnly ? "" : " אפשר לעבור בין סרטון לשמע, והמקום נשמר."}</Note> : null}
 
           {form === "audio" ? (
               <Press role="link" label="מצב נסיעה" onPress={() => router.push("/drive")} style={{ marginHorizontal: 20 }}>
@@ -150,7 +175,9 @@ export function LessonScreen({ id }: { id?: string }) {
               onWatch={i => { player.setForm("video"); player.jump(i); }} />
           </View>
 
-          {finished ? <TaskCard lesson={lesson} /> : (
+          {quizzed ? <TaskCard lesson={lesson} /> : !heard ? (
+            <Note>החידון נפתח בסוף השיעור. הוא בא בנוסף לצפייה או להאזנה, לא במקומן.</Note>
+          ) : (
             <Press onPress={() => player.setForm("quiz")} label="לבדוק את עצמי בחידון" style={{ marginHorizontal: 20 }}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: c.cell, borderRadius: 14, borderCurve: "continuous", padding: 16, boxShadow: c.shadow }}>
                 <Icon sf="checklist" md="quiz" size={22} color={c.accent} />

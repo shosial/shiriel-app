@@ -23,6 +23,7 @@
       "number": 1,
       "title": "שמונה צעדים לעריכת רילס",
       "teaser": "מחיתוך הסיפור ועד ייצוא, בטלפון",
+      "visualOnly": true,
       "chapters": [
         {
           "title": "פרויקט וסיפור",
@@ -120,6 +121,7 @@
       "number": 2,
       "title": "AI ו-Claude Code בעריכה",
       "teaser": "לתת לכלים לעשות את העבודה הטכנית",
+      "visualOnly": true,
       "chapters": [
         {
           "title": "AI בתוך כלי העריכה",

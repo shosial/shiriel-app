@@ -3,12 +3,14 @@
 // In the demo there are no media files: a timer moves the place forward while "playing".
 // It keeps running when leaving the screen, like a podcast app.
 import { useSyncExternalStore } from "react";
-import { findLesson, lessons, type Lesson } from "@/data/lessons";
+import { findLesson, lessons, nextAudioLesson, type Lesson } from "@/data/lessons";
 
 export type Form = "video" | "audio" | "quiz";
-type State = { lessonId: string; chapter: number; part: number; playing: boolean; speed: number; form: Form; drive: boolean; touched: boolean };
+// heard: lessons played to the end (video or audio). quizzed: lessons whose quiz was finished.
+// A lesson is complete only with both: the quiz is in addition to the lesson, not instead of it.
+type State = { lessonId: string; chapter: number; part: number; playing: boolean; speed: number; form: Form; drive: boolean; touched: boolean; heard: string[]; quizzed: string[] };
 
-let state: State = { lessonId: "l8", chapter: 2, part: 0.4, playing: false, speed: 1, form: "video", drive: false, touched: false };
+let state: State = { lessonId: "l8", chapter: 2, part: 0.4, playing: false, speed: 1, form: "video", drive: false, touched: false, heard: [], quizzed: [] };
 const listeners = new Set<() => void>();
 let timer: ReturnType<typeof setInterval> | undefined;
 
@@ -23,10 +25,11 @@ function tick() {
   if (part >= 1) {
     if (chapter < l.chapters.length - 1) { chapter += 1; part = 0; }
     else {
-      // end of the lesson: drive mode goes on to the next lesson of the course, otherwise stop
-      const next = lessons[lessons.indexOf(l) + 1];
-      if (state.drive && next) { set({ lessonId: next.id, chapter: 0, part: 0 }); return; }
-      stop(); set({ part: 1 }); return;
+      // end of the lesson: it counts as heard; drive mode goes on to the next lesson that can be heard, otherwise stop
+      const heard = state.heard.includes(l.id) ? state.heard : [...state.heard, l.id];
+      const next = nextAudioLesson(l);
+      if (state.drive && next) { set({ lessonId: next.id, chapter: 0, part: 0, heard }); return; }
+      stop(); set({ part: 1, heard }); return;
     }
   }
   set({ chapter, part });
@@ -39,10 +42,23 @@ export const player = {
   play() { if (timer) return; timer = setInterval(tick, 1000); set({ playing: true, touched: true }); },
   pause: stop,
   toggle() { state.playing ? stop() : player.play(); },
-  setForm(form: Form) { set({ form }); if (form === "quiz") stop(); },
-  setDrive(drive: boolean) { set({ drive, form: drive ? "audio" : state.form }); },
+  setForm(form: Form) {
+    if (form === "audio" && findLesson(state.lessonId).visualOnly) return; // a visual lesson has no audio form
+    set({ form }); if (form === "quiz") stop();
+  },
+  setDrive(drive: boolean) {
+    if (!drive) { set({ drive, form: findLesson(state.lessonId).visualOnly ? "video" : state.form }); return; }
+    // drive mode plays only lessons that can be heard: a visual lesson is skipped to the next one
+    const l = findLesson(state.lessonId);
+    const to = l.visualOnly ? nextAudioLesson(l) : l;
+    set({ drive, form: "audio", ...(to && to.id !== l.id ? { lessonId: to.id, chapter: 0, part: 0 } : {}) });
+  },
+  quizDone(lessonId: string) { if (!state.quizzed.includes(lessonId)) set({ quizzed: [...state.quizzed, lessonId] }); },
   setSpeed(speed: number) { set({ speed }); },
-  open(lessonId: string) { if (lessonId !== state.lessonId) { stop(); set({ lessonId, chapter: 0, part: 0 }); } },
+  open(lessonId: string) {
+    if (lessonId !== state.lessonId) { stop(); set({ lessonId, chapter: 0, part: 0 }); }
+    if (findLesson(lessonId).visualOnly && state.form === "audio") set({ form: "video" });
+  },
   jump(chapter: number) { set({ chapter, part: 0, touched: true }); },
   // seconds forward or back, inside the lesson
   skip(sec: number) {
@@ -56,7 +72,7 @@ export const player = {
   },
   next() {
     const l = findLesson(state.lessonId);
-    const n = lessons[lessons.indexOf(l) + 1];
+    const n = state.drive ? nextAudioLesson(l) : lessons[lessons.indexOf(l) + 1];
     if (n) set({ lessonId: n.id, chapter: 0, part: 0 });
   },
 };
@@ -66,6 +82,9 @@ export const chapterStart = (l: Lesson, ch: number, form: Form) => l.chapters.sl
 export function position(l: Lesson, form: Form, s: State = state) {
   return chapterStart(l, s.chapter, form) + s.part * len(l, s.chapter, form);
 }
+
+export const isHeard = (s: State, id: string) => s.heard.includes(id);
+export const isQuizzed = (s: State, id: string) => s.quizzed.includes(id);
 
 export function usePlayer() {
   return useSyncExternalStore(cb => { listeners.add(cb); return () => listeners.delete(cb); }, player.get, player.get);

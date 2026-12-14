@@ -11,8 +11,11 @@ export type Question =
   | { kind: "fill"; q: string; options: string[]; answer: number; why: string }
   | { kind: "order"; q: string; parts: string[]; why: string };
 
+// visualOnly: a lesson that shows actions on the screen (a tool, a site, an editor). It has no audio form and is not
+// part of drive mode, because it cannot be followed by ear (Shiriel, 14.12.2026). Audio is only for talk-style lessons.
+// The quiz always comes in addition to watching or listening, never instead: it opens after the lesson was played to the end.
 export type Lesson = {
-  id: string; course: string; courseId: string; number: number; title: string; teaser: string;
+  id: string; course: string; courseId: string; number: number; title: string; teaser: string; visualOnly?: boolean;
   chapters: Chapter[]; quiz: Question[]; task: { text: string; why: string };
 };
 
@@ -56,6 +59,10 @@ export const lessons: Lesson[] = [
 ];
 
 export const findLesson = (id?: string) => lessons.find(l => l.id === id) ?? lessons[0];
+
+// the lessons that can be heard: everything except the visual ones (drive mode plays only these)
+export const audioLessons = lessons.filter(l => !l.visualOnly);
+export const nextAudioLesson = (l: Lesson) => lessons.slice(lessons.indexOf(l) + 1).find(x => !x.visualOnly);
 
 // the streak: days in a row with at least one finished step, lesson or quiz; the week runs Sunday to Saturday.
 // In the demo a step is already done today, so today is counted.
