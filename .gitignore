@@ -6,3 +6,6 @@ node_modules
 # lesson video work files (slides, wav); the voice mp3 + voice.json stay
 media-src/*/build/
 media-src/build/
+
+# the voice lines are cut again from the vidIQ batches by scripts/fetch-voice.mjs (only the pilot is kept)
+media-src/*/line*.mp3

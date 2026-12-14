@@ -49,3 +49,31 @@ can reach `assets.vidiq.com`:
 
 Five visual lessons (setup-2, paid-2, ai-marketing-2, editing-1, editing-2) get the slide video now, and a real
 screen recording later.
+
+## Done (14.12.2026, night)
+
+All 43 lessons are produced: 18 areas, about 66 minutes of video (each lesson 1:15 to 2:00), audio form for the
+38 talk lessons, Hebrew captions for all. The 3 content-writing lessons got their voiceover the same night (84 credits,
+batch 5 in `voice-batches.json`). Total vidIQ cost of the course voice: 28 + 588 + 84 = 700 credits.
+
+    node scripts/fetch-voice.mjs              # all voice lines (they are not kept in git, only voice.json)
+    node scripts/lesson-video.mjs <id>        # one lesson, ~45 seconds
+    node scripts/media-index.mjs              # writes mobile/src/content/media/index.ts from what was produced
+
+The 5 visual lessons (setup-2, paid-2, ai-marketing-2, editing-1, editing-2) play the slide video and show a card
+"הדגמה על המסך בקרוב" until Shiriel's screen recordings come in. To swap in a recording later: put it in
+`mobile/assets/lessons/<id>/video.mp4` (same chapter starts in the manifest, or re-time them) and remove the card for that lesson.
+
+### Where the files are now
+- In the app: `mobile/assets/lessons/<id>/` (about 107 MB for 43 lessons). Fine for Expo Go and the demo; too heavy
+  for a store build, so before the app ships they move to storage (below).
+- In the demo artifact: published from files. `node scripts/inline-demo.mjs dist out/index.html --media out` keeps the
+  page itself small (6.5 MB) and writes the videos to `out/media/`; the page loads them by relative path.
+  Publish in two calls (each call is at most 64 MiB).
+
+### Moving to Cloudflare R2 (what Shiriel needs to create)
+1. A Cloudflare account, then R2 → Create bucket `si-lessons` (location: automatic, Europe is fine).
+2. R2 → Manage API tokens → Create token with "Object Read & Write" on that bucket only. Copy the Access Key ID,
+   Secret Access Key and the account's S3 endpoint.
+3. Add them as environment secrets (`R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_ENDPOINT`, `R2_BUCKET`), never in code.
+Then: an upload script, `src` becomes a URL, and the server signs short-lived links only for users whose package opens the lesson.
