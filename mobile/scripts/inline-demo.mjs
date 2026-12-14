@@ -10,7 +10,7 @@ const src = html.match(/<script src="([^"]+)"/)?.[1];
 if (!src) throw new Error("no script in index.html");
 let js = fs.readFileSync(path.join(dist, src), "utf8");
 
-const mime = { ".png": "image/png", ".jpg": "image/jpeg", ".ttf": "font/ttf", ".otf": "font/otf", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".mp3": "audio/mpeg" };
+const mime = { ".png": "image/png", ".jpg": "image/jpeg", ".ttf": "font/ttf", ".otf": "font/otf", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".mp3": "audio/mpeg", ".mp4": "video/mp4", ".m4a": "audio/mp4" };
 js = js.replace(/"(\/assets\/[^"]+)"/g, (all, p) => {
   const file = path.join(dist, decodeURIComponent(p));
   if (!fs.existsSync(file)) return all;
@@ -22,7 +22,7 @@ js = js.replace(/<\/script/gi, "<\\/script");
 
 const page = `<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Si שיווק חכם</title>
-<meta name="claude:search" content="דמו לחיץ של אפליקציית למידה וניהול עסק בעברית, מימין לשמאל, בגווני נייר חם, דיו וטרקוטה עם כותרות סריף. כולל פתיחה עם אנימציית לוגו, מסך היום עם הצעד הבא, מפת מסע בשלבים, רצף, ציוני דרך, הכסף שלי, חבילות, תוכן, לידים, שיחות ושיעור בשלוש צורות.">
+<meta name="claude:search" content="דמו לחיץ של אפליקציית למידה וניהול עסק בעברית, מימין לשמאל, בגווני נייר חם, דיו וטרקוטה, בגופן Assistant. כולל פתיחה עם אנימציית לוגו, מסך היום עם הצעד הבא, מפת מסע בשלבים, רצף, ציוני דרך, הכסף שלי, חבילות, תוכן, לידים, שיחות ושיעור בשלוש צורות עם סרטון שקפים אמיתי וקריינות בעברית.">
 <style>
 :root { --bg: #f4efe7; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #16130f; color-scheme: dark; } }
