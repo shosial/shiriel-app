@@ -57,7 +57,7 @@ function ClauseEditor({ initial, locked, onSaved }: { initial: string[]; locked?
   return (
     <View style={{ paddingHorizontal: 16, gap: 8 }}>
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", paddingHorizontal: 4 }}>
-        <Text style={[type.headline as any, { color: c.label, fontFamily: font.black, fontSize: 19 }]}>הנוסח</Text>
+        <Text style={[type.headline as any, { color: c.label, fontFamily: font.display, fontSize: 21 }]}>הנוסח</Text>
         {!locked ? <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>לוחצים על סעיף כדי לערוך</Text> : null}
       </View>
       <View style={{ backgroundColor: c.cell, borderRadius: 14, overflow: "hidden" }}>

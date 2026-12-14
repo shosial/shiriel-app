@@ -135,7 +135,7 @@ export function Quiz({ lesson }: { lesson: Lesson }) {
         </Text>
       </View>
       <Animated.View key={step} entering={FadeIn.duration(250)} style={{ paddingHorizontal: 16, gap: 18 }}>
-        <Text style={{ fontFamily: font.bold, fontSize: 22, lineHeight: 29, color: c.label, writingDirection: "rtl", paddingHorizontal: 4 }}>{q.q}</Text>
+        <Text style={{ fontFamily: font.display, fontSize: 24, lineHeight: 30, color: c.label, writingDirection: "rtl", paddingHorizontal: 4 }}>{q.q}</Text>
         <Body q={q} pick={pick} setPick={setPick} order={order} setOrder={setOrder} checked={!!result} />
       </Animated.View>
 

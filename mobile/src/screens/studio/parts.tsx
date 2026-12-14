@@ -24,7 +24,7 @@ export function Chips({ children }: { children: ReactNode }) {
 export function Bubble({ mine, text, note }: { mine?: boolean; text: string; note?: string }) {
   const c = useColors();
   return (
-    <View style={{ alignSelf: mine ? "flex-end" : "flex-start", maxWidth: "84%", backgroundColor: mine ? c.cell : c.hero, borderRadius: 16, borderCurve: "continuous", paddingHorizontal: 14, paddingVertical: 10, gap: 4, boxShadow: mine ? c.shadow : undefined }}>
+    <View style={{ alignSelf: mine ? "flex-end" : "flex-start", maxWidth: "84%", backgroundColor: mine ? c.cell : c.soft, borderRadius: 16, borderCurve: "continuous", paddingHorizontal: 14, paddingVertical: 10, gap: 4, boxShadow: mine ? c.shadow : undefined }}>
       <Text selectable style={[type.body as any, { color: c.label, writingDirection: "rtl" }]}>{text}</Text>
       {note ? <Text style={[type.caption as any, { color: c.secondaryLabel }]}>{note}</Text> : null}
     </View>
@@ -70,7 +70,7 @@ export function ActionCard({ title, sub, sf, md, onPress, hero }: { title: strin
   const c = useColors();
   return (
     <Press onPress={onPress} label={title} style={{ marginHorizontal: 16 }}>
-      <View style={{ backgroundColor: hero ? c.hero : c.cell, borderRadius: 20, borderCurve: "continuous", padding: 18, flexDirection: "row", alignItems: "center", gap: 14, boxShadow: hero ? undefined : c.shadow }}>
+      <View style={{ backgroundColor: hero ? c.soft : c.cell, borderRadius: 20, borderCurve: "continuous", padding: 18, flexDirection: "row", alignItems: "center", gap: 14, boxShadow: hero ? undefined : c.shadow }}>
         <Icon sf={sf} md={md} size={24} color={hero ? c.accent : c.label} />
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={[type.headline as any, { color: c.label }]}>{title}</Text>

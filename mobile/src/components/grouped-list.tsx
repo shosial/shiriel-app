@@ -12,7 +12,7 @@ export function Section({ header, footer, children }: { header?: string; footer?
   const rows = Children.toArray(children).filter(isValidElement);
   return (
     <View style={{ paddingHorizontal: 16, gap: 8 }}>
-      {header ? <Text style={[type.headline as any, { color: c.label, fontFamily: font.black, fontSize: 19, paddingHorizontal: 4, paddingBottom: 2 }]}>{header}</Text> : null}
+      {header ? <Text style={[type.headline as any, { color: c.label, fontFamily: font.display, fontSize: 21, paddingHorizontal: 4, paddingBottom: 2 }]}>{header}</Text> : null}
       <View style={{ backgroundColor: c.cell, borderRadius: 14, borderCurve: "continuous", overflow: "hidden" }}>
         {rows.map((row, i) => (
           <View key={i}>

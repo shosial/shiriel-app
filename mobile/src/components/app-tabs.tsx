@@ -23,8 +23,8 @@ export default function AppTabs() {
         <NativeTabs.Trigger.Label>שיחות</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="(learn)">
-        <NativeTabs.Trigger.Icon sf={{ default: "book", selected: "book.fill" }} md="school" />
-        <NativeTabs.Trigger.Label>למידה</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf={{ default: "point.topleft.down.to.point.bottomright.curvepath", selected: "point.topleft.down.to.point.bottomright.curvepath.fill" }} md="route" />
+        <NativeTabs.Trigger.Label>המסע</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
     </NativeTabs>
   );

@@ -54,7 +54,7 @@ export function Drive() {
 
       <View style={{ gap: 10 }}>
         <Text style={{ fontFamily: font.medium, fontSize: 15, color: soft }}>{l.course} · שיעור {l.number}</Text>
-        <Text style={{ fontFamily: font.black, fontSize: 32, lineHeight: 40, color: ink, writingDirection: "rtl" }}>{l.title}</Text>
+        <Text style={{ fontFamily: font.display, fontSize: 32, lineHeight: 40, color: ink, writingDirection: "rtl" }}>{l.title}</Text>
         <Text style={{ fontFamily: font.regular, fontSize: 18, lineHeight: 25, color: soft, writingDirection: "rtl" }}>
           פרק {s.chapter + 1}: {l.chapters[s.chapter].title}
         </Text>

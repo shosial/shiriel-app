@@ -52,8 +52,9 @@ export const lessons: Lesson[] = [
 
 export const findLesson = (id?: string) => lessons.find(l => l.id === id) ?? lessons[0];
 
-// the learning streak: days of this week (Sunday to Saturday) with a finished lesson or quiz
-export const streak = { days: 4, week: [true, true, true, true, false, false, false], todayIndex: 4, freezes: 1 };
+// the streak: days in a row with at least one finished step, lesson or quiz; the week runs Sunday to Saturday.
+// In the demo a step is already done today, so today is counted.
+export const streak = { days: 9, week: [true, true, false, false, false, false, false], todayIndex: 1, freezes: 1 };
 
 export const fmt = (sec: number) => {
   const s = Math.max(0, Math.round(sec));

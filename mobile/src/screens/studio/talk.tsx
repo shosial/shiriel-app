@@ -73,9 +73,9 @@ export function Talk() {
         )
       ) : (
         <View style={{ gap: 12 }}>
-          <View style={{ marginHorizontal: 16, backgroundColor: c.hero, borderRadius: 20, padding: 18, gap: 6 }}>
-            <Text style={[type.headline as any, { color: c.onHero }]}>{making ? "כותבים לך את התכנים…" : "איזה סיפור. יש פה חומר לשבוע שלם."}</Text>
-            <Text style={[type.subhead as any, { color: c.onHero, opacity: 0.7 }]}>{making ? "ריל, קרוסלה, סטורי ופוסט, בסגנון של \"העסק שלי\"." : `${talk.duration} דקות, 5 תשובות. אפשר לסגור את האפליקציה, נשלח התראה כשמוכן.`}</Text>
+          <View style={{ marginHorizontal: 16, backgroundColor: c.soft, borderRadius: 20, padding: 18, gap: 6 }}>
+            <Text style={[type.headline as any, { color: c.onSoft }]}>{making ? "כותבים לך את התכנים…" : "איזה סיפור. יש פה חומר לשבוע שלם."}</Text>
+            <Text style={[type.subhead as any, { color: c.onSoft, opacity: 0.7 }]}>{making ? "ריל, קרוסלה, סטורי ופוסט, בסגנון של \"העסק שלי\"." : `${talk.duration} דקות, 5 תשובות. אפשר לסגור את האפליקציה, נשלח התראה כשמוכן.`}</Text>
           </View>
           {!making ? (
             <Buttons>

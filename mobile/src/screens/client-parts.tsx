@@ -82,7 +82,7 @@ function Campaigns() {
       <Section><Row title={r.file} subtitle="הועלה היום" sf="doc" md="description" value="נקרא" valueColor={c.green} /></Section>
       <Bigs>{r.metrics.map(m => <Big key={m.label} value={m.value} label={m.label} sub={m.change} />)}</Bigs>
       <View style={{ paddingHorizontal: 20, gap: 8 }}>
-        <Text style={[type.headline as any, { color: c.label, fontFamily: font.black, fontSize: 19 }]}>השורה התחתונה</Text>
+        <Text style={[type.headline as any, { color: c.label, fontFamily: font.display, fontSize: 21 }]}>השורה התחתונה</Text>
         <Text style={[type.body as any, { color: c.label }]}>{r.bottomLine}</Text>
       </View>
       <Section header="מה עבד">{r.worked.map(t => <Row key={t} title={t} sf="checkmark" md="check" />)}</Section>

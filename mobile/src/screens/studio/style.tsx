@@ -16,7 +16,7 @@ import { Chip, Chips, Match, ScaleRow } from "./parts";
 
 function Header({ text }: { text: string }) {
   const c = useColors();
-  return <Text style={[type.headline as any, { color: c.label, fontFamily: font.black, fontSize: 19, paddingHorizontal: 20 }]}>{text}</Text>;
+  return <Text style={[type.headline as any, { color: c.label, fontFamily: font.display, fontSize: 21, paddingHorizontal: 20 }]}>{text}</Text>;
 }
 
 export function StyleScreen() {
@@ -32,12 +32,12 @@ export function StyleScreen() {
     <Screen back title="הסגנון שלי" subtitle="איך התוכן שלך נשמע ונראה. הסטודיו כותב לפי זה, ולומד מכל תיקון.">
       <Segmented value={id} onChange={pick} options={[...styles.map(x => ({ key: x.id, label: x.id === "me" ? "העסק שלי" : "יואב (לקוח)" }))]} />
 
-      <View style={{ marginHorizontal: 16, backgroundColor: c.hero, borderRadius: 24, borderCurve: "continuous", padding: 20, gap: 10 }}>
+      <View style={{ marginHorizontal: 16, backgroundColor: c.soft, borderRadius: 24, borderCurve: "continuous", padding: 20, gap: 10 }}>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-          <Text style={{ fontFamily: font.black, fontSize: 24, color: c.onHero }}>{s.name}</Text>
+          <Text style={{ fontFamily: font.display, fontSize: 25, color: c.onSoft }}>{s.name}</Text>
           <Match value={s.match} />
         </View>
-        <Text style={[type.subhead as any, { color: c.onHero, opacity: 0.7 }]}>נלמד מ{s.learnedFrom}.</Text>
+        <Text style={[type.subhead as any, { color: c.onSoft, opacity: 0.7 }]}>נלמד מ{s.learnedFrom}.</Text>
         <Buttons>
           <Button title="ללמד עוד" sf="plus" md="add" onPress={() => setDone("מדביקים כאן פוסטים, או קישור לעמוד האינסטגרם")} />
         </Buttons>
@@ -82,8 +82,8 @@ export function StyleScreen() {
         <Buttons><Button flex title="לכתוב בסגנון שלי" onPress={() => setTried(true)} /></Buttons>
         {tried ? (
           <>
-            <View style={{ marginHorizontal: 16, backgroundColor: c.hero, borderRadius: 14, padding: 16 }}>
-              <Text selectable style={[type.body as any, { color: c.onHero, writingDirection: "rtl", fontFamily: font.medium }]}>{styleRewrite.after}</Text>
+            <View style={{ marginHorizontal: 16, backgroundColor: c.soft, borderRadius: 14, padding: 16 }}>
+              <Text selectable style={[type.body as any, { color: c.onSoft, writingDirection: "rtl", fontFamily: font.medium }]}>{styleRewrite.after}</Text>
             </View>
             <Section header="מה שונה, ולמה">
               {styleRewrite.changes.map(ch => <Row key={ch.what} title={ch.what} subtitle={ch.why} />)}

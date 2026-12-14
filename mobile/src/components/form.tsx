@@ -26,7 +26,7 @@ export function Fields({ header, footer, children }: { header?: string; footer?:
   const c = useColors();
   return (
     <View style={{ paddingHorizontal: 16, gap: 8 }}>
-      {header ? <Text style={[type.headline as any, { color: c.label, fontFamily: font.black, fontSize: 19, paddingHorizontal: 4 }]}>{header}</Text> : null}
+      {header ? <Text style={[type.headline as any, { color: c.label, fontFamily: font.display, fontSize: 21, paddingHorizontal: 4 }]}>{header}</Text> : null}
       <View style={{ backgroundColor: c.cell, borderRadius: 14, borderCurve: "continuous", overflow: "hidden" }}>{children}</View>
       {footer ? <Text style={[type.footnote as any, { color: c.secondaryLabel, paddingHorizontal: 16 }]}>{footer}</Text> : null}
     </View>

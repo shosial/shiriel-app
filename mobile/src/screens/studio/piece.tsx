@@ -87,10 +87,10 @@ export function PieceScreen({ id }: { id: string }) {
 
       {tab === "text" && (
         <>
-          <View style={{ marginHorizontal: 16, backgroundColor: c.hero, borderRadius: 20, borderCurve: "continuous", padding: 18, gap: 6 }}>
+          <View style={{ marginHorizontal: 16, backgroundColor: c.soft, borderRadius: 20, borderCurve: "continuous", padding: 18, gap: 6 }}>
             <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>הוק · 3 השניות הראשונות</Text>
             <TextInput value={hook} onChangeText={setHook} multiline accessibilityLabel="הוק" onEndEditing={() => setDone("למדנו מהתיקון: נשמר בסגנון שלך")}
-              style={{ fontFamily: font.bold, fontSize: 21, lineHeight: 29, color: c.onHero, textAlign: "right", writingDirection: "rtl", padding: 0 }} />
+              style={{ fontFamily: font.bold, fontSize: 21, lineHeight: 29, color: c.onSoft, textAlign: "right", writingDirection: "rtl", padding: 0 }} />
           </View>
           <Lines lines={p.lines} kind={p.kind} onEdited={() => setDone("למדנו מהתיקון: נשמר בסגנון שלך")} />
           {p.caption ? (
@@ -118,7 +118,7 @@ export function PieceScreen({ id }: { id: string }) {
       {tab === "style" && (
         <>
           <View style={{ gap: 8 }}>
-            <Text style={[type.headline as any, { color: c.label, fontFamily: font.black, fontSize: 19, paddingHorizontal: 20 }]}>בסגנון של מי?</Text>
+            <Text style={[type.headline as any, { color: c.label, fontFamily: font.display, fontSize: 21, paddingHorizontal: 20 }]}>בסגנון של מי?</Text>
             <Chips>
               {styles.map(s => <Chip key={s.id} label={s.name} on={s.id === profile} onPress={() => { setProfile(s.id); setScales(s.scales); setApplied(true); }} />)}
               <Chip label="+ לקוח חדש" onPress={() => router.push("/style")} />
@@ -130,9 +130,9 @@ export function PieceScreen({ id }: { id: string }) {
               <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>לפני (כמו שכלי כללי היה כותב)</Text>
               <Text style={[type.body as any, { color: c.label, writingDirection: "rtl", textDecorationLine: applied ? "line-through" : "none" }]}>{plain}</Text>
             </View>
-            <View style={{ backgroundColor: c.hero, borderRadius: 14, padding: 16, gap: 6 }}>
+            <View style={{ backgroundColor: c.soft, borderRadius: 14, padding: 16, gap: 6 }}>
               <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>אחרי, בסגנון של "{prof.name}"</Text>
-              <Text style={[type.body as any, { color: c.onHero, writingDirection: "rtl", fontFamily: font.medium }]}>{profile === "me" ? hook : "אחי, 300 עוקבים ואף אחד לא נכנס לחנות. אז יצאנו לרכוב 🚲"}</Text>
+              <Text style={[type.body as any, { color: c.onSoft, writingDirection: "rtl", fontFamily: font.medium }]}>{profile === "me" ? hook : "אחי, 300 עוקבים ואף אחד לא נכנס לחנות. אז יצאנו לרכוב 🚲"}</Text>
             </View>
           </View>
 

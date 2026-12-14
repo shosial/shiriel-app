@@ -66,7 +66,7 @@ export function VideoEditor({ id }: { id: string }) {
       <View style={{ alignItems: "center" }}><Match value={prof.match} small /></View>
 
       <View style={{ gap: 8 }}>
-        <Text style={[type.headline as any, { color: c.label, fontFamily: font.black, fontSize: 19, paddingHorizontal: 20 }]}>3 גרסאות מאותה שיחה</Text>
+        <Text style={[type.headline as any, { color: c.label, fontFamily: font.display, fontSize: 21, paddingHorizontal: 20 }]}>3 גרסאות מאותה שיחה</Text>
         <Segmented value={version} onChange={setVersion} options={videoVersions.map(x => ({ key: x.id, label: `${x.label} · ${x.length}` }))} />
         <Text style={[type.footnote as any, { color: c.secondaryLabel, paddingHorizontal: 20 }]}>{v.note}</Text>
       </View>

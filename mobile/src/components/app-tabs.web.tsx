@@ -10,7 +10,7 @@ const tabs = [
   { name: "(content)", href: "/content", label: "התוכן שלי", md: "grid_view" },
   { name: "(leads)", href: "/leads", label: "לידים", md: "group" },
   { name: "(calls)", href: "/calls", label: "שיחות", md: "graphic_eq" },
-  { name: "(learn)", href: "/learn", label: "למידה", md: "school" },
+  { name: "(learn)", href: "/learn", label: "המסע", md: "route" },
 ] as const;
 
 type ButtonProps = Omit<TabTriggerSlotProps, "ref"> & { label: string; md: string };

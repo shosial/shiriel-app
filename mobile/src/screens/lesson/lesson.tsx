@@ -57,7 +57,7 @@ function VideoFrame({ lesson }: { lesson: Lesson }) {
     <View style={{ marginHorizontal: 16, aspectRatio: 16 / 9, borderRadius: 18, borderCurve: "continuous", overflow: "hidden", backgroundColor: "#2a231d", padding: 18, justifyContent: "space-between" }}>
       <Text style={{ fontFamily: font.numMedium, fontSize: 10, letterSpacing: 2, color: "rgba(255,253,250,0.55)" }}>LESSON {lesson.number} · {String(s.chapter + 1).padStart(2, "0")}</Text>
       <View style={{ gap: 6 }}>
-        <Text style={{ fontFamily: font.black, fontSize: 20, lineHeight: 26, color: "#fffdfa", writingDirection: "rtl" }}>{ch.title}</Text>
+        <Text style={{ fontFamily: font.display, fontSize: 22, lineHeight: 27, color: "#fffdfa", writingDirection: "rtl" }}>{ch.title}</Text>
         {ch.slide.map(line => <Text key={line} style={{ fontFamily: font.regular, fontSize: 14, lineHeight: 20, color: "rgba(255,253,250,0.8)", writingDirection: "rtl" }}>{line}</Text>)}
       </View>
       <Press onPress={player.toggle} label={s.playing ? "עצירה" : "ניגון"} style={{ position: "absolute", bottom: 14, left: 14 }}>
@@ -131,7 +131,7 @@ export function LessonScreen({ id }: { id?: string }) {
           ) : null}
 
           <View style={{ gap: 4 }}>
-            <Text style={[type.headline as any, { color: c.label, fontFamily: font.black, fontSize: 19, paddingHorizontal: 20 }]}>הפרקים</Text>
+            <Text style={[type.headline as any, { color: c.label, fontFamily: font.display, fontSize: 21, paddingHorizontal: 20 }]}>הפרקים</Text>
             <Chapters lesson={lesson} form={play} current={s.chapter} onJump={i => { player.jump(i); player.play(); }}
               onWatch={i => { player.setForm("video"); player.jump(i); }} />
           </View>

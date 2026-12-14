@@ -1,12 +1,15 @@
 // Sample data for the demo only. All names are made up. The real app will load the user's data from the server.
+import type { PlanId } from "./plans";
+
 export type LeadStatus = "new" | "followup" | "meeting" | "closed" | "lost";
 
-export const me = { name: "שיריאל", goal: "8 לקוחות ריטיינר עד סוף פברואר", goalDone: 5, goalTotal: 8 };
+// the demo user: a student in stage 4 of the journey (see journey.ts)
+export const me = { name: "מאיה" };
 
 export const month = {
   label: "נובמבר",
-  clients: 6, newClients: 2, kept: 4, left: 1, newLeads: 14,
-  income: 18400, expected: 21000,
+  clients: 2, newClients: 1, kept: 1, left: 0, newLeads: 6,
+  income: 6000, expected: 6000,
 };
 
 export const waiting = [
@@ -22,10 +25,10 @@ export const today = {
   streak: 6,
   steps: [
     { id: "s1", text: "לצלם סטורי מאחורי הקלעים", why: "התוכן שלי", done: true },
-    { id: "s2", text: "לענות ל-3 הלידים החדשים", why: "לידים", done: true },
+    { id: "s2", text: "לשלוח הודעה ראשונה לעסק אחד", why: "המשימה משיעור 8 · 10 דקות", unlocks: "שיעור 9: מה עונים כשמבקשים מחיר", done: false },
     { id: "s3", text: "לחזור לנועה (סטודיו פילאטיס) עם הצעת מחיר", why: "היא ביקשה עד מחר", done: false },
     { id: "s4", text: "להעלות את השיחה עם דניאל לניתוח", why: "שיחות", done: false },
-    { id: "s5", text: "לצפות בשיעור 8: איך מתמחרים ריטיינר", why: "למידה · 12 דקות", done: false },
+    { id: "s5", text: "לענות ל-3 הלידים החדשים", why: "לידים", done: false },
   ],
 };
 
@@ -87,10 +90,11 @@ export const contentWeek = { reels: 3, goalReels: 4, posts: 2, goalPosts: 3, sto
 export const myCampaign = { name: "לידים לניהול סושיאל", spend: 1240, leads: 31, cpl: 40, budget: 2000 };
 
 // ---- learning portal and AI ----
-export const courses = [
-  { id: "k1", title: "גיוס לקוחות מאפס", lessons: 12, done: 7 },
-  { id: "k2", title: "שיחת מכירה שסוגרת", lessons: 8, done: 2 },
-  { id: "k3", title: "קמפיינים ממומנים למתחילות", lessons: 10, done: 0 },
+// plan: the package that opens the course (see plans.ts)
+export const courses: { id: string; title: string; lessons: number; done: number; plan: PlanId }[] = [
+  { id: "k1", title: "גיוס לקוחות מאפס", lessons: 12, done: 7, plan: "base" },
+  { id: "k2", title: "שיחת מכירה שסוגרת", lessons: 8, done: 2, plan: "base" },
+  { id: "k3", title: "קמפיינים ממומנים למתחילים", lessons: 10, done: 0, plan: "plus" },
 ];
 export const agents = [
   { id: "g1", title: "כותבת תסריטים לרילס", subtitle: "נותנים נושא, מקבלים תסריט לפי השלבים", sf: "film", md: "movie" },

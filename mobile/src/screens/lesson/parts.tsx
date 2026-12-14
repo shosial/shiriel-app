@@ -62,23 +62,25 @@ export function TimeLine({ at, of, color, dark }: { at: number; of: number; colo
 export function Streak({ extra = 0 }: { extra?: number }) {
   const c = useColors();
   const days = ["א", "ב", "ג", "ד", "ה", "ו", "ש"];
+  // a finished lesson counts today, unless today is already counted
+  const add = extra > 0 && !streak.week[streak.todayIndex] ? 1 : 0;
   const week = streak.week.map((d, i) => d || (extra > 0 && i === streak.todayIndex));
   return (
     <View style={{ marginHorizontal: 16, backgroundColor: c.cell, borderRadius: 20, borderCurve: "continuous", padding: 18, gap: 14, boxShadow: c.shadow }}>
       <View style={{ flexDirection: "row", alignItems: "baseline", gap: 10 }}>
-        <Text style={{ fontFamily: font.numLight, fontSize: 40, lineHeight: 44, color: c.label }}>{streak.days + extra}</Text>
+        <Text style={{ fontFamily: font.numLight, fontSize: 40, lineHeight: 44, color: c.label }}>{streak.days + add}</Text>
         <View style={{ flex: 1 }}>
           <Text style={[type.headline as any, { color: c.label }]}>ימים ברצף</Text>
           <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>
-            {extra ? "היום נספר. כל הכבוד!" : `שיעור אחד היום שומר על הרצף. יש לכם ${streak.freezes} יום חופש השבוע.`}
+            {extra ? "היום נספר. כל הכבוד!" : streak.week[streak.todayIndex] ? `היום כבר נספר. יש לכם ${streak.freezes} יום חופש השבוע, למקרה שצריך.` : `צעד אחד היום שומר על הרצף. יש לכם ${streak.freezes} יום חופש השבוע.`}
           </Text>
         </View>
       </View>
       <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
         {days.map((d, i) => (
           <View key={d} style={{ alignItems: "center", gap: 6 }}>
-            <View style={{ width: 30, height: 30, borderRadius: 15, alignItems: "center", justifyContent: "center", backgroundColor: week[i] ? c.accent : c.fill, borderWidth: i === streak.todayIndex ? 2 : 0, borderColor: c.label }}>
-              {week[i] ? <Icon sf="checkmark" md="check" size={14} color={c.onAccent} weight="bold" /> : null}
+            <View style={{ width: 30, height: 30, borderRadius: 15, alignItems: "center", justifyContent: "center", backgroundColor: week[i] ? c.label : "transparent", borderWidth: week[i] ? 0 : i === streak.todayIndex ? 1.5 : StyleSheet.hairlineWidth * 2, borderColor: i === streak.todayIndex ? c.accent : c.tertiaryLabel }}>
+              {week[i] ? <Icon sf="checkmark" md="check" size={14} color={c.groupedBackground} weight="bold" /> : null}
             </View>
             <Text style={{ fontFamily: i === streak.todayIndex ? font.bold : font.regular, fontSize: 12, color: c.secondaryLabel }}>{d}</Text>
           </View>
@@ -96,7 +98,7 @@ export function TaskCard({ lesson }: { lesson: Lesson }) {
   return (
     <View style={{ marginHorizontal: 16, backgroundColor: c.hero, borderRadius: 24, borderCurve: "continuous", padding: 22, gap: 14 }}>
       <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>המשימה של היום</Text>
-      <Text style={{ fontFamily: font.bold, fontSize: 23, lineHeight: 30, color: c.onHero, writingDirection: "rtl" }}>{lesson.task.text}</Text>
+      <Text style={{ fontFamily: font.display, fontSize: 25, lineHeight: 31, color: c.onHero, writingDirection: "rtl" }}>{lesson.task.text}</Text>
       <Text style={[type.subhead as any, { color: c.onHero, opacity: 0.6 }]}>{lesson.task.why}</Text>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 20 }}>
         <Press onPress={() => (added ? router.navigate("/") : setAdded(true))} label={added ? "ל'היום שלי'" : "להוסיף להיום"}>
