@@ -36,3 +36,16 @@ expo-video (נכלל ב-Expo Go). שיעור עם קבצים מנגן אותם; 
 ## פתוח
 - אישור הסגנון והקול (אישה, "Danit"; אפשר גם קול גברי או שיבוט של הקול של שיריאל).
 - להקליט את 5 השיעורים הוויזואליים.
+
+## All lessons (14.12.2026)
+
+Shiriel approved the look and the voice (Danit) and asked to run it on every lesson. The voiceovers of the other
+39 lessons are made (vidIQ, 588 credits) and listed in `media-src/voice-batches.json`. To finish, in a session that
+can reach `assets.vidiq.com`:
+
+    node scripts/fetch-voice.mjs          # downloads 4 batch files, cuts them into media-src/<id>/line*.mp3 + voice.json
+    node scripts/lesson-video.mjs <id>    # for each lesson
+    # then add each lesson to mobile/src/content/media/index.ts
+
+Five visual lessons (setup-2, paid-2, ai-marketing-2, editing-1, editing-2) get the slide video now, and a real
+screen recording later.
