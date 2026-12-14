@@ -1,6 +1,7 @@
 // The student's journey (14.12.2026): one path from zero to a business, in stages, like a game map.
 // Each stage has lessons, tasks and one milestone at its end. The current stage is open, the next ones wait.
 // Stage names and contents are a first proposal: Shiriel will set the real ones from her method.
+// Every stage is open in every package (base included): packages differ only in human/community features.
 // Sample data for the demo; the real app loads the user's place on the path from the server.
 import type { PlanId } from "./plans";
 
@@ -36,8 +37,8 @@ export const stages: Stage[] = [
     { id: "j5b", kind: "lesson", title: "להעלות מחיר בלי לאבד לקוחות" },
     { id: "j5m", kind: "milestone", title: "₪10,000 בחודש" },
   ] },
-  { id: "j6", title: "צוות קטן ומערכות", promise: "להעביר עבודה הלאה ולשמור על האיכות", plan: "mentor", steps: [] },
-  { id: "j7", title: "עסק שעובד בשבילך", promise: "האסטרטגיה שלך, בליווי של שיריאל", plan: "mentor", steps: [] },
+  { id: "j6", title: "צוות קטן ומערכות", promise: "להעביר עבודה הלאה ולשמור על האיכות", plan: "base", steps: [] },
+  { id: "j7", title: "עסק שעובד בשבילך", promise: "האסטרטגיה שלך, ומערכות שמחזיקות את העסק", plan: "base", steps: [] },
 ];
 
 export const currentStageIndex = stages.findIndex(s => s.steps.some(x => !x.done));

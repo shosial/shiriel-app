@@ -1,5 +1,5 @@
 // Sample data for the demo only. All names are made up. The real app will load the user's data from the server.
-import type { PlanId } from "./plans";
+import { has, type PlanId } from "./plans";
 
 export type LeadStatus = "new" | "followup" | "meeting" | "closed" | "lost";
 
@@ -35,7 +35,8 @@ export const today = {
 export const tomorrow = [
   { id: "t1", time: "10:00", title: "שיחת מכירה עם נועה", sub: "סטודיו פילאטיס", tone: "sage" as const },
   { id: "t2", time: "13:30", title: "יום צילומים אצל לקוחה", sub: "סטורי לעמוד שלך", tone: "blush" as const },
-  { id: "t3", time: "18:00", title: "מפגש ליווי קבוצתי", sub: "בזום", tone: "sand" as const },
+  // the weekly live is in the advanced package only
+  ...(has("lives") ? [{ id: "t3", time: "18:00", title: "לייב שבועי עם שיריאל", sub: "בזום", tone: "sand" as const }] : []),
 ];
 
 export const leads = [
@@ -94,7 +95,7 @@ export const myCampaign = { name: "לידים לניהול סושיאל", spend:
 export const courses: { id: string; title: string; lessons: number; done: number; plan: PlanId }[] = [
   { id: "k1", title: "גיוס לקוחות מאפס", lessons: 12, done: 7, plan: "base" },
   { id: "k2", title: "שיחת מכירה שסוגרת", lessons: 8, done: 2, plan: "base" },
-  { id: "k3", title: "קמפיינים ממומנים למתחילים", lessons: 10, done: 0, plan: "plus" },
+  { id: "k3", title: "קמפיינים ממומנים למתחילים", lessons: 10, done: 0, plan: "base" },
 ];
 export const agents = [
   { id: "g1", title: "כותבת תסריטים לרילס", subtitle: "נותנים נושא, מקבלים תסריט לפי השלבים", sf: "film", md: "movie" },
@@ -139,7 +140,7 @@ export const meetings = [
   { id: "m1", day: "מחר, שלישי 17.11", time: "10:00", title: "שיחת מכירה עם נועה", sub: "סטודיו פילאטיס · בטלפון", source: "booking" },
   { id: "m2", day: "מחר, שלישי 17.11", time: "13:30", title: "יום צילומים אצל לקוחה", sub: "יואב, חנות אופניים" },
   { id: "m3", day: "חמישי 19.11", time: "11:00", title: "פולו-אפ עם דניאל", sub: "מסעדה שכונתית", source: "booking" },
-  { id: "m4", day: "ראשון 22.11", time: "18:00", title: "מפגש ליווי קבוצתי", sub: "בזום" },
+  ...(has("lives") ? [{ id: "m4", day: "ראשון 22.11", time: "18:00", title: "לייב שבועי עם שיריאל", sub: "בזום" }] : []),
 ];
 
 export type ContractStatus = "draft" | "sent" | "signed";
