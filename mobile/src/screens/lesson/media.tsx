@@ -3,9 +3,9 @@
 // the shared place in player.ts from the file's time. The shared controls (play, 10 seconds, speed, chapters) move
 // the file. Hebrew captions are drawn by the app under the video, right to left, and can be turned off.
 // Lessons without files keep the drawn frame and the timer, until they are produced.
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Text, View } from "react-native";
-import { useVideoPlayer, VideoView } from "expo-video";
+import { createVideoPlayer, VideoView } from "expo-video";
 import { cueAt, lessonMedia, type MediaTrack } from "@/content/media";
 import { font } from "@/theme/type";
 import { useColors } from "@/theme/colors";
@@ -27,20 +27,29 @@ export function LessonMedia({ lesson, form, captions = true, onToggleCaptions }:
   const s = usePlayer();
   const tone = useColors().label;
   const track = trackFor(lesson.id, form);
-  const vp = useVideoPlayer(null, p => { p.timeUpdateEventInterval = 0.25; p.loop = false; });
+  // the player is made with this form's file (the screen keys it by lesson), so the web view renders the same
+  // source the player has: setting it again later would reload the file and lose the press on play
+  // one player per file, made with its source and released when the view goes (the screen keys it by lesson).
+  // Not useVideoPlayer: on the web its first update replaces the source again, which reloads the file and
+  // drops a play that was just asked for.
+  const vp = useMemo(() => {
+    const p = createVideoPlayer((track ? (typeof track.src === "string" ? { uri: track.src } : track.src) : null) as any);
+    p.timeUpdateEventInterval = 0.25;
+    p.loop = false;
+    return p;
+  }, [track?.src]);
+  useEffect(() => () => vp.release(), [vp]);
   const attached = useRef(false);
 
-  // load the file of this form and hand it the clock, starting from the kept place
+  // hand this file the clock, starting from the kept place
   useEffect(() => {
     if (!track) return;
-    vp.replace(track.src as any);
-    if (!player.get().playing) vp.pause(); // on the web, replace() starts playing by itself
     vp.currentTime = position(lesson, form, player.get());
     vp.playbackRate = player.get().speed;
     player.attach({ play: () => vp.play(), pause: () => vp.pause() });
     attached.current = true;
     return () => { attached.current = false; player.attach(null); };
-  }, [track?.src, lesson.id, form]);
+  }, [vp, track?.src, lesson.id, form]);
 
   useEffect(() => {
     const a = vp.addListener("timeUpdate", e => { if (attached.current && player.get().playing) player.sync(e.currentTime); });

@@ -10,6 +10,7 @@ import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Section, Row } from "@/components/grouped-list";
+import { findLesson } from "@/data/lessons";
 import { Press, tap } from "@/components/press";
 import { Icon } from "@/components/icon";
 import { JourneyBar, Seal, WeekDots, two } from "@/components/journey";
@@ -67,9 +68,9 @@ function ContinueLesson() {
       <View style={[box, { flexDirection: "row", gap: 14, padding: 12 }]}>
         <Image source={it.cover} style={{ width: 96, height: 112, borderRadius: 12 }} contentFit="cover" />
         <View style={{ flex: 1, gap: 6 }}>
-          <Text style={{ fontFamily: font.bold, fontSize: 13, color: c.accent }}>{kindLabel[it.kind]} · שיעור 8</Text>
+          <Text style={{ fontFamily: font.bold, fontSize: 13, color: c.accent }}>{kindLabel[it.kind]} · שיעור {findLesson(it.lessonId).number}</Text>
           <Text style={{ fontFamily: font.display, fontSize: 18, lineHeight: 23, color: c.label }}>{it.title}</Text>
-          <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>{it.minutes} דק׳ · {Math.round((it.progress ?? 0) * 100)}% · עצרת בפרק 3</Text>
+          <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>{it.progress ? `${it.minutes} דק׳ · ${Math.round(it.progress * 100)}% · עצרת בפרק 3` : `${it.minutes} דק׳ · סרטון עם קריינות`}</Text>
           <View style={{ height: 4, borderRadius: 2, backgroundColor: c.fill, flexDirection: "row", marginTop: 4 }}><View style={{ width: `${(it.progress ?? 0) * 100}%`, borderRadius: 2, backgroundColor: c.accent }} /></View>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginTop: "auto" }}>
             <Text style={[type.headline as any, { color: c.label }]}>להמשיך</Text>

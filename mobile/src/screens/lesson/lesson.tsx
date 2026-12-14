@@ -153,8 +153,8 @@ export function LessonScreen({ id }: { id?: string }) {
       {form === "quiz" ? (heard ? <Quiz lesson={lesson} /> : <QuizLocked lesson={lesson} />) : (
         <>
           {/* a produced lesson plays its real file (media.tsx); the others still show the drawn frame */}
-          {form === "video" ? (hasFile ? <LessonMedia lesson={lesson} form="video" captions={captions} onToggleCaptions={() => setCaptions(x => !x)} /> : <VideoFrame lesson={lesson} />) : <AudioFrame lesson={lesson} />}
-          {form === "audio" && hasFile ? <LessonMedia lesson={lesson} form="audio" /> : null}
+          {form === "video" ? (hasFile ? <LessonMedia key={lesson.id} lesson={lesson} form="video" captions={captions} onToggleCaptions={() => setCaptions(x => !x)} /> : <VideoFrame lesson={lesson} />) : <AudioFrame lesson={lesson} />}
+          {form === "audio" && hasFile ? <LessonMedia key={lesson.id} lesson={lesson} form="audio" /> : null}
           <View style={{ paddingHorizontal: 20, gap: 18 }}>
             <TimeLine at={at} of={of} />
             <Controls />

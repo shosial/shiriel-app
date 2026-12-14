@@ -164,6 +164,16 @@ for (const [k, b] of beats.entries()) {
   b.png = path.join(work, `beat-${String(k).padStart(3, "0")}.png`);
   await page.screenshot({ path: b.png });
 }
+// a cover for the library and "continue" cards (400x500, like assets/covers)
+await page.setViewportSize({ width: 400, height: 500 });
+await page.setContent(`<!doctype html><html dir="rtl" lang="he"><head><style>${css}body{width:400px;height:500px}</style></head><body>
+  <div style="width:400px;height:500px;background:${C.ink};color:${C.paper};padding:34px 30px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end">
+  <div class="ghost" style="left:-10px;top:-20px;font-size:220px;color:rgba(250,247,242,.06)">${lesson.number}</div>
+  <div style="font-size:19px;font-weight:700;color:#e9a385">${esc(domain.course)}</div>
+  <div style="font-size:50px;font-weight:800;line-height:1.02;margin-top:12px">${esc(lesson.title)}</div>
+  <div style="margin-top:22px;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;opacity:.8"><span style="width:34px;height:34px;border-radius:17px;background:${C.paper};display:inline-flex;align-items:center;justify-content:center"><span style="border-left:11px solid ${C.ink};border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px;transform:scaleX(-1)"></span></span>סרטון</div></div></body></html>`);
+await page.evaluate(() => document.fonts.ready);
+await page.screenshot({ path: path.join(outDir, "cover.jpg"), type: "jpeg", quality: 88 });
 await browser.close();
 
 // ---- the sound ----

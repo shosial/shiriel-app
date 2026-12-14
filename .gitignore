@@ -5,3 +5,4 @@ node_modules
 
 # lesson video work files (slides, wav); the voice mp3 + voice.json stay
 media-src/*/build/
+media-src/build/
