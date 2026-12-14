@@ -61,3 +61,12 @@ test("unknown areas and agents fail loudly", () => {
   assert.throws(() => material(["nope"]));
   assert.throws(() => systemPrompt("nope"));
 });
+
+test("lessons that show actions on screen are video only (no audio, no drive mode)", () => {
+  // Shiriel, 14.12.2026: screen demos and tool walkthroughs cannot be followed by ear
+  const visual = new Set(["setup-2", "paid-2", "ai-marketing-2", "editing-1", "editing-2"]);
+  for (const d of domains) for (const l of d.lessons) {
+    if (l.visualOnly !== undefined) assert.equal(typeof l.visualOnly, "boolean", `${l.id}: visualOnly must be true or false`);
+    assert.equal(Boolean(l.visualOnly), visual.has(l.id), `${l.id}: visualOnly`);
+  }
+});

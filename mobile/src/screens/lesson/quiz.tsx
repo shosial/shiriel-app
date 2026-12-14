@@ -2,7 +2,7 @@
 // A wrong answer gets a gentle "almost" with the reason, and the question comes back at the end until it is right.
 // No hearts and no penalty: the audience is afraid of failing, so the quiz encourages instead of locking.
 // At the end: the result, the streak for this week (Sunday to Saturday) and one task for today.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import Animated, { FadeIn, FadeInDown } from "react-native-reanimated";
 import { Press, tap } from "@/components/press";
@@ -13,6 +13,7 @@ import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
 import type { Lesson, Question } from "@/data/lessons";
 import { Streak, TaskCard } from "./parts";
+import { player } from "./player";
 
 function Option({ text, on, state, onPress }: { text: string; on: boolean; state?: "right" | "wrong"; onPress?: () => void }) {
   const c = useColors();
@@ -93,7 +94,10 @@ export function Quiz({ lesson }: { lesson: Lesson }) {
   const [missed, setMissed] = useState<Set<number>>(new Set());
 
   const n = lesson.quiz.length;
-  if (step >= queue.length) {
+  const over = step >= queue.length;
+  // the lesson is complete once it was heard and its quiz finished
+  useEffect(() => { if (over) player.quizDone(lesson.id); }, [over, lesson.id]);
+  if (over) {
     const score = n - missed.size;
     return (
       <Animated.View entering={FadeInDown.duration(380)} style={{ gap: 22 }}>

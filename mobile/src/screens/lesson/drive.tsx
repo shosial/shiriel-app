@@ -1,6 +1,6 @@
 // Drive mode: the audio lessons on one dark screen with big buttons and nothing to type.
 // It plays the course in a row: at the end of a lesson it goes on to the next one by itself,
-// and it always continues from where it stopped. (Real app: background play and the lock screen.)
+// and it always continues from where it stopped. Visual lessons (lesson.visualOnly) are skipped: they need the screen. (Real app: background play and the lock screen.)
 import { useEffect } from "react";
 import { Text, View } from "react-native";
 import { useRouter } from "expo-router";
@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Press } from "@/components/press";
 import { Icon } from "@/components/icon";
 import { font } from "@/theme/type";
-import { findLesson, lessons } from "@/data/lessons";
+import { audioLessons, findLesson } from "@/data/lessons";
 import { player, position, total, usePlayer } from "./player";
 import { TimeLine } from "./parts";
 
@@ -34,7 +34,7 @@ export function Drive() {
   const l = findLesson(s.lessonId);
   const at = position(l, "audio", s);
   const of = total(l, "audio");
-  const rest = lessons.slice(lessons.indexOf(l) + 1);
+  const rest = audioLessons.slice(audioLessons.indexOf(l) + 1); // visual lessons are not heard in the car
   const restMin = Math.round(rest.reduce((m, x) => m + total(x, "audio"), 0) / 60);
   const speeds = [1, 1.25, 1.5, 2];
 

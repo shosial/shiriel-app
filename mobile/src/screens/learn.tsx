@@ -12,7 +12,7 @@ import { type } from "@/theme/type";
 import { agents, courses } from "@/data/demo";
 import { Press } from "@/components/press";
 import { font } from "@/theme/type";
-import { lessons, fmt } from "@/data/lessons";
+import { audioLessons, lessons, fmt } from "@/data/lessons";
 import { player, position, total, usePlayer } from "./lesson/player";
 import { Streak } from "./lesson/parts";
 import { useState } from "react";
@@ -148,7 +148,7 @@ export function Learn() {
           </View>
           <Streak />
           <Section header="בדרך" footer="השיעורים ברצף, בשמע, עם כפתורים גדולים. ממשיכים מאיפה שעצרתם.">
-            <Row title="מצב נסיעה" subtitle={`${lessons.length} שיעורים ברצף, ${Math.round(lessons.reduce((m, x) => m + total(x, "audio"), 0) / 60)} דק'`} href="/drive" />
+            <Row title="מצב נסיעה" subtitle={`${audioLessons.length} שיעורים ברצף, ${Math.round(audioLessons.reduce((m, x) => m + total(x, "audio"), 0) / 60)} דק'`} href="/drive" />
           </Section>
           <Section header="סוכני AI" footer="כל סוכן עושה עבודה אחת, לפי השיטה שלמדתם בקורס.">
             {agents.map(g => <Row key={g.id} title={g.title} subtitle={g.subtitle} onPress={() => {}} />)}
