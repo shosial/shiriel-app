@@ -6,7 +6,7 @@ want to binge: always see what is next and which stage you are in. Plus a small 
 Research and the three directions: Claude Doc "Si שיווק חכם: מחקר ועיצוב פרימיום" (in the project),
 boards in the project files `premium-design/`.
 
-## Direction B "magazine" (recommended, built in this PR; waiting for her pick)
+## Direction B "magazine" (chosen by Shiriel 14.12.2026)
 - Everything approved stays: warm paper, warm ink, one terracotta accent, Heebo for all reading and tapping.
 - New: headlines and big numerals in a Hebrew serif, Frank Ruhl Libre (OFL, `mobile/assets/fonts`).
 - The one next step sits on a dark ink card (was soft terracotta). The soft terracotta stays for the studio (`soft`).
@@ -25,7 +25,6 @@ boards in the project files `premium-design/`.
 | Packages | `data/plans.ts`, `screens/plans.tsx` | every stage and course has `plan`; outside the package = lock chip -> packages screen |
 
 ## Open (for Shiriel)
-- Pick A, B or C.
 - Stage names and contents (first proposal in `data/journey.ts`), milestone list.
 - Packages: names, what each includes, prices. The lock must also be enforced on the server (later stage).
 - The goal: set by the student on joining (amount + date). Today it is sample data.
