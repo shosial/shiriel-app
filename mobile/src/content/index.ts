@@ -9,6 +9,17 @@ import strategy from "./strategy.json";
 import organic from "./organic.json";
 import paid from "./paid.json";
 import management from "./management.json";
+import finance from "./finance.json";
+import salesPsychology from "./sales-psychology.json";
+import clientPsychology from "./client-psychology.json";
+import packages from "./packages.json";
+import aiMarketing from "./ai-marketing.json";
+import ugc from "./ugc.json";
+import editing from "./editing.json";
+import acquisition from "./acquisition.json";
+import copywriting from "./copywriting.json";
+import clientWork from "./client-work.json";
+import mindset from "./mindset.json";
 
 export type ContentChapter = { title: string; slide: string[]; show: string; say: string; audioOnly?: string };
 export type ContentLesson = {
@@ -22,8 +33,12 @@ export type Domain = {
   sources: { title: string; url: string }[];
 };
 
-// the order the areas are learned in: set up the business, know who to talk to, bring people, sell, run it
-export const domains = [businessSetup, strategy, organic, sales, paid, management] as unknown as Domain[];
+// the order the areas are learned in: mindset first, set up the business, know who to talk to, find and bring people,
+// sell, then run the work and the money
+export const domains = [
+  mindset, businessSetup, strategy, acquisition, organic, copywriting, editing, aiMarketing, ugc,
+  sales, salesPsychology, clientPsychology, packages, paid, clientWork, management, finance,
+] as unknown as Domain[];
 
 // Hebrew speech runs at about 2.2 words a second; the lengths are estimates until real recordings exist
 const seconds = (text: string) => Math.max(20, Math.round(text.split(/\s+/).filter(Boolean).length / 2.2));

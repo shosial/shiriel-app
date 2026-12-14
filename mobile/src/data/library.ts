@@ -37,6 +37,17 @@ function courseItems(): Item[] {
     sales: require("../../assets/covers/sales-call.jpg"),
     paid: require("../../assets/covers/first-campaign.jpg"),
     management: require("../../assets/covers/pricing.jpg"),
+    "finance": require("../../assets/covers/finance.jpg"),
+    "sales-psychology": require("../../assets/covers/sales-psychology.jpg"),
+    "client-psychology": require("../../assets/covers/client-psychology.jpg"),
+    "packages": require("../../assets/covers/packages.jpg"),
+    "ai-marketing": require("../../assets/covers/ai-marketing.jpg"),
+    "ugc": require("../../assets/covers/ugc.jpg"),
+    "editing": require("../../assets/covers/editing.jpg"),
+    "acquisition": require("../../assets/covers/acquisition.jpg"),
+    "copywriting": require("../../assets/covers/copywriting.jpg"),
+    "client-work": require("../../assets/covers/client-work.jpg"),
+    "mindset": require("../../assets/covers/mindset.jpg"),
   };
   return domains.map(d => {
     const ls = courseLessons.filter(l => l.courseId === d.id);
@@ -48,4 +59,4 @@ function courseItems(): Item[] {
   });
 }
 
-export const libraryCount = 70;
+export const libraryCount = 81;
