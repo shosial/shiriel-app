@@ -28,18 +28,14 @@ Users get access after paying (Morning payment page → email added to the allow
   large titles, inset grouped lists, system colors (`src/theme/colors.ts`), SF Symbols (Material on Android/web), dark mode.
 - Right to left: `expo-localization` forcesRTL in app.json for native; on the web the root view carries `lang="he" dir="rtl"`.
 - `public/` (the first PWA shell) stays until the app's web build replaces it.
-- The look ("warm and soft", approved by Shiriel 28.11.2026, made premium 14.12.2026 as direction B "magazine",
-  see `docs/premium-design.md`): warm paper background (#f4efe7), warm ink text (#1d1814), cream surfaces, the next step
-  on a dark ink card, one terracotta accent (#b9532e) only for progress (current stage, today, next milestone).
-  All values live in `src/theme/colors.ts`, with a dark version. Type (`src/theme/type.ts`): headlines and big numerals
-  in the Hebrew serif Frank Ruhl Libre, everything you read and tap in Heebo, Poppins for small Latin labels and times
-  (files in `mobile/assets/fonts`). Editorial layout, not a dashboard: the logo on the home screen, hairline rules,
-  numbered lists, big light numerals, seals for milestones, soft rounded cards and buttons.
-  No handwriting font (dropped 28.11.2026: Shiriel found it unprofessional). Names use Heebo medium.
+- The look ("warm and soft", approved by Shiriel 28.11.2026; 14.12.2026 she chose style 2 "airy and soft" after
+  rejecting the serif "magazine" look and the no-card editorial layout, see `docs/premium-design.md`): light warm
+  background (#faf7f2), warm ink text (#2a241f), white cards with soft corners (16-20) and a faint outline, the next step
+  on a soft terracotta card (#f1e3d6) with a dark rounded button, one terracotta accent (#b9532e) only for progress.
+  All values live in `src/theme/colors.ts`, with a dark version. Type (`src/theme/type.ts`): ONE Hebrew sans,
+  Assistant (static weights 300-800 in `mobile/assets/fonts`), headlines extra bold; Poppins only for small Latin labels.
+  No serif, no handwriting font (dropped 28.11.2026). Real covers (`mobile/assets/covers`, `scripts/make-covers.mjs`).
   Avoid the "made with AI" look: no purple, gradients, glow, sparkle icons, confetti, emoji or pastel tiles everywhere.
-  No rounded cards or pill buttons (14.12.2026: Shiriel felt they made it look AI): sections sit under a 1.5px ink rule
-  with hairlines between rows, radius 2-4, the next step is a full-bleed ink band. Real covers (`mobile/assets/covers`,
-  `scripts/make-covers.mjs`) make it feel real.
   Every tab has the top bar (`components/app-header.tsx`: avatar, bell, logo, search). Tabs: בית, ספרייה, המסלול שלי,
   העוזר, העסק שלי (leads, calls, content and money live under העסק שלי). Home: stage bar, the one next step first,
   continue the lesson, streak and money, the next milestone, today's steps 01-05.

@@ -25,7 +25,7 @@ function PieceCard({ p, onPress }: { p: Piece; onPress: () => void }) {
   const [sf, md] = kindIcon[p.kind];
   return (
     <Press onPress={onPress} label={p.title} style={{ marginHorizontal: 20 }}>
-      <View style={{ backgroundColor: c.cell, borderRadius: 4, borderCurve: "continuous", padding: 18, gap: 10, boxShadow: c.shadow }}>
+      <View style={{ backgroundColor: c.cell, borderRadius: 14, borderCurve: "continuous", padding: 18, gap: 10, boxShadow: c.shadow }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
           <Icon sf={sf} md={md} size={18} color={c.accent} />
           <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold, flex: 1 }]}>{p.kind}</Text>
@@ -57,7 +57,7 @@ export function Results() {
       </View>
 
       <Press onPress={() => router.push("/studio/video/r1")} label="3 סרטונים ערוכים" style={{ marginHorizontal: 20 }}>
-        <View style={{ backgroundColor: c.tint, borderRadius: 4, borderCurve: "continuous", padding: 18, flexDirection: "row", alignItems: "center", gap: 14 }}>
+        <View style={{ backgroundColor: c.tint, borderRadius: 14, borderCurve: "continuous", padding: 18, flexDirection: "row", alignItems: "center", gap: 14 }}>
           <View style={{ flexDirection: "row", gap: 4 }}>
             {["#2f2721", "#6b5444", "#a5694f"].map(t => <View key={t} style={{ width: 22, height: 38, borderRadius: 5, backgroundColor: t, borderWidth: 1, borderColor: c.onTint }} />)}
           </View>

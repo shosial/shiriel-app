@@ -38,7 +38,7 @@ function ContinueCard() {
     { key: "quiz" as const, label: "חידון", sf: "checklist", md: "quiz" },
   ];
   return (
-    <View style={{ backgroundColor: c.hero, paddingHorizontal: 20, paddingVertical: 24, gap: 16 }}>
+    <View style={{ backgroundColor: c.hero, marginHorizontal: 20, borderRadius: 20, borderCurve: "continuous", padding: 20, gap: 16 }}>
       <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>ממשיכים ללמוד</Text>
       <View style={{ gap: 4 }}>
         <Text style={{ fontFamily: font.display, fontSize: 26, lineHeight: 32, color: c.onHero, writingDirection: "rtl" }}>{l.title}</Text>
@@ -63,7 +63,7 @@ export function AskBar() {
   const c = useColors();
   const router = useRouter();
   return (
-    <Pressable accessibilityRole="link" onPress={() => router.navigate("/ask")} style={({ pressed }) => ({ marginHorizontal: 20, flexDirection: "row", alignItems: "center", gap: 10, opacity: pressed ? 0.6 : 1, borderTopWidth: StyleSheet.hairlineWidth, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: c.separator, paddingVertical: 15 })}>
+    <Pressable accessibilityRole="link" onPress={() => router.navigate("/ask")} style={({ pressed }) => ({ marginHorizontal: 20, flexDirection: "row", alignItems: "center", gap: 10, opacity: pressed ? 0.6 : 1, backgroundColor: c.soft, borderRadius: 18, paddingVertical: 15, paddingHorizontal: 16 })}>
         <Icon sf="text.bubble" md="chat_bubble" size={20} color={c.label} />
         <Text style={[type.body as any, { color: c.label, flex: 1 }]}>לשאול את העוזרת…</Text>
     </Pressable>
@@ -74,7 +74,7 @@ function Stat({ value, label }: { value: string; label: string }) {
   const c = useColors();
   return (
     <View style={{ gap: 2 }}>
-      <Text style={{ fontFamily: font.numLight, fontSize: 38, lineHeight: 42, color: c.label }}>{value}</Text>
+      <Text style={{ fontFamily: font.numLight, fontSize: 30, lineHeight: 36, color: c.label }}>{value}</Text>
       <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>{label}</Text>
     </View>
   );
@@ -89,7 +89,7 @@ function Goal() {
   const doneSteps = all.filter(x => x.done).length;
   const next = stages[currentStageIndex].steps.find(x => !x.done);
   return (
-    <View style={{ marginHorizontal: 20, gap: 14, borderTopWidth: 1.5, borderTopColor: c.label, paddingTop: 16 }}>
+    <View style={{ marginHorizontal: 20, gap: 14, backgroundColor: c.cell, borderRadius: 18, borderCurve: "continuous", borderWidth: 1, borderColor: c.separator, padding: 18 }}>
       <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>היעד שלך, במילים שלך</Text>
       <Text style={{ fontFamily: font.display, fontSize: 24, lineHeight: 32, color: c.label, writingDirection: "rtl" }}>״{a.goal}״</Text>
       <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{a.today} · {a.hours} שעות בשבוע · בערך {weeksAt(a.hours)} שבועות</Text>
@@ -107,7 +107,7 @@ function Goal() {
       ) : null}
       <View style={{ gap: 6 }}>
         <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>{doneSteps} מתוך {all.length} צעדים</Text>
-        <Progress value={doneSteps / all.length} color={c.label} />
+        <Progress value={doneSteps / all.length} color={c.accent} />
       </View>
     </View>
   );

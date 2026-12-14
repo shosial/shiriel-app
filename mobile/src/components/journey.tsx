@@ -13,7 +13,7 @@ export function JourneyBar({ count, current, progress }: { count: number; curren
   return (
     <View style={{ flexDirection: "row", gap: 4 }} accessibilityRole="progressbar" accessibilityLabel={`שלב ${current + 1} מתוך ${count}`}>
       {Array.from({ length: count }, (_, i) => (
-        <View key={i} style={{ flex: 1, height: 4, borderRadius: 2, overflow: "hidden", backgroundColor: i < current ? c.label : c.fill, flexDirection: "row" }}>
+        <View key={i} style={{ flex: 1, height: 4, borderRadius: 12, overflow: "hidden", backgroundColor: i < current ? c.label : c.fill, flexDirection: "row" }}>
           {i === current ? <View style={{ width: `${Math.max(0.08, progress) * 100}%`, backgroundColor: c.accent }} /> : null}
         </View>
       ))}
@@ -63,7 +63,7 @@ export function WeekDots({ week, today }: { week: boolean[]; today: number }) {
 export function LockChip({ plan }: { plan: PlanId }) {
   const c = useColors();
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 4, borderWidth: 1, borderColor: c.tertiaryLabel, borderRadius: 4, paddingHorizontal: 9, paddingVertical: 2 }}>
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 4, borderWidth: 1, borderColor: c.tertiaryLabel, borderRadius: 14, paddingHorizontal: 9, paddingVertical: 2 }}>
       <Icon sf="lock" md="lock" size={11} color={c.secondaryLabel} />
       <Text style={{ fontFamily: font.medium, fontSize: 12, color: c.secondaryLabel }}>{`ב${planName(plan)}`}</Text>
     </View>

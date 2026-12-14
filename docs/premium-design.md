@@ -33,6 +33,12 @@ Shiriel still felt "AI"; the rounded cards and pill buttons were the cause. Insp
 - Path setup: where do you want to get (free text), where are you today, hours a week, what worries you -> a path with a time estimate.
 - העוזר: WhatsApp band, ready-made starters, chat.
 
+## 14.12, round 3: style 2 "airy and soft"
+She did not like round 2's look or the serif font. From a board of 4 styles on the same home screen
+(Rubik white cards / Assistant airy / IBM Plex sharp / Heebo dark) she chose **2: Assistant, airy and soft**:
+one sans font (Assistant), white cards with soft corners, next step on a soft terracotta card, dark rounded button.
+The structure from round 2 (tabs, top bar, path setup, library, assistant) stays.
+
 ## Open (for Shiriel)
 - Stage names and contents (first proposal in `data/journey.ts`), milestone list.
 - Packages: names, what each includes, prices. The lock must also be enforced on the server (later stage).

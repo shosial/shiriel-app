@@ -39,7 +39,7 @@ export function Business() {
         <Big value={String(leads.filter(l => l.status === "closed").length)} label="לקוחות" />
         <Big value={String(open)} label="לידים פתוחים" />
       </View>
-      <View style={{ marginHorizontal: 20, borderTopWidth: 1.5, borderTopColor: c.label }}>
+      <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 18, borderCurve: "continuous", borderWidth: 1, borderColor: c.separator, paddingHorizontal: 16 }}>
         {areas.map((a, i) => (
           <Press key={a.title} role="link" label={a.title} onPress={() => router.push(a.href)}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 14, paddingVertical: 18, borderTopWidth: i ? StyleSheet.hairlineWidth : 0, borderTopColor: c.separator }}>

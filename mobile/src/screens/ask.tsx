@@ -46,12 +46,12 @@ export function Ask() {
   const send = () => { if (draft.trim()) { ask(draft.trim()); setDraft(""); } };
   return (
     <Screen tab title="העוזר" subtitle="עונה רק מתוך החומרים של שיריאל, ומראה מאיפה.">
-      <View style={{ backgroundColor: c.hero, paddingHorizontal: 20, paddingVertical: 22, gap: 12 }}>
+      <View style={{ backgroundColor: c.hero, marginHorizontal: 20, borderRadius: 20, borderCurve: "continuous", padding: 20, gap: 12 }}>
         <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>העוזר האישי שלך</Text>
         <Text style={{ fontFamily: font.display, fontSize: 24, lineHeight: 30, color: c.onHero }}>גם בוואטסאפ, בכל שעה</Text>
         <Text style={[type.subhead as any, { color: c.heroSub }]}>מזכיר את הצעד הבא, עונה על שאלות ומעביר לשיריאל מה שצריך אותה.</Text>
         <Press label="לפתוח בוואטסאפ" onPress={() => setWa(true)} style={{ alignSelf: "flex-start", marginTop: 4 }}>
-          <View style={{ backgroundColor: c.onHero, borderRadius: 2, paddingVertical: 12, paddingHorizontal: 22, flexDirection: "row", alignItems: "center", gap: 8 }}>
+          <View style={{ backgroundColor: c.onHero, borderRadius: 12, paddingVertical: 12, paddingHorizontal: 22, flexDirection: "row", alignItems: "center", gap: 8 }}>
             <Icon sf="message" md="chat" size={17} color={c.hero} />
             <Text style={[type.headline as any, { color: c.hero }]}>{wa ? "נפתח בוואטסאפ" : "לפתוח בוואטסאפ"}</Text>
           </View>
@@ -60,7 +60,7 @@ export function Ask() {
       {!msgs.length ? (
         <View style={{ paddingHorizontal: 20, gap: 10 }}>
           <Text style={[type.section as any, { color: c.label }]}>אפשר להתחיל מכאן</Text>
-          <View style={{ borderTopWidth: 1.5, borderTopColor: c.label }}>
+          <View style={{ backgroundColor: c.cell, borderRadius: 18, borderCurve: "continuous", borderWidth: 1, borderColor: c.separator, paddingHorizontal: 16 }}>
             {starters.map((t, i) => (
               <Pressable key={t} onPress={() => ask(t)} accessibilityRole="button"
                 style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 15, borderTopWidth: i ? StyleSheet.hairlineWidth : 0, borderTopColor: c.separator, opacity: pressed ? 0.55 : 1 })}>
@@ -76,11 +76,11 @@ export function Ask() {
           {msgs.map((m, i) => <Bubble key={i} mine={m.mine} text={m.text} source={m.source} />)}
         </View>
       )}
-      <View style={{ marginHorizontal: 20, flexDirection: "row", alignItems: "center", gap: 8, borderTopWidth: 1.5, borderTopColor: c.label, paddingTop: 10 }}>
+      <View style={{ marginHorizontal: 20, flexDirection: "row", alignItems: "center", gap: 8, backgroundColor: c.cell, borderRadius: 18, borderCurve: "continuous", borderWidth: 1, borderColor: c.separator, paddingVertical: 6, paddingHorizontal: 14 }}>
         <TextInput value={draft} onChangeText={setDraft} onSubmitEditing={send} placeholder="לכתוב שאלה" placeholderTextColor={c.tertiaryLabel}
           style={{ flex: 1, fontSize: 17, fontFamily: font.regular, color: c.label, textAlign: "right", paddingVertical: 6 }} accessibilityLabel="שאלה לעוזר" />
         <Pressable onPress={send} accessibilityRole="button" accessibilityLabel="שליחה"
-          style={{ width: 38, height: 38, borderRadius: 2, backgroundColor: c.tint, alignItems: "center", justifyContent: "center" }}>
+          style={{ width: 38, height: 38, borderRadius: 12, backgroundColor: c.tint, alignItems: "center", justifyContent: "center" }}>
           <Icon sf="arrow.up" md="arrow_upward" size={18} color={c.onTint} weight="bold" />
         </Pressable>
       </View>

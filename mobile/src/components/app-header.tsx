@@ -26,7 +26,7 @@ export function AppHeader() {
   return (
     <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 20, height: 44 }}>
       <Press role="link" label="חיפוש בספרייה" onPress={() => router.navigate("/library")}>
-        <View style={{ width: 38, height: 38, borderRadius: 2, borderWidth: 1, borderColor: c.separator, alignItems: "center", justifyContent: "center" }}>
+        <View style={{ width: 38, height: 38, borderRadius: 12, borderWidth: 1, borderColor: c.separator, alignItems: "center", justifyContent: "center" }}>
           <Icon sf="magnifyingglass" md="search" size={19} color={c.label} />
         </View>
       </Press>

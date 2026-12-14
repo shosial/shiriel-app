@@ -15,7 +15,7 @@ if (process.env.EXPO_OS === "web" && typeof document !== "undefined") {
 
 export default function RootLayout() {
   const scheme = useColorScheme();
-  // the brand fonts (Heebo, Poppins); the first frame waits for them so text never jumps
+  // the brand fonts (Assistant, Poppins); the first frame waits for them so text never jumps
   const [fontsReady] = useFonts(fontFiles);
   // the opening animation of the logo, once per launch, over the first screen
   const [intro, setIntro] = useState(true);

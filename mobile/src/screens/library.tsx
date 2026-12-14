@@ -33,7 +33,7 @@ export function Library() {
             );
           })}
         </ScrollView>
-        <View style={{ marginHorizontal: 20, flexDirection: "row", alignItems: "center", gap: 10, borderBottomWidth: 1.5, borderBottomColor: c.label, paddingVertical: 8 }}>
+        <View style={{ marginHorizontal: 20, flexDirection: "row", alignItems: "center", gap: 10, borderBottomWidth: 1, borderBottomColor: c.separator, paddingVertical: 8 }}>
           <Icon sf="magnifyingglass" md="search" size={18} color={c.secondaryLabel} />
           <TextInput value={q} onChangeText={setQ} placeholder="חיפוש בספרייה" placeholderTextColor={c.tertiaryLabel} accessibilityLabel="חיפוש בספרייה"
             style={{ flex: 1, fontSize: 17, fontFamily: font.regular, color: c.label, textAlign: "right", padding: 0 }} />
@@ -41,7 +41,7 @@ export function Library() {
       </View>
       <View style={{ paddingHorizontal: 20, gap: 4 }}>
         <Text style={[type.section as any, { color: c.label, paddingBottom: 6 }]}>{q.trim() ? "תוצאות" : "מומלץ בשבילך"}</Text>
-        <View style={{ borderTopWidth: 1.5, borderTopColor: c.label }}>
+        <View style={{ backgroundColor: c.cell, borderRadius: 18, borderCurve: "continuous", borderWidth: 1, borderColor: c.separator, paddingHorizontal: 14 }}>
           {shown.map((i, n) => <ItemRow key={i.id} item={i} first={n === 0} />)}
           {!shown.length ? <Text style={[type.callout as any, { color: c.secondaryLabel, paddingVertical: 20 }]}>לא מצאנו. אפשר לשאול את העוזר.</Text> : null}
         </View>

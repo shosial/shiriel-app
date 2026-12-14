@@ -46,7 +46,7 @@ export function Drive() {
           <Text style={{ fontFamily: font.bold, fontSize: 17, color: ink }}>מצב נסיעה</Text>
         </View>
         <Press onPress={() => (router.canGoBack() ? router.back() : router.replace("/learn"))} label="סגירה">
-          <View style={{ paddingVertical: 10, paddingHorizontal: 18, borderRadius: 4, borderWidth: 1, borderColor: "rgba(243,236,227,0.3)" }}>
+          <View style={{ paddingVertical: 10, paddingHorizontal: 18, borderRadius: 14, borderWidth: 1, borderColor: "rgba(243,236,227,0.3)" }}>
             <Text style={{ fontFamily: font.medium, fontSize: 16, color: ink }}>סגירה</Text>
           </View>
         </Press>
@@ -73,13 +73,13 @@ export function Drive() {
         </View>
         <View style={{ flexDirection: "row", justifyContent: "center", gap: 14 }}>
           <Press onPress={() => player.setSpeed(speeds[(speeds.indexOf(s.speed) + 1) % speeds.length])} label={`מהירות ${s.speed}`}>
-            <View style={{ paddingVertical: 14, paddingHorizontal: 22, borderRadius: 4, backgroundColor: "rgba(243,236,227,0.1)" }}>
+            <View style={{ paddingVertical: 14, paddingHorizontal: 22, borderRadius: 14, backgroundColor: "rgba(243,236,227,0.1)" }}>
               <Text style={{ fontFamily: font.numMedium, fontSize: 18, color: ink }}>{s.speed}x</Text>
             </View>
           </Press>
           {rest.length ? (
             <Press onPress={player.next} label="לשיעור הבא">
-              <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 14, paddingHorizontal: 22, borderRadius: 4, backgroundColor: "rgba(243,236,227,0.1)" }}>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 14, paddingHorizontal: 22, borderRadius: 14, backgroundColor: "rgba(243,236,227,0.1)" }}>
                 <Text style={{ fontFamily: font.bold, fontSize: 18, color: ink }}>לשיעור הבא</Text>
                 <Icon sf="forward.end.fill" md="skip_previous" size={20} color={ink} />
               </View>

@@ -9,7 +9,7 @@ import { font, type } from "@/theme/type";
 export function Chip({ label, on, onPress, strike }: { label: string; on?: boolean; onPress?: () => void; strike?: boolean }) {
   const c = useColors();
   const body = (
-    <View style={{ borderRadius: 4, paddingHorizontal: 12, paddingVertical: 7, backgroundColor: on ? c.tint : c.cell, borderWidth: 1, borderColor: on ? c.tint : c.separator }}>
+    <View style={{ borderRadius: 14, paddingHorizontal: 12, paddingVertical: 7, backgroundColor: on ? c.tint : c.cell, borderWidth: 1, borderColor: on ? c.tint : c.separator }}>
       <Text style={{ fontFamily: font.medium, fontSize: 14, color: on ? c.onTint : c.label, textDecorationLine: strike ? "line-through" : "none" }}>{label}</Text>
     </View>
   );
@@ -35,7 +35,7 @@ export function Bubble({ mine, text, note }: { mine?: boolean; text: string; not
 export function Match({ value, small }: { value: number; small?: boolean }) {
   const c = useColors();
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: c.blush, borderRadius: 4, paddingHorizontal: small ? 8 : 10, paddingVertical: small ? 3 : 5, alignSelf: "flex-start" }}>
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: c.blush, borderRadius: 14, paddingHorizontal: small ? 8 : 10, paddingVertical: small ? 3 : 5, alignSelf: "flex-start" }}>
       <Text style={{ fontFamily: font.numMedium, fontSize: small ? 12 : 13, color: c.blushInk }}>{value}%</Text>
       <Text style={{ fontFamily: font.medium, fontSize: small ? 12 : 13, color: c.blushInk }}>בסגנון</Text>
     </View>
@@ -55,7 +55,7 @@ export function ScaleRow({ from, to, value, onChange }: { from: string; to: stri
         {[1, 2, 3, 4, 5].map(n => (
           <Press key={n} onPress={() => onChange?.(n)} label={`${from} ${n} מתוך 5 ${to}`} style={{ flex: 1 }}>
             <View style={{ height: 22, justifyContent: "center", alignItems: "center" }}>
-              <View style={{ position: "absolute", left: 0, right: 0, height: 4, borderRadius: 2, backgroundColor: c.fill }} />
+              <View style={{ position: "absolute", left: 0, right: 0, height: 4, borderRadius: 12, backgroundColor: c.fill }} />
               {n === value ? <View style={{ width: 20, height: 20, borderRadius: 10, backgroundColor: c.accent, borderWidth: 3, borderColor: c.cell }} /> : null}
             </View>
           </Press>

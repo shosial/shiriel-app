@@ -17,7 +17,7 @@ export function UploadCall() {
       {step === "pick" ? (
         <Buttons><Button flex title="בחירת קובץ מהטלפון" sf="waveform" md="graphic_eq" onPress={() => setStep("picked")} /></Buttons>
       ) : (
-        <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 4, padding: 16, gap: 8 }}>
+        <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 14, padding: 16, gap: 8 }}>
           <Text style={{ fontFamily: font.num, fontSize: 14, color: c.label, writingDirection: "ltr", textAlign: "right" }}>call-2026-11-16.m4a · 34:02</Text>
           {step === "uploading" ? <><Progress value={0.6} /><Text style={{ fontFamily: font.regular, fontSize: 15, color: c.secondaryLabel }}>מעלה…</Text></> : null}
           {step === "waiting" ? <Text style={{ fontFamily: font.medium, fontSize: 16, color: c.orange }}>הועלתה ממתינה לניתוח…</Text> : null}

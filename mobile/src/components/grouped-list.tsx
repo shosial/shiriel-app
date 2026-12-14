@@ -1,5 +1,5 @@
-// A list laid out like a magazine index (14.12.2026: Shiriel found rounded cards "AI"): rows sit on the paper,
-// a serif header over a solid ink rule, hairline rules between rows, and a chevron on rows that open something.
+// An inset grouped list in style 2 "airy and soft" (14.12.2026): a bold header, rows on a white card with
+// soft corners and a faint outline, hairlines between rows, and a chevron on rows that open something.
 import { Children, isValidElement, type ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Link, type Href } from "expo-router";
@@ -12,8 +12,8 @@ export function Section({ header, footer, children }: { header?: string; footer?
   const rows = Children.toArray(children).filter(isValidElement);
   return (
     <View style={{ paddingHorizontal: 20, gap: 10 }}>
-      {header ? <Text style={[type.section as any, { color: c.label }]}>{header}</Text> : null}
-      <View style={{ borderTopWidth: header ? 1.5 : StyleSheet.hairlineWidth, borderTopColor: header ? c.label : c.separator, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: c.separator }}>
+      {header ? <Text style={[type.section as any, { color: c.label, paddingHorizontal: 4 }]}>{header}</Text> : null}
+      <View style={{ backgroundColor: c.cell, borderRadius: 16, borderCurve: "continuous", borderWidth: 1, borderColor: c.separator, paddingHorizontal: 16 }}>
         {rows.map((row, i) => (
           <View key={i}>
             {i > 0 && <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: c.separator }} />}
@@ -21,7 +21,7 @@ export function Section({ header, footer, children }: { header?: string; footer?
           </View>
         ))}
       </View>
-      {footer ? <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>{footer}</Text> : null}
+      {footer ? <Text style={[type.footnote as any, { color: c.secondaryLabel, paddingHorizontal: 4 }]}>{footer}</Text> : null}
     </View>
   );
 }

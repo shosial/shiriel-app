@@ -21,7 +21,7 @@ export function ItemRow({ item, first }: { item: Item; first?: boolean }) {
   return (
     <View style={{ flexDirection: "row", gap: 14, paddingVertical: 16, borderTopWidth: first ? 0 : StyleSheet.hairlineWidth, borderTopColor: c.separator }}>
       <Press role="link" label={item.title} onPress={open} style={{ flex: 1, flexDirection: "row", gap: 14 }}>
-        <Image source={item.cover} style={{ width: 92, height: 115, borderRadius: 2, opacity: allowed ? 1 : 0.55 }} contentFit="cover" accessibilityIgnoresInvertColors />
+        <Image source={item.cover} style={{ width: 92, height: 115, borderRadius: 12, opacity: allowed ? 1 : 0.55 }} contentFit="cover" accessibilityIgnoresInvertColors />
         <View style={{ flex: 1, gap: 4 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
             <Text style={{ fontFamily: font.bold, fontSize: 13, color: c.accent }}>{kindLabel[item.kind]}</Text>

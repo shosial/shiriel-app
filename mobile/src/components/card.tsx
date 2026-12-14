@@ -1,4 +1,4 @@
-// A section block: content under a solid ink rule, like a new section in a magazine (no floating rounded card).
+// A white card with soft corners and a faint outline (style 2 "airy and soft", 14.12.2026).
 // It enters with a short fade-up, staggered by its order, so the screen settles in instead of popping.
 import type { ReactNode } from "react";
 import Animated, { FadeInDown } from "react-native-reanimated";
@@ -8,7 +8,7 @@ export function Card({ children, order = 0, bg, style }: { children: ReactNode; 
   const c = useColors();
   return (
     <Animated.View entering={FadeInDown.duration(380).delay(order * 60)}
-      style={[{ marginHorizontal: 20, paddingTop: 16, gap: 12, borderTopWidth: 1.5, borderTopColor: c.label }, bg ? { backgroundColor: bg, padding: 18 } : null, style]}>
+      style={[{ marginHorizontal: 20, padding: 18, gap: 12, borderRadius: 18, borderCurve: "continuous", backgroundColor: bg ?? c.cell, borderWidth: bg ? 0 : 1, borderColor: c.separator }, style]}>
       {children}
     </Animated.View>
   );

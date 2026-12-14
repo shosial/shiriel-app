@@ -32,7 +32,7 @@ export function StyleScreen() {
     <Screen back title="הסגנון שלי" subtitle="איך התוכן שלך נשמע ונראה. הסטודיו כותב לפי זה, ולומד מכל תיקון.">
       <Segmented value={id} onChange={pick} options={[...styles.map(x => ({ key: x.id, label: x.id === "me" ? "העסק שלי" : "יואב (לקוח)" }))]} />
 
-      <View style={{ marginHorizontal: 20, backgroundColor: c.soft, borderRadius: 4, borderCurve: "continuous", padding: 20, gap: 10 }}>
+      <View style={{ marginHorizontal: 20, backgroundColor: c.soft, borderRadius: 14, borderCurve: "continuous", padding: 20, gap: 10 }}>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
           <Text style={{ fontFamily: font.display, fontSize: 25, color: c.onSoft }}>{s.name}</Text>
           <Match value={s.match} />
@@ -46,7 +46,7 @@ export function StyleScreen() {
 
       <View style={{ gap: 8 }}>
         <Header text="הטון" />
-        <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 4, overflow: "hidden" }}>
+        <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 14, overflow: "hidden" }}>
           {scales.map(x => <ScaleRow key={x.id} from={x.from} to={x.to} value={x.value} onChange={v => setScales(l => l.map(y => (y.id === x.id ? { ...y, value: v } : y)))} />)}
         </View>
       </View>
@@ -75,14 +75,14 @@ export function StyleScreen() {
 
       <View style={{ gap: 8 }}>
         <Header text="לנסות: טקסט כלשהו, בסגנון הזה" />
-        <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 4, padding: 16 }}>
+        <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 14, padding: 16 }}>
           <TextInput defaultValue={styleRewrite.before} multiline accessibilityLabel="טקסט לשכתוב"
             style={[type.body as any, { color: c.label, textAlign: "right", writingDirection: "rtl", minHeight: 80, padding: 0 }]} />
         </View>
         <Buttons><Button flex title="לכתוב בסגנון שלי" onPress={() => setTried(true)} /></Buttons>
         {tried ? (
           <>
-            <View style={{ marginHorizontal: 20, backgroundColor: c.soft, borderRadius: 4, padding: 16 }}>
+            <View style={{ marginHorizontal: 20, backgroundColor: c.soft, borderRadius: 14, padding: 16 }}>
               <Text selectable style={[type.body as any, { color: c.onSoft, writingDirection: "rtl", fontFamily: font.medium }]}>{styleRewrite.after}</Text>
             </View>
             <Section header="מה שונה, ולמה">

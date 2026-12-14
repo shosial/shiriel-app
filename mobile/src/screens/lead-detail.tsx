@@ -11,7 +11,7 @@ export function LeadDetail({ id }: { id: string }) {
   return (
     <Screen title={l.name} back>
       {l.note ? (
-        <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 4, padding: 18, gap: 6, borderStartWidth: 3, borderStartColor: c.accent }}>
+        <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 14, padding: 18, gap: 6, borderStartWidth: 3, borderStartColor: c.accent }}>
           <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>הפתק שלי</Text>
           <Text style={{ fontFamily: font.regular, fontSize: 16, lineHeight: 24, color: c.label, writingDirection: "rtl" }}>{l.note}</Text>
         </View>

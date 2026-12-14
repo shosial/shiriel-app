@@ -19,8 +19,8 @@ export function Plans() {
         const mine = p.id === myPlan;
         return (
           <View key={p.id} style={mine
-            ? { backgroundColor: c.hero, paddingHorizontal: 20, paddingVertical: 24, gap: 14 }
-            : { marginHorizontal: 20, paddingTop: 16, gap: 14, borderTopWidth: 1.5, borderTopColor: c.label }}>
+            ? { backgroundColor: c.hero, marginHorizontal: 20, borderRadius: 20, borderCurve: "continuous", padding: 20, gap: 14 }
+            : { marginHorizontal: 20, padding: 20, gap: 14, backgroundColor: c.cell, borderRadius: 18, borderCurve: "continuous", borderWidth: 1, borderColor: c.separator }}>
             <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" }}>
               <Text style={{ fontFamily: font.num, fontSize: 12, color: mine ? c.heroSub : c.secondaryLabel }}>{String(i + 1).padStart(2, "0")}</Text>
               {mine ? <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>החבילה שלך</Text> : null}
@@ -41,7 +41,7 @@ export function Plans() {
               <Text style={[type.footnote as any, { color: mine ? c.heroSub : c.secondaryLabel }]}>{p.price}</Text>
               {!mine ? (
                 <Press label={`לפרטים על ${p.name}`} onPress={() => setDone(`הקישור לחבילת ${p.name} נשלח אליך במייל. התשלום באתר, לא באפליקציה.`)}>
-                  <View style={{ borderWidth: 1, borderColor: c.label, borderRadius: 2, paddingVertical: 10, paddingHorizontal: 22 }}>
+                  <View style={{ borderWidth: 1, borderColor: c.label, borderRadius: 12, paddingVertical: 10, paddingHorizontal: 22 }}>
                     <Text style={[type.headline as any, { color: c.label, fontSize: 15 }]}>לפרטים</Text>
                   </View>
                 </Press>

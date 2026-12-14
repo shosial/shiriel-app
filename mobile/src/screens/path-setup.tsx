@@ -56,7 +56,7 @@ export function PathSetup() {
   return (
     <Screen back title={steps[step]} subtitle={`שאלה ${step + 1} מתוך ${steps.length}`}>
       <View style={{ flexDirection: "row", gap: 4, marginHorizontal: 20, marginTop: -12 }}>
-        {steps.map((_, i) => <View key={i} style={{ flex: 1, height: 3, backgroundColor: i <= step ? c.label : c.fill }} />)}
+        {steps.map((_, i) => <View key={i} style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: i <= step ? c.accent : c.fill }} />)}
       </View>
       <Animated.View key={step} entering={FadeIn.duration(250)} style={{ paddingHorizontal: 20, gap: 14 }}>
         {step === 0 ? (
@@ -64,7 +64,7 @@ export function PathSetup() {
             <Text style={[type.callout as any, { color: c.secondaryLabel }]}>במילים שלך. כמה שיותר מדויק: כמה כסף, עד מתי, ומה זה ישנה לך.</Text>
             <TextInput value={a.goal} onChangeText={goal => setA({ ...a, goal })} multiline accessibilityLabel="לאן רוצים להגיע"
               placeholder="למשל: ₪10,000 בחודש מניהול סושיאל, ולעזוב את העבודה עד הקיץ" placeholderTextColor={c.tertiaryLabel}
-              style={{ fontFamily: font.display, fontSize: 24, lineHeight: 32, color: c.label, textAlign: "right", writingDirection: "rtl", minHeight: 130, textAlignVertical: "top", borderBottomWidth: 1.5, borderBottomColor: c.label, paddingBottom: 10 }} />
+              style={{ fontFamily: font.display, fontSize: 24, lineHeight: 32, color: c.label, textAlign: "right", writingDirection: "rtl", minHeight: 130, textAlignVertical: "top", borderBottomWidth: 1, borderBottomColor: c.separator, paddingBottom: 10 }} />
             <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>אפשר להתחיל מאחד מאלה:</Text>
             {goalExamples.map(g => (
               <Press key={g} label={g} onPress={() => setA({ ...a, goal: g })}>
@@ -76,7 +76,7 @@ export function PathSetup() {
           <View>{todayOptions.map(o => <Choice key={o} text={o} on={a.today === o} onPress={() => setA({ ...a, today: o })} />)}</View>
         ) : step === 2 ? (
           <>
-            <View style={{ flexDirection: "row", borderTopWidth: 1.5, borderTopColor: c.label }}>
+            <View style={{ flexDirection: "row", borderTopWidth: 1, borderTopColor: c.separator }}>
               {hourOptions.map((h, i) => {
                 const on = a.hours === h;
                 return (
