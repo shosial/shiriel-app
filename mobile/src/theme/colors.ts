@@ -1,68 +1,62 @@
-// One palette for the whole app, following Apple's Human Interface Guidelines.
-// On iPhone and Android the colors come from the system (they follow light/dark mode and accessibility
-// settings by themselves). On the web they come from the matching iOS values below.
-import { Platform, useColorScheme } from "react-native";
-import { Color } from "expo-router";
+// One palette for the whole app: "warm and soft" (Shiriel's choice, 28.11.2026). Warm paper background,
+// warm ink text, cream surfaces, and one terracotta accent used sparingly (the next step, progress, a few highlights).
+// The soft area tones (blush, sage, lavender, sand) are kept for small marks only, never big blocks.
+// Every color has a light and a dark version; the app follows the phone setting.
+import { useColorScheme } from "react-native";
 
-const web = {
-  light: {
-    label: "#000000",
-    secondaryLabel: "rgba(60,60,67,0.6)",
-    tertiaryLabel: "rgba(60,60,67,0.3)",
-    separator: "rgba(60,60,67,0.29)",
-    groupedBackground: "#f2f2f7",
-    cell: "#ffffff",
-    fill: "rgba(118,118,128,0.12)",
-    tint: "#000000",
-    onTint: "#ffffff",
-    green: "#34c759",
-    orange: "#ff9500",
-    red: "#ff3b30",
-    blue: "#007aff",
-    bar: "rgba(249,249,249,0.85)",
-  },
-  dark: {
-    label: "#ffffff",
-    secondaryLabel: "rgba(235,235,245,0.6)",
-    tertiaryLabel: "rgba(235,235,245,0.3)",
-    separator: "rgba(84,84,88,0.6)",
-    groupedBackground: "#000000",
-    cell: "#1c1c1e",
-    fill: "rgba(118,118,128,0.24)",
-    tint: "#ffffff",
-    onTint: "#000000",
-    green: "#30d158",
-    orange: "#ff9f0a",
-    red: "#ff453a",
-    blue: "#0a84ff",
-    bar: "rgba(22,22,22,0.85)",
-  },
+const light = {
+  label: "#211c17",
+  secondaryLabel: "rgba(33,28,23,0.62)",
+  tertiaryLabel: "rgba(33,28,23,0.32)",
+  separator: "rgba(33,28,23,0.10)",
+  groupedBackground: "#f5f1eb",
+  cell: "#fffdfa",
+  fill: "rgba(33,28,23,0.06)",
+  tint: "#211c17",
+  onTint: "#fffdfa",
+  accent: "#b9532e",
+  onAccent: "#fffdfa",
+  green: "#4c7a55",
+  orange: "#c0822a",
+  red: "#b3412f",
+  blue: "#3d6a88",
+  bar: "rgba(245,241,235,0.92)",
+  shadow: "0 1px 2px rgba(60,40,20,0.06)",
+  blush: "#f4e4d8", blushInk: "#8a3a1d",
+  sage: "#e3e9df", sageInk: "#4c7a52",
+  lavender: "#e3e7ea", lavenderInk: "#4f6577",
+  sand: "#f1e6d3", sandInk: "#8a672a",
+  hero: "#f4e4d8", onHero: "#211c17",
 };
 
-export type Palette = Record<keyof typeof web.light, any>;
+const dark: typeof light = {
+  label: "#f3ece3",
+  secondaryLabel: "rgba(243,236,227,0.62)",
+  tertiaryLabel: "rgba(243,236,227,0.30)",
+  separator: "rgba(243,236,227,0.10)",
+  groupedBackground: "#16130f",
+  cell: "#211d19",
+  fill: "rgba(243,236,227,0.08)",
+  tint: "#f3ece3",
+  onTint: "#16130f",
+  accent: "#e07b55",
+  onAccent: "#16130f",
+  green: "#7fb08a",
+  orange: "#e0a650",
+  red: "#e0705c",
+  blue: "#7fa9c6",
+  bar: "rgba(22,19,15,0.92)",
+  shadow: "none",
+  blush: "#3a2820", blushInk: "#f0a586",
+  sage: "#232b24", sageInk: "#93c29a",
+  lavender: "#232a30", lavenderInk: "#9fb6c8",
+  sand: "#30291e", sandInk: "#dcbd7c",
+  hero: "#3a2820", onHero: "#f3ece3",
+};
 
-function nativePalette(dark: boolean): Palette {
-  const w = dark ? web.dark : web.light;
-  return {
-    label: Platform.select({ ios: Color.ios.label, android: Color.android.dynamic.onSurface, default: w.label })!,
-    secondaryLabel: Platform.select({ ios: Color.ios.secondaryLabel, android: Color.android.dynamic.onSurfaceVariant, default: w.secondaryLabel })!,
-    tertiaryLabel: Platform.select({ ios: Color.ios.tertiaryLabel, android: Color.android.dynamic.outline, default: w.tertiaryLabel })!,
-    separator: Platform.select({ ios: Color.ios.separator, android: Color.android.dynamic.outlineVariant, default: w.separator })!,
-    groupedBackground: Platform.select({ ios: Color.ios.systemGroupedBackground, android: Color.android.dynamic.surface, default: w.groupedBackground })!,
-    cell: Platform.select({ ios: Color.ios.secondarySystemGroupedBackground, android: Color.android.dynamic.surfaceContainer, default: w.cell })!,
-    fill: Platform.select({ ios: Color.ios.tertiarySystemFill, android: Color.android.dynamic.surfaceVariant, default: w.fill })!,
-    // the brand is black and white: black in light mode, white in dark mode
-    tint: w.tint,
-    onTint: w.onTint,
-    green: Platform.select({ ios: Color.ios.systemGreen, default: w.green })!,
-    orange: Platform.select({ ios: Color.ios.systemOrange, default: w.orange })!,
-    red: Platform.select({ ios: Color.ios.systemRed, default: w.red })!,
-    blue: Platform.select({ ios: Color.ios.systemBlue, default: w.blue })!,
-    bar: w.bar,
-  };
-}
+export type Palette = Record<keyof typeof light, any>;
+export type Tone = "blush" | "sage" | "lavender" | "sand";
 
 export function useColors(): Palette {
-  const dark = useColorScheme() === "dark";
-  return process.env.EXPO_OS === "web" ? (dark ? web.dark : web.light) : nativePalette(dark);
+  return useColorScheme() === "dark" ? dark : light;
 }
