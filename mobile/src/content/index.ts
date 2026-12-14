@@ -20,6 +20,7 @@ import acquisition from "./acquisition.json";
 import copywriting from "./copywriting.json";
 import clientWork from "./client-work.json";
 import mindset from "./mindset.json";
+import { chapterLengths, lessonMedia } from "./media";
 
 export type ContentChapter = { title: string; slide: string[]; show: string; say: string; audioOnly?: string };
 export type ContentLesson = {
@@ -46,11 +47,12 @@ const seconds = (text: string) => Math.max(20, Math.round(text.split(/\s+/).filt
 export const videoScript = (ch: ContentChapter) => `על המסך: ${ch.show}\n\n${ch.say}`;
 export const audioScript = (ch: ContentChapter) => (ch.audioOnly ? `${ch.say}\n\n${ch.audioOnly}` : ch.say);
 
-const toChapter = (ch: ContentChapter): Chapter => ({
+// a lesson that was produced (src/content/media) takes its chapter lengths from the real files
+const toChapter = (ch: ContentChapter, i: number, id: string): Chapter => ({
   title: ch.title,
   slide: ch.slide,
-  video: seconds(ch.say) + 5,
-  audio: seconds(audioScript(ch)),
+  video: lessonMedia[id] ? chapterLengths(lessonMedia[id].video)[i] : seconds(ch.say) + 5,
+  audio: lessonMedia[id]?.audio ? chapterLengths(lessonMedia[id].audio!)[i] : seconds(audioScript(ch)),
   visual: ch.audioOnly ? "כאן כדאי להציץ בסרטון" : undefined,
   script: { video: videoScript(ch), audio: audioScript(ch) },
 });
@@ -58,7 +60,7 @@ const toChapter = (ch: ContentChapter): Chapter => ({
 // every lesson in the player's shape, so it opens at /lesson/<id> in the three forms
 export const courseLessons: Lesson[] = domains.flatMap(d => d.lessons.map(l => ({
   id: l.id, course: d.course, courseId: d.id, number: l.number, title: l.title, teaser: l.teaser, visualOnly: l.visualOnly,
-  chapters: l.chapters.map(toChapter), quiz: l.quiz, task: l.task,
+  chapters: l.chapters.map((ch, i) => toChapter(ch, i, l.id)), quiz: l.quiz, task: l.task,
 })));
 
 export const findDomain = (id?: string) => domains.find(d => d.id === id);

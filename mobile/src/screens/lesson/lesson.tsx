@@ -3,7 +3,7 @@
 // The quiz comes in addition to the lesson, never instead of it: it opens once the video or audio was played to the end.
 // A visual lesson (lesson.visualOnly: screen demos, tools) has no audio form and no drive mode, only video and quiz.
 // See docs/learning-formats.md. Demo only: the players are drawn, a timer moves the time.
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Screen } from "@/components/screen";
@@ -17,6 +17,7 @@ import { findLesson, fmt, type Lesson } from "@/data/lessons";
 import { isHeard, isQuizzed, player, position, total, usePlayer, type Form } from "./player";
 import { Chapters, TaskCard, TimeLine } from "./parts";
 import { Quiz } from "./quiz";
+import { AudioCue, LessonMedia, trackFor } from "./media";
 
 const speeds = [1, 1.25, 1.5, 2];
 const nextSpeed = (s: number) => speeds[(speeds.indexOf(s) + 1) % speeds.length];
@@ -71,7 +72,7 @@ function VideoFrame({ lesson }: { lesson: Lesson }) {
   );
 }
 
-// the audio form: a big quiet player, like a podcast episode
+// the audio form: a big quiet player, like a podcast episode (with the line being said, when there is a real file)
 function AudioFrame({ lesson }: { lesson: Lesson }) {
   const c = useColors();
   const s = usePlayer();
@@ -86,6 +87,7 @@ function AudioFrame({ lesson }: { lesson: Lesson }) {
           <Text style={[type.headline as any, { color: c.label, writingDirection: "rtl" }]} numberOfLines={2}>{lesson.chapters[s.chapter].title}</Text>
         </View>
       </View>
+      {trackFor(lesson.id, "audio") ? <View style={{ borderTopWidth: 1, borderTopColor: c.separator, paddingTop: 12, minHeight: 62 }}><Text style={{ color: c.label }}><AudioCue lesson={lesson} /></Text></View> : null}
     </View>
   );
 }
@@ -98,7 +100,7 @@ function Transcript({ lesson, chapter, form }: { lesson: Lesson; chapter: number
   return (
     <View style={{ marginHorizontal: 20, gap: 8, backgroundColor: c.cell, borderRadius: 18, borderCurve: "continuous", borderWidth: 1, borderColor: c.separator, padding: 18 }}>
       <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>מה אומרים בפרק</Text>
-      <Text selectable style={[type.callout as any, { color: c.label, writingDirection: "rtl", lineHeight: 26 }]}>{form === "video" ? script.video : script.audio}</Text>
+      <Text selectable style={[type.callout as any, { color: c.label, writingDirection: "rtl", lineHeight: 26 }]}>{form === "video" ? (trackFor(lesson.id, "video") ? script.video.split("\n\n").slice(1).join("\n\n") : script.video) : script.audio}</Text>
     </View>
   );
 }
@@ -136,6 +138,8 @@ export function LessonScreen({ id }: { id?: string }) {
   const of = total(lesson, play);
   const heard = isHeard(s, lesson.id) || (s.lessonId === lesson.id && s.chapter === lesson.chapters.length - 1 && s.part >= 1);
   const quizzed = isQuizzed(s, lesson.id);
+  const [captions, setCaptions] = useState(true);
+  const hasFile = !!trackFor(lesson.id, play);
 
   return (
     <Screen back title={lesson.title} subtitle={`${lesson.course} · שיעור ${lesson.number}`}>
@@ -148,7 +152,9 @@ export function LessonScreen({ id }: { id?: string }) {
 
       {form === "quiz" ? (heard ? <Quiz lesson={lesson} /> : <QuizLocked lesson={lesson} />) : (
         <>
-          {form === "video" ? <VideoFrame lesson={lesson} /> : <AudioFrame lesson={lesson} />}
+          {/* a produced lesson plays its real file (media.tsx); the others still show the drawn frame */}
+          {form === "video" ? (hasFile ? <LessonMedia lesson={lesson} form="video" captions={captions} onToggleCaptions={() => setCaptions(x => !x)} /> : <VideoFrame lesson={lesson} />) : <AudioFrame lesson={lesson} />}
+          {form === "audio" && hasFile ? <LessonMedia lesson={lesson} form="audio" /> : null}
           <View style={{ paddingHorizontal: 20, gap: 18 }}>
             <TimeLine at={at} of={of} />
             <Controls />

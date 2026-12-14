@@ -1,0 +1,10 @@
+{
+  "voice": "vidIQ voiceover, Danit (native Israeli Hebrew, female)",
+  "lines": [
+    { "file": "line0.mp3", "duration": 27.011 },
+    { "file": "line1.mp3", "duration": 36.754 },
+    { "file": "line2.mp3", "duration": 31.478 },
+    { "file": "line3.mp3", "duration": 7.314 },
+    { "file": "line4.mp3", "duration": 10.188 }
+  ]
+}

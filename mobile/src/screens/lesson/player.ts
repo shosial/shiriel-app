@@ -1,6 +1,7 @@
 // One shared player for the lesson screens and drive mode. The place is kept as (chapter, part of the chapter),
 // so switching between video and audio continues at the same point even though their lengths differ.
-// In the demo there are no media files: a timer moves the place forward while "playing".
+// A lesson with real media (src/content/media) is played by the media host (media.tsx), which drives the place
+// from the file's time; the others have no files yet, so a timer moves the place forward while "playing".
 // It keeps running when leaving the screen, like a podcast app.
 import { useSyncExternalStore } from "react";
 import { findLesson, lessons, nextAudioLesson, type Lesson } from "@/data/lessons";
@@ -18,28 +19,55 @@ const set = (patch: Partial<State>) => { state = { ...state, ...patch }; listene
 const len = (l: Lesson, ch: number, form: Form) => (form === "video" ? l.chapters[ch].video : l.chapters[ch].audio);
 const playForm = (): Form => (state.form === "video" ? "video" : "audio");
 
+// the media host, when the current lesson and form have a real file
+type Media = { play(): void; pause(): void };
+let media: Media | null = null;
+
+// end of the lesson: it counts as heard; drive mode goes on to the next lesson that can be heard, otherwise stop
+function finish() {
+  const l = findLesson(state.lessonId);
+  const heard = state.heard.includes(l.id) ? state.heard : [...state.heard, l.id];
+  const next = nextAudioLesson(l);
+  if (state.drive && next) { set({ lessonId: next.id, chapter: 0, part: 0, heard }); return; }
+  stop(); set({ part: 1, heard });
+}
+
 function tick() {
   const l = findLesson(state.lessonId);
   let { chapter, part } = state;
   part += state.speed / len(l, chapter, playForm());
   if (part >= 1) {
     if (chapter < l.chapters.length - 1) { chapter += 1; part = 0; }
-    else {
-      // end of the lesson: it counts as heard; drive mode goes on to the next lesson that can be heard, otherwise stop
-      const heard = state.heard.includes(l.id) ? state.heard : [...state.heard, l.id];
-      const next = nextAudioLesson(l);
-      if (state.drive && next) { set({ lessonId: next.id, chapter: 0, part: 0, heard }); return; }
-      stop(); set({ part: 1, heard }); return;
-    }
+    else { finish(); return; }
   }
   set({ chapter, part });
 }
 
-function stop() { if (timer) clearInterval(timer); timer = undefined; set({ playing: false }); }
+function stop() { if (timer) clearInterval(timer); timer = undefined; media?.pause(); set({ playing: false }); }
 
 export const player = {
   get: () => state,
-  play() { if (timer) return; timer = setInterval(tick, 1000); set({ playing: true, touched: true }); },
+  play() {
+    if (media) { media.play(); set({ playing: true, touched: true }); return; }
+    if (timer) return; timer = setInterval(tick, 1000); set({ playing: true, touched: true });
+  },
+  // the media host takes over (or gives back) the clock
+  attach(m: Media | null) {
+    const was = state.playing;
+    if (timer) { clearInterval(timer); timer = undefined; }
+    media?.pause();
+    media = m;
+    if (was) { set({ playing: false }); player.play(); }
+  },
+  // the file's time, in seconds from the start of the lesson, becomes (chapter, part)
+  sync(sec: number) {
+    const l = findLesson(state.lessonId);
+    const f = playForm();
+    let t = Math.max(0, sec), ch = 0;
+    while (ch < l.chapters.length - 1 && t >= len(l, ch, f)) { t -= len(l, ch, f); ch += 1; }
+    set({ chapter: ch, part: Math.min(1, t / len(l, ch, f)) });
+  },
+  ended: () => finish(),
   pause: stop,
   toggle() { state.playing ? stop() : player.play(); },
   setForm(form: Form) {

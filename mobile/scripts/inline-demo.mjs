@@ -10,7 +10,7 @@ const src = html.match(/<script src="([^"]+)"/)?.[1];
 if (!src) throw new Error("no script in index.html");
 let js = fs.readFileSync(path.join(dist, src), "utf8");
 
-const mime = { ".png": "image/png", ".jpg": "image/jpeg", ".ttf": "font/ttf", ".otf": "font/otf", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".mp3": "audio/mpeg" };
+const mime = { ".png": "image/png", ".jpg": "image/jpeg", ".ttf": "font/ttf", ".otf": "font/otf", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".mp3": "audio/mpeg", ".mp4": "video/mp4", ".m4a": "audio/mp4" };
 js = js.replace(/"(\/assets\/[^"]+)"/g, (all, p) => {
   const file = path.join(dist, decodeURIComponent(p));
   if (!fs.existsSync(file)) return all;

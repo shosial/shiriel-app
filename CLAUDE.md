@@ -43,4 +43,6 @@ Users get access after paying (Morning payment page → email added to the allow
   then the next step, continue learning and the path chapters. Packages lock content by `plan` (`src/data/plans.ts`).
   The app opens with the logo animation (`src/components/intro.tsx`).
   Users are young beginners: encouraging, no jargon.
+- Lesson videos (`docs/lesson-videos.md`): `node scripts/lesson-video.mjs <lessonId>` draws slides in the brand look, adds the Hebrew
+  voiceover from `media-src/<id>/`, writes the mp4, the audio form and captions; the player plays them with expo-video.
 - Before merging: `cd mobile && npm run typecheck`.
