@@ -12,7 +12,7 @@ function Post({ title, kind, date, tone, caption }: { title: string; kind: strin
   const c = useColors();
   const [answer, setAnswer] = useState<"ok" | "fix">();
   return (
-    <View style={{ marginHorizontal: 16, backgroundColor: c.cell, borderRadius: 14, overflow: "hidden" }}>
+    <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 4, overflow: "hidden" }}>
       <View style={{ aspectRatio: 4 / 5, maxHeight: 360, backgroundColor: tone, padding: 14, justifyContent: "flex-end" }}>
         <Text style={{ color: "#fff", fontFamily: font.bold, fontSize: 18 }}>{title}</Text>
         <Text style={{ color: "rgba(255,255,255,0.7)", fontFamily: font.num, fontSize: 12 }}>{kind} · {date}</Text>
@@ -27,7 +27,7 @@ function Post({ title, kind, date, tone, caption }: { title: string; kind: strin
         )}
         {answer === "fix" ? (
           <TextInput placeholder="מה לתקן?" placeholderTextColor={c.tertiaryLabel} multiline accessibilityLabel="מה לתקן"
-            style={[type.body as any, { color: c.label, borderWidth: 1, borderColor: c.separator, borderRadius: 12, padding: 10, minHeight: 70, textAlign: "right" }]} />
+            style={[type.body as any, { color: c.label, borderWidth: 1, borderColor: c.separator, borderRadius: 4, padding: 10, minHeight: 70, textAlign: "right" }]} />
         ) : null}
       </View>
     </View>

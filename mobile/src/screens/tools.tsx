@@ -1,10 +1,10 @@
 // "All tools": the screens that used to sit under the "more" tab, now a section on the overview.
 import { Section, Row } from "@/components/grouped-list";
 
-export function Tools() {
+export function Tools({ withMoney = true }: { withMoney?: boolean }) {
   return (
     <Section header="כל הכלים">
-      <Row title="הכסף שלי" subtitle="הכנסה מול היעד, ומי עוד צריך לשלם" href="/money" />
+      {withMoney ? <Row title="הכסף שלי" subtitle="הכנסה מול היעד, ומי עוד צריך לשלם" href="/money" /> : null}
       <Row title="ציוני דרך" subtitle="מה כבר השגת בדרך" href="/milestones" />
       <Row title="החבילה שלי" href="/plans" />
       <Row title="סטודיו תוכן" subtitle="מדברים כמה דקות, מקבלים תכנים בסגנון שלך" href="/studio" />

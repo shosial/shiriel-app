@@ -34,10 +34,10 @@ export function Admin() {
             <Row hand title="נוי א. · שיחה 3" subtitle="16.11 · 22:15" value="לנתח" valueColor={c.accent} onPress={() => setWriting(true)} />
           </Section>
           {writing ? (
-            <View style={{ marginHorizontal: 16, backgroundColor: c.cell, borderRadius: 14, padding: 16, gap: 10 }}>
+            <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 4, padding: 16, gap: 10 }}>
               <Text style={[type.headline as any, { color: c.label }]}>הניתוח (התבנית של 8 החלקים כבר בפנים)</Text>
               <TextInput multiline defaultValue={template} accessibilityLabel="ניתוח"
-                style={[type.callout as any, { color: c.label, minHeight: 200, textAlign: "right", borderWidth: 1, borderColor: c.separator, borderRadius: 12, padding: 10, textAlignVertical: "top" }]} />
+                style={[type.callout as any, { color: c.label, minHeight: 200, textAlign: "right", borderWidth: 1, borderColor: c.separator, borderRadius: 4, padding: 10, textAlignVertical: "top" }]} />
               <Button title="שמירה ושליחה למשתמשת" onPress={() => { setWriting(false); setDone("נשמר. היא קיבלה הודעה בוואטסאפ"); }} />
             </View>
           ) : null}

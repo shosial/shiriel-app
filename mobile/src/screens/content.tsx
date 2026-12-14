@@ -27,7 +27,7 @@ function Feed({ all }: { all: ContentItem[] }) {
   return (
     <View style={{ paddingHorizontal: 16, gap: 8 }}>
       <Text style={[type.footnote as any, { color: c.secondaryLabel, paddingHorizontal: 16 }]}>כך ייראה הפיד. לוחצים על פוסט כדי להוסיף קאבר, קישור לסרטון וכיתוב. מה שעוד לא עבר אישור סופי מופיע שקוף.</Text>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 2, borderRadius: 12, borderCurve: "continuous", overflow: "hidden" }}>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 2, borderRadius: 4, borderCurve: "continuous", overflow: "hidden" }}>
         {items.map(i => (
           <Press key={i.id} role="link" label={i.title} onPress={() => router.push(`/item/${i.id}`)}>
           <View style={{ width: size, height: size * 1.25, backgroundColor: i.tone, padding: 8, justifyContent: "space-between", opacity: i.stage === "edited" ? 0.45 : 1 }}>
@@ -93,7 +93,7 @@ function ShareWithClient() {
   const [done, setDone] = useState<string>();
   return (
     <View style={{ gap: 10 }}>
-      <View style={{ marginHorizontal: 16, backgroundColor: c.cell, borderRadius: 14, padding: 16, gap: 12 }}>
+      <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 4, padding: 16, gap: 12 }}>
         <Text style={[type.headline as any, { color: c.label }]}>שליחה ללקוח לאישור</Text>
         <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>הלקוח פותח את הקישור בלי להתחבר, ומסמן על כל פוסט "מאשר" או "צריך תיקון". התשובות מגיעות לכאן.</Text>
         <Text selectable style={{ fontFamily: font.num, fontSize: 14, color: c.label, writingDirection: "ltr", textAlign: "right" }}>{client.approvalLink}</Text>
@@ -144,7 +144,7 @@ export function Content({ forClient }: { forClient?: boolean }) {
   const all: ContentItem[] = forClient ? clientContent : content;
   const router = useRouter();
   return (
-    <Screen back={forClient} title={forClient ? client.name : "התוכן שלי"} subtitle={forClient ? `${client.business} · נובמבר` : "ניהול הסושיאל של העסק שלך, בדיוק כמו של לקוחה."}>
+    <Screen back title={forClient ? client.name : "התוכן שלי"} subtitle={forClient ? `${client.business} · נובמבר` : "ניהול הסושיאל של העסק שלך, בדיוק כמו של לקוחה."}>
       <ActionCard hero title={forClient ? "תוכן ליואב, בסגנון שלו" : "סטודיו תוכן"} sub={forClient ? "שיחה קצרה איתו או עלייך, והסטודיו כותב בקול של העסק שלו" : "מדברים 5 דקות, יוצאים עם ריל, קרוסלה, סטורי ופוסט"}
         sf="mic" md="mic" onPress={() => router.push("/studio")} />
       <Segmented<View4> value={view} onChange={setView}

@@ -19,7 +19,7 @@ function Option({ text, on, state, onPress }: { text: string; on: boolean; state
   const border = state === "right" ? c.green : state === "wrong" ? c.orange : on ? c.label : c.separator;
   return (
     <Press onPress={onPress} label={text}>
-      <View style={{ backgroundColor: c.cell, borderRadius: 16, borderCurve: "continuous", borderWidth: on || state ? 2 : 1, borderColor: border, paddingVertical: 14, paddingHorizontal: 16 }}>
+      <View style={{ backgroundColor: c.cell, borderRadius: 4, borderCurve: "continuous", borderWidth: on || state ? 2 : 1, borderColor: border, paddingVertical: 14, paddingHorizontal: 16 }}>
         <Text style={[type.body as any, { color: c.label, writingDirection: "rtl", fontFamily: on ? font.medium : font.regular }]}>{text}</Text>
       </View>
     </Press>
@@ -46,11 +46,11 @@ function Body({ q, pick, setPick, order, setOrder, checked }: {
     const pool = shuffled(q.parts).filter(x => !order.includes(x.i));
     return (
       <View style={{ gap: 14 }}>
-        <View style={{ minHeight: 120, gap: 8, padding: 10, borderRadius: 16, borderWidth: 1, borderStyle: "dashed", borderColor: c.separator }}>
+        <View style={{ minHeight: 120, gap: 8, padding: 10, borderRadius: 4, borderWidth: 1, borderStyle: "dashed", borderColor: c.separator }}>
           {order.length === 0 ? <Text style={[type.subhead as any, { color: c.tertiaryLabel, padding: 6 }]}>לוחצים על החלקים לפי הסדר</Text> : null}
           {order.map((i, n) => (
             <Press key={i} onPress={checked ? undefined : () => setOrder(order.filter(x => x !== i))} label={q.parts[i]}>
-              <View style={{ flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: c.cell, borderRadius: 12, paddingVertical: 10, paddingHorizontal: 12, boxShadow: c.shadow }}>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: c.cell, borderRadius: 4, paddingVertical: 10, paddingHorizontal: 12, boxShadow: c.shadow }}>
                 <Text style={{ fontFamily: font.numMedium, fontSize: 14, color: c.accent }}>{n + 1}</Text>
                 <Text style={[type.body as any, { color: c.label }]}>{q.parts[i]}</Text>
               </View>
@@ -60,7 +60,7 @@ function Body({ q, pick, setPick, order, setOrder, checked }: {
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
           {pool.map(x => (
             <Press key={x.i} onPress={() => { tap(); setOrder([...order, x.i]); }} label={x.p}>
-              <View style={{ borderRadius: 999, paddingHorizontal: 14, paddingVertical: 9, backgroundColor: c.cell, borderWidth: 1, borderColor: c.separator }}>
+              <View style={{ borderRadius: 4, paddingHorizontal: 14, paddingVertical: 9, backgroundColor: c.cell, borderWidth: 1, borderColor: c.separator }}>
                 <Text style={{ fontFamily: font.medium, fontSize: 15, color: c.label }}>{x.p}</Text>
               </View>
             </Press>
@@ -140,7 +140,7 @@ export function Quiz({ lesson }: { lesson: Lesson }) {
       </Animated.View>
 
       {result ? (
-        <Animated.View entering={FadeInDown.duration(250)} style={{ marginHorizontal: 16, borderRadius: 20, borderCurve: "continuous", padding: 18, gap: 12, backgroundColor: result === "right" ? c.sage : c.sand }}>
+        <Animated.View entering={FadeInDown.duration(250)} style={{ marginHorizontal: 20, borderRadius: 4, borderCurve: "continuous", padding: 18, gap: 12, backgroundColor: result === "right" ? c.sage : c.sand }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
             <Icon sf={result === "right" ? "checkmark.circle.fill" : "arrow.uturn.backward.circle.fill"} md={result === "right" ? "check_circle" : "replay"} size={22} color={result === "right" ? c.sageInk : c.sandInk} />
             <Text style={[type.headline as any, { color: result === "right" ? c.sageInk : c.sandInk }]}>
@@ -149,7 +149,7 @@ export function Quiz({ lesson }: { lesson: Lesson }) {
           </View>
           <Text style={[type.callout as any, { color: c.label, writingDirection: "rtl" }]}>{q.why}</Text>
           <Press onPress={next} label="ממשיכים">
-            <View style={{ backgroundColor: c.tint, borderRadius: 999, paddingVertical: 13, alignItems: "center" }}>
+            <View style={{ backgroundColor: c.tint, borderRadius: 4, paddingVertical: 13, alignItems: "center" }}>
               <Text style={[type.headline as any, { color: c.onTint }]}>ממשיכים</Text>
             </View>
           </Press>
@@ -157,7 +157,7 @@ export function Quiz({ lesson }: { lesson: Lesson }) {
       ) : (
         <View style={{ paddingHorizontal: 16 }}>
           <Press onPress={ready ? check : undefined} label="בדיקה">
-            <View style={{ backgroundColor: ready ? c.tint : c.fill, borderRadius: 999, paddingVertical: 14, alignItems: "center" }}>
+            <View style={{ backgroundColor: ready ? c.tint : c.fill, borderRadius: 4, paddingVertical: 14, alignItems: "center" }}>
               <Text style={[type.headline as any, { color: ready ? c.onTint : c.tertiaryLabel }]}>בדיקה</Text>
             </View>
           </Press>

@@ -26,7 +26,7 @@ function Preview({ caption, styleId, playing, onPlay, position }: { caption: str
   const yellow = styleId === "yoav";
   const place = yellow || position === "top" ? { top: 48 } : position === "middle" ? { top: "45%" as const } : { bottom: 70 };
   return (
-    <View style={{ alignSelf: "center", width: 220, aspectRatio: 9 / 16, borderRadius: 22, borderCurve: "continuous", overflow: "hidden", backgroundColor: "#2f2721" }}>
+    <View style={{ alignSelf: "center", width: 220, aspectRatio: 9 / 16, borderRadius: 4, borderCurve: "continuous", overflow: "hidden", backgroundColor: "#2f2721" }}>
       <View style={{ position: "absolute", bottom: 0, alignSelf: "center", width: 150, height: 210, borderTopLeftRadius: 75, borderTopRightRadius: 75, backgroundColor: "#6b5444" }} />
       <View style={{ position: "absolute", bottom: 175, alignSelf: "center", width: 86, height: 86, borderRadius: 43, backgroundColor: "#a5694f" }} />
       <View style={{ position: "absolute", left: 12, right: 12, alignItems: "center", ...place }}>
@@ -80,7 +80,7 @@ export function VideoEditor({ id }: { id: string }) {
 
       {tab === "words" && (
         <>
-          <View style={{ marginHorizontal: 16, backgroundColor: c.cell, borderRadius: 14, padding: 16, flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
+          <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 4, padding: 16, flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
             {transcript.map((w, i) => {
               const off = cut.has(i);
               return (

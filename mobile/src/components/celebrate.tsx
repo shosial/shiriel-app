@@ -21,7 +21,7 @@ export function Celebrate({ mark, eyebrow, title, line, onClose }: { mark: strin
       </Animated.View>
       <Animated.View entering={FadeIn.delay(600).duration(300)}>
         <Press onPress={onClose} label="ממשיכים">
-          <View style={{ backgroundColor: c.label, borderRadius: 999, paddingVertical: 13, paddingHorizontal: 34 }}>
+          <View style={{ backgroundColor: c.label, borderRadius: 2, paddingVertical: 13, paddingHorizontal: 34 }}>
             <Text style={[type.headline as any, { color: c.groupedBackground }]}>ממשיכים</Text>
           </View>
         </Press>

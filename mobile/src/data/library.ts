@@ -1,0 +1,29 @@
+// The library: everything to learn in one place (courses, guides, workshops, templates), sample data for the demo.
+// Each item has a cover (assets/covers, drawn by scripts/make-covers.mjs until Shiriel's real ones arrive),
+// a kind, a length, a level and the package that opens it.
+import type { PlanId } from "./plans";
+
+export type Kind = "course" | "guide" | "workshop" | "template";
+export const kindLabel: Record<Kind, string> = { course: "קורס", guide: "מדריך", workshop: "סדנה", template: "תבנית" };
+
+export type Item = {
+  id: string; kind: Kind; title: string; line: string; minutes: number; level: string; plan: PlanId;
+  cover: number; lessonId?: string; progress?: number; saved?: boolean; done?: boolean; updated: string;
+};
+
+export const items: Item[] = [
+  { id: "i1", kind: "course", title: "ההודעה הראשונה שפותחת שיחה", line: "איך כותבים לעסק שלא מכיר אותך, בלי להישמע כמו ספאם", minutes: 8, level: "מתחילים", plan: "base",
+    cover: require("../../assets/covers/first-message.jpg"), lessonId: "l8", progress: 0.55, updated: "26.11.26" },
+  { id: "i2", kind: "guide", title: "מה עונים כשמבקשים מחיר", line: "שלוש תשובות שמחזירות את השיחה לערך, לא למחיר", minutes: 7, level: "מתחילים", plan: "base",
+    cover: require("../../assets/covers/price-quote.jpg"), lessonId: "l9", saved: true, updated: "02.12.26" },
+  { id: "i3", kind: "guide", title: "מעקב בלי להציק", line: "יום 1, יום 3, יום 7: מתי כותבים שוב ומה", minutes: 6, level: "מתחילים", plan: "base",
+    cover: require("../../assets/covers/follow-up.jpg"), lessonId: "l10", updated: "02.12.26" },
+  { id: "i4", kind: "workshop", title: "רילס מאחורי הקלעים, גם בלי להופיע", line: "צילום בטלפון, בלי פנים ובלי מצלמה מקצועית", minutes: 24, level: "כל הרמות", plan: "base",
+    cover: require("../../assets/covers/reels.jpg"), saved: true, done: true, updated: "18.11.26" },
+  { id: "i5", kind: "template", title: "לוח תוכן לחודש", line: "תבנית מוכנה: 12 פוסטים, 4 רילס, מה עולה מתי", minutes: 10, level: "כל הרמות", plan: "base",
+    cover: require("../../assets/covers/content-calendar.jpg"), updated: "01.12.26" },
+  { id: "i6", kind: "course", title: "הקמפיין הראשון במטא", line: "תקציב קטן, קהל קרוב, ומודעה שמביאה הודעות", minutes: 42, level: "מתקדמים", plan: "plus",
+    cover: require("../../assets/covers/first-campaign.jpg"), updated: "05.12.26" },
+];
+
+export const libraryCount = 64;

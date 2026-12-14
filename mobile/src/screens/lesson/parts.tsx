@@ -29,7 +29,7 @@ export function Chapters({ lesson, form, current, onJump, onWatch }: { lesson: L
             </Press>
             {form === "audio" && ch.visual && onWatch ? (
               <Press onPress={() => onWatch(i)} label="כדאי להציץ בסרטון" style={{ alignSelf: "flex-start", marginStart: 38, marginBottom: 12 }}>
-                <View style={{ flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: c.blush, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 5 }}>
+                <View style={{ flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: c.blush, borderRadius: 4, paddingHorizontal: 10, paddingVertical: 5 }}>
                   <Icon sf="play.rectangle" md="smart_display" size={15} color={c.blushInk} />
                   <Text style={{ fontFamily: font.medium, fontSize: 13, color: c.blushInk }}>כדאי להציץ בסרטון: {ch.visual}</Text>
                 </View>
@@ -66,7 +66,7 @@ export function Streak({ extra = 0 }: { extra?: number }) {
   const add = extra > 0 && !streak.week[streak.todayIndex] ? 1 : 0;
   const week = streak.week.map((d, i) => d || (extra > 0 && i === streak.todayIndex));
   return (
-    <View style={{ marginHorizontal: 16, backgroundColor: c.cell, borderRadius: 20, borderCurve: "continuous", padding: 18, gap: 14, boxShadow: c.shadow }}>
+    <View style={{ marginHorizontal: 20, paddingTop: 16, gap: 14, borderTopWidth: 1.5, borderTopColor: c.label }}>
       <View style={{ flexDirection: "row", alignItems: "baseline", gap: 10 }}>
         <Text style={{ fontFamily: font.numLight, fontSize: 40, lineHeight: 44, color: c.label }}>{streak.days + add}</Text>
         <View style={{ flex: 1 }}>
@@ -96,13 +96,13 @@ export function TaskCard({ lesson }: { lesson: Lesson }) {
   const router = useRouter();
   const [added, setAdded] = useState(false);
   return (
-    <View style={{ marginHorizontal: 16, backgroundColor: c.hero, borderRadius: 24, borderCurve: "continuous", padding: 22, gap: 14 }}>
+    <View style={{ backgroundColor: c.hero, paddingHorizontal: 20, paddingVertical: 24, gap: 14 }}>
       <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>המשימה של היום</Text>
       <Text style={{ fontFamily: font.display, fontSize: 25, lineHeight: 31, color: c.onHero, writingDirection: "rtl" }}>{lesson.task.text}</Text>
       <Text style={[type.subhead as any, { color: c.onHero, opacity: 0.6 }]}>{lesson.task.why}</Text>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 20 }}>
         <Press onPress={() => (added ? router.navigate("/") : setAdded(true))} label={added ? "ל'היום שלי'" : "להוסיף להיום"}>
-          <View style={{ backgroundColor: c.onHero, borderRadius: 999, paddingVertical: 12, paddingHorizontal: 24 }}>
+          <View style={{ backgroundColor: c.onHero, borderRadius: 2, paddingVertical: 13, paddingHorizontal: 26 }}>
             <Text style={[type.headline as any, { color: c.hero }]}>{added ? "ל'היום שלי'" : "להוסיף להיום"}</Text>
           </View>
         </Press>

@@ -41,7 +41,7 @@ export function Controls({ onDark }: { onDark?: boolean }) {
       <RoundButton big sf={s.playing ? "pause.fill" : "play.fill"} md={s.playing ? "pause" : "play_arrow"} label={s.playing ? "עצירה" : "ניגון"} onPress={player.toggle} />
       <RoundButton sf="goforward.10" md="forward_10" label="10 שניות קדימה" onPress={() => player.skip(10)} />
       <Press onPress={() => player.setSpeed(nextSpeed(s.speed))} label={`מהירות ${s.speed}`}>
-        <View style={{ minWidth: 48, paddingVertical: 8, paddingHorizontal: 10, borderRadius: 999, borderWidth: 1, borderColor: onDark ? "rgba(255,255,255,0.3)" : c.separator }}>
+        <View style={{ minWidth: 48, paddingVertical: 8, paddingHorizontal: 10, borderRadius: 4, borderWidth: 1, borderColor: onDark ? "rgba(255,255,255,0.3)" : c.separator }}>
           <Text style={{ fontFamily: font.numMedium, fontSize: 14, textAlign: "center", color: onDark ? "#fff" : c.label }}>{s.speed}x</Text>
         </View>
       </Press>
@@ -54,7 +54,7 @@ function VideoFrame({ lesson }: { lesson: Lesson }) {
   const s = usePlayer();
   const ch = lesson.chapters[s.chapter];
   return (
-    <View style={{ marginHorizontal: 16, aspectRatio: 16 / 9, borderRadius: 18, borderCurve: "continuous", overflow: "hidden", backgroundColor: "#2a231d", padding: 18, justifyContent: "space-between" }}>
+    <View style={{ marginHorizontal: 20, aspectRatio: 16 / 9, borderRadius: 4, borderCurve: "continuous", overflow: "hidden", backgroundColor: "#2a231d", padding: 18, justifyContent: "space-between" }}>
       <Text style={{ fontFamily: font.numMedium, fontSize: 10, letterSpacing: 2, color: "rgba(255,253,250,0.55)" }}>LESSON {lesson.number} · {String(s.chapter + 1).padStart(2, "0")}</Text>
       <View style={{ gap: 6 }}>
         <Text style={{ fontFamily: font.display, fontSize: 22, lineHeight: 27, color: "#fffdfa", writingDirection: "rtl" }}>{ch.title}</Text>
@@ -74,9 +74,9 @@ function AudioFrame({ lesson }: { lesson: Lesson }) {
   const c = useColors();
   const s = usePlayer();
   return (
-    <View style={{ marginHorizontal: 16, backgroundColor: c.cell, borderRadius: 20, borderCurve: "continuous", padding: 20, gap: 14, boxShadow: c.shadow }}>
+    <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 4, borderCurve: "continuous", padding: 20, gap: 14, boxShadow: c.shadow }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
-        <View style={{ width: 64, height: 64, borderRadius: 14, backgroundColor: c.hero, alignItems: "center", justifyContent: "center" }}>
+        <View style={{ width: 64, height: 64, borderRadius: 4, backgroundColor: c.hero, alignItems: "center", justifyContent: "center" }}>
           <Icon sf="headphones" md="headphones" size={28} color={c.accent} />
         </View>
         <View style={{ flex: 1, gap: 2 }}>
@@ -118,8 +118,8 @@ export function LessonScreen({ id }: { id?: string }) {
           {!s.touched ? <Note>ממשיכים מאיפה שעצרתם: פרק {s.chapter + 1}, {fmt(at)}. אפשר לעבור בין סרטון לשמע, והמקום נשמר.</Note> : null}
 
           {form === "audio" ? (
-              <Press role="link" label="מצב נסיעה" onPress={() => router.push("/drive")} style={{ marginHorizontal: 16 }}>
-                <View style={{ flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: c.tint, borderRadius: 18, borderCurve: "continuous", padding: 16 }}>
+              <Press role="link" label="מצב נסיעה" onPress={() => router.push("/drive")} style={{ marginHorizontal: 20 }}>
+                <View style={{ flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: c.tint, borderRadius: 4, borderCurve: "continuous", padding: 16 }}>
                   <Icon sf="car" md="directions_car" size={22} color={c.onTint} />
                   <View style={{ flex: 1 }}>
                     <Text style={[type.headline as any, { color: c.onTint }]}>מצב נסיעה</Text>
@@ -137,8 +137,8 @@ export function LessonScreen({ id }: { id?: string }) {
           </View>
 
           {finished ? <TaskCard lesson={lesson} /> : (
-            <Press onPress={() => player.setForm("quiz")} label="לבדוק את עצמי בחידון" style={{ marginHorizontal: 16 }}>
-              <View style={{ flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: c.cell, borderRadius: 18, borderCurve: "continuous", padding: 16, boxShadow: c.shadow }}>
+            <Press onPress={() => player.setForm("quiz")} label="לבדוק את עצמי בחידון" style={{ marginHorizontal: 20 }}>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: c.cell, borderRadius: 4, borderCurve: "continuous", padding: 16, boxShadow: c.shadow }}>
                 <Icon sf="checklist" md="quiz" size={22} color={c.accent} />
                 <View style={{ flex: 1 }}>
                   <Text style={[type.headline as any, { color: c.label }]}>לבדוק את עצמי</Text>

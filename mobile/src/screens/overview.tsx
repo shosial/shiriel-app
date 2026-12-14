@@ -14,6 +14,8 @@ import { Press, tap } from "@/components/press";
 import { Icon } from "@/components/icon";
 import { JourneyBar, Seal, WeekDots, two } from "@/components/journey";
 import { Celebrate } from "@/components/celebrate";
+import { AppHeader } from "@/components/app-header";
+import { items, kindLabel } from "@/data/library";
 import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
 import { useColorScheme } from "react-native";
@@ -39,26 +41,41 @@ function Heading({ text, side }: { text: string; side?: string }) {
 
 function Masthead({ left }: { left: number }) {
   const c = useColors();
-  const dark = useColorScheme() === "dark";
   return (
-    <View style={{ paddingHorizontal: 20, gap: 22 }}>
-      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }} accessible accessibilityLabel="Si שיווק חכם">
-          <Image source={require("../../assets/brand/si-mark.png")}
-            style={{ width: 32, height: 32, borderRadius: 8, borderWidth: dark ? 1 : 0, borderColor: c.separator }} contentFit="contain" />
-          <Text style={{ fontFamily: font.bold, fontSize: 16, color: c.label }}>
-            <Text style={{ fontFamily: font.numMedium }}>Si</Text> שיווק חכם
-          </Text>
-        </View>
-        <Text style={[type.eyebrow as any, { color: c.secondaryLabel }]}>16.11.26</Text>
-      </View>
-      <View style={{ gap: 6 }}>
-        <Text accessibilityRole="header" style={{ fontFamily: font.display, fontSize: 40, lineHeight: 46, letterSpacing: -0.4, color: c.label }}>{today.greeting}, {me.name}.</Text>
+    <View style={{ gap: 22 }}>
+      <AppHeader />
+      <View style={{ gap: 6, paddingHorizontal: 20 }}>
+        <Text accessibilityRole="header" style={{ fontFamily: font.display, fontSize: 38, lineHeight: 44, letterSpacing: -0.4, color: c.label }}>{today.greeting}, {me.name}. שנמשיך?</Text>
         <Text style={[type.callout as any, { color: c.secondaryLabel }]}>
           {left ? `${today.dateLabel}. עוד ${left} צעדים קטנים להיום.` : `${today.dateLabel}. היום מאחוריך.`}
         </Text>
       </View>
     </View>
+  );
+}
+
+// the lesson to continue, with its cover, like opening a magazine at the page you left
+function ContinueLesson() {
+  const c = useColors();
+  const router = useRouter();
+  const it = items[0];
+  return (
+    <Press role="link" label={`להמשיך: ${it.title}`} onPress={() => router.push(`/lesson/${it.lessonId}`)} style={{ marginHorizontal: 20, gap: 12 }}>
+      <Text style={[type.section as any, { color: c.label }]}>ממשיכים מאיפה שעצרת</Text>
+      <View style={{ flexDirection: "row", gap: 16, borderTopWidth: 1.5, borderTopColor: c.label, paddingTop: 16 }}>
+        <Image source={it.cover} style={{ width: 120, height: 150, borderRadius: 2 }} contentFit="cover" />
+        <View style={{ flex: 1, gap: 6 }}>
+          <Text style={{ fontFamily: font.bold, fontSize: 13, color: c.accent }}>{kindLabel[it.kind]} · שיעור 8</Text>
+          <Text style={{ fontFamily: font.display, fontSize: 21, lineHeight: 26, color: c.label }}>{it.title}</Text>
+          <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>{it.minutes} דק׳ · {Math.round((it.progress ?? 0) * 100)}% · עצרת בפרק 3</Text>
+          <View style={{ height: 3, backgroundColor: c.fill, flexDirection: "row", marginTop: 4 }}><View style={{ width: `${(it.progress ?? 0) * 100}%`, backgroundColor: c.label }} /></View>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginTop: "auto" }}>
+            <Text style={[type.headline as any, { color: c.label }]}>להמשיך</Text>
+            <Icon sf="arrow.left" md="arrow_back" size={16} color={c.label} />
+          </View>
+        </View>
+      </View>
+    </Press>
   );
 }
 
@@ -68,9 +85,9 @@ function JourneyStrip() {
   const router = useRouter();
   const s = stages[currentStageIndex];
   return (
-    <Press role="link" onPress={() => router.navigate("/learn")} label={`המסע: שלב ${currentStageIndex + 1}, ${s.title}`} style={{ marginHorizontal: 20, gap: 9 }}>
+    <Press role="link" onPress={() => router.navigate("/learn")} label={`המסלול שלי: שלב ${currentStageIndex + 1}, ${s.title}`} style={{ marginHorizontal: 20, gap: 9 }}>
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" }}>
-        <Text style={{ fontFamily: font.bold, fontSize: 14, color: c.label }}>המסע <Text style={{ fontFamily: font.regular, color: c.secondaryLabel }}>· שלב {currentStageIndex + 1}, {s.title}</Text></Text>
+        <Text style={{ fontFamily: font.bold, fontSize: 14, color: c.label }}>המסלול שלי <Text style={{ fontFamily: font.regular, color: c.secondaryLabel }}>· שלב {currentStageIndex + 1}, {s.title}</Text></Text>
         <Text style={{ fontFamily: font.num, fontSize: 13, color: c.label }}>{two(currentStageIndex + 1)} / {two(stages.length)}</Text>
       </View>
       <JourneyBar count={stages.length} current={currentStageIndex} progress={stageProgress(s)} />
@@ -83,10 +100,10 @@ function NextStep({ steps, onDone }: { steps: typeof today.steps; onDone: (id: s
   const i = steps.findIndex(s => !s.done);
   const next = steps[i];
   return (
-    <Animated.View entering={FadeInDown.duration(420)} style={{ marginHorizontal: 20, backgroundColor: c.hero, borderRadius: 24, borderCurve: "continuous", padding: 22, gap: 18 }}>
+    <Animated.View entering={FadeInDown.duration(420)} style={{ backgroundColor: c.hero, paddingHorizontal: 20, paddingTop: 22, paddingBottom: 26, gap: 18 }}>
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
         <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>{next ? "הצעד הבא" : "סיימת להיום"}</Text>
-        {next ? <Text style={{ fontFamily: font.num, fontSize: 13, color: c.heroSub }}>{two(i + 1)} / {two(steps.length)}</Text> : null}
+        {next ? <Text style={{ fontFamily: font.numLight, fontSize: 34, lineHeight: 36, color: c.onHero }}>{two(i + 1)}<Text style={{ fontSize: 18, color: c.heroSub }}> / {two(steps.length)}</Text></Text> : null}
       </View>
       <Animated.View key={next?.id ?? "done"} entering={FadeIn.duration(320)} style={{ gap: 6 }}>
         <Text style={{ fontFamily: font.display, fontSize: 27, lineHeight: 33, color: c.onHero, writingDirection: "rtl" }}>
@@ -103,12 +120,13 @@ function NextStep({ steps, onDone }: { steps: typeof today.steps; onDone: (id: s
       {next ? (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 20 }}>
           <Press onPress={() => onDone(next.id)} label="עשיתי">
-            <View style={{ backgroundColor: c.onHero, borderRadius: 999, paddingVertical: 12, paddingHorizontal: 28 }}>
+            <View style={{ backgroundColor: c.onHero, borderRadius: 2, paddingVertical: 13, paddingHorizontal: 30, flexDirection: "row", alignItems: "center", gap: 10 }}>
               <Text style={[type.headline as any, { color: c.hero }]}>עשיתי</Text>
+              <Icon sf="arrow.left" md="arrow_back" size={16} color={c.hero} />
             </View>
           </Press>
           <Press onPress={() => {}} label="להעביר למחר">
-            <Text style={[type.headline as any, { color: c.heroSub, fontFamily: font.medium, textDecorationLine: "underline" }]}>להעביר למחר</Text>
+            <Text style={[type.headline as any, { color: c.heroSub, fontFamily: font.medium }]}>להעביר למחר</Text>
           </Press>
         </View>
       ) : null}
@@ -129,7 +147,7 @@ function Numbers() {
         <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>{counted ? "ימים ברצף" : "ימים ברצף · צעד אחד היום שומר"}</Text>
         <View style={{ marginTop: 6 }}><WeekDots week={streak.week} today={streak.todayIndex} /></View>
       </View>
-      <View style={{ width: StyleSheet.hairlineWidth, backgroundColor: c.separator, marginHorizontal: 16 }} />
+      <View style={{ width: StyleSheet.hairlineWidth, backgroundColor: c.separator, marginHorizontal: 20 }} />
       <Press role="link" onPress={() => router.push("/money")} label="הכסף שלי" style={{ flex: 1.25, gap: 4 }}>
         <Text style={{ fontFamily: font.numLight, fontSize: 46, lineHeight: 50, color: c.label, writingDirection: "ltr", textAlign: "right" }}>{shekel(now.total)}</Text>
         <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>החודש, מתוך {shekel(goal.monthly)}</Text>
@@ -203,10 +221,11 @@ export function Overview() {
   return (
     <View style={{ flex: 1 }}>
       <ScrollView style={{ flex: 1, backgroundColor: c.groupedBackground }}
-        contentContainerStyle={{ paddingTop: insets.top + 14, paddingBottom: web ? 110 : 40, gap: 28, width: "100%", maxWidth: 680, alignSelf: "center" }}>
+        contentContainerStyle={{ paddingTop: insets.top + 8, paddingBottom: web ? 110 : 40, gap: 28, width: "100%", maxWidth: 680, alignSelf: "center" }}>
         <Masthead left={steps.length - done} />
         <JourneyStrip />
         <NextStep steps={steps} onDone={markDone} />
+        <ContinueLesson />
         <Numbers />
         <Rule />
         <NextMilestone />
@@ -217,8 +236,8 @@ export function Overview() {
           <Steps steps={steps} />
         </View>
 
-        <Press role="link" onPress={() => router.push("/ask")} label="לשאול את העוזרת" style={{ marginHorizontal: 20 }}>
-          <View style={{ backgroundColor: c.cell, borderRadius: 18, borderCurve: "continuous", paddingVertical: 14, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 10 }}>
+        <Press role="link" onPress={() => router.navigate("/ask")} label="לשאול את העוזרת" style={{ marginHorizontal: 20 }}>
+          <View style={{ borderTopWidth: StyleSheet.hairlineWidth, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: c.separator, paddingVertical: 16, flexDirection: "row", alignItems: "center", gap: 10 }}>
             <Text style={[type.body as any, { color: c.label, flex: 1 }]}>נתקעת? <Text style={{ fontFamily: font.bold }}>לשאול את העוזרת</Text></Text>
             <Icon sf="arrow.left" md="arrow_back" size={18} color={c.label} />
           </View>

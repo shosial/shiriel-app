@@ -49,7 +49,7 @@ function Boosts() {
   const pct = boosts.spent / boosts.budget;
   return (
     <Screen back title="בוסטים" subtitle={`${client.name} · נובמבר`}>
-      <View style={{ marginHorizontal: 16, backgroundColor: c.cell, borderRadius: 14, padding: 16, gap: 10 }}>
+      <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 4, padding: 16, gap: 10 }}>
         <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
           <Text style={[type.headline as any, { color: c.label }]}>תקציב חודשי</Text>
           <Text style={{ fontFamily: font.num, color: c.label }}>{shekel(boosts.spent)} / {shekel(boosts.budget)}</Text>
@@ -99,7 +99,7 @@ function Leads() {
   const [done, setDone] = useState<string>();
   return (
     <Screen back title="לידים מהקמפיינים" subtitle={`${client.name} · נובמבר`}>
-      <View style={{ marginHorizontal: 16, backgroundColor: c.cell, borderRadius: 14, padding: 16, gap: 8 }}>
+      <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 4, padding: 16, gap: 8 }}>
         <Text style={[type.headline as any, { color: c.label }]}>קישור קליטה</Text>
         <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>מחברים אותו לטופס של פייסבוק, גוגל, Zapier, Make, אלמנטור או לבוט בוואטסאפ, וכל ליד נכנס לכאן לבד.</Text>
         <Text selectable style={{ fontFamily: font.num, fontSize: 14, color: c.label, writingDirection: "ltr", textAlign: "right" }}>{l.link}</Text>

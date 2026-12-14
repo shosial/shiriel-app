@@ -63,7 +63,7 @@ export function WeekDots({ week, today }: { week: boolean[]; today: number }) {
 export function LockChip({ plan }: { plan: PlanId }) {
   const c = useColors();
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 4, borderWidth: 1, borderColor: c.tertiaryLabel, borderRadius: 999, paddingHorizontal: 9, paddingVertical: 2 }}>
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 4, borderWidth: 1, borderColor: c.tertiaryLabel, borderRadius: 4, paddingHorizontal: 9, paddingVertical: 2 }}>
       <Icon sf="lock" md="lock" size={11} color={c.secondaryLabel} />
       <Text style={{ fontFamily: font.medium, fontSize: 12, color: c.secondaryLabel }}>{`ב${planName(plan)}`}</Text>
     </View>

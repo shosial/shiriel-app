@@ -22,7 +22,7 @@ const light = {
   red: "#b3412f",
   blue: "#3d6a88",
   bar: "rgba(244,239,231,0.94)",
-  shadow: "0 1px 2px rgba(60,40,20,0.06)",
+  shadow: "none",
   blush: "#f4e4d8", blushInk: "#8a3a1d",
   sage: "#e3e9df", sageInk: "#4c7a52",
   lavender: "#e3e7ea", lavenderInk: "#4f6577",

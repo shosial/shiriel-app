@@ -1,5 +1,5 @@
-// Inset grouped list, like iOS Settings: a section with a small header, rounded white rows,
-// hairline separators that start after the icon, and a chevron on rows that open something.
+// A list laid out like a magazine index (14.12.2026: Shiriel found rounded cards "AI"): rows sit on the paper,
+// a serif header over a solid ink rule, hairline rules between rows, and a chevron on rows that open something.
 import { Children, isValidElement, type ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Link, type Href } from "expo-router";
@@ -11,17 +11,17 @@ export function Section({ header, footer, children }: { header?: string; footer?
   const c = useColors();
   const rows = Children.toArray(children).filter(isValidElement);
   return (
-    <View style={{ paddingHorizontal: 16, gap: 8 }}>
-      {header ? <Text style={[type.headline as any, { color: c.label, fontFamily: font.display, fontSize: 21, paddingHorizontal: 4, paddingBottom: 2 }]}>{header}</Text> : null}
-      <View style={{ backgroundColor: c.cell, borderRadius: 14, borderCurve: "continuous", overflow: "hidden" }}>
+    <View style={{ paddingHorizontal: 20, gap: 10 }}>
+      {header ? <Text style={[type.section as any, { color: c.label }]}>{header}</Text> : null}
+      <View style={{ borderTopWidth: header ? 1.5 : StyleSheet.hairlineWidth, borderTopColor: header ? c.label : c.separator, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: c.separator }}>
         {rows.map((row, i) => (
           <View key={i}>
-            {i > 0 && <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: c.separator, marginStart: (row.props as any).sf ? 58 : 16 }} />}
+            {i > 0 && <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: c.separator }} />}
             {row}
           </View>
         ))}
       </View>
-      {footer ? <Text style={[type.footnote as any, { color: c.secondaryLabel, paddingHorizontal: 16 }]}>{footer}</Text> : null}
+      {footer ? <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>{footer}</Text> : null}
     </View>
   );
 }
@@ -47,7 +47,7 @@ export function Row({ title, subtitle, value, valueColor, sf, md, iconBg, hand, 
   const c = useColors();
   const pressable = !!(href || onPress);
   const body = (pressed: boolean) => (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 14, minHeight: 44, paddingVertical: subtitle ? 10 : 11, paddingHorizontal: 16, backgroundColor: pressed ? c.fill : "transparent" }}>
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 14, minHeight: 44, paddingVertical: subtitle ? 12 : 13, paddingHorizontal: 0, backgroundColor: "transparent", opacity: pressed ? 0.55 : 1 }}>
       {sf && md ? (
         <View style={{ width: 28, alignItems: "center", justifyContent: "center" }}>
           <Icon sf={sf} md={md} size={21} color={iconBg ?? c.label} />
