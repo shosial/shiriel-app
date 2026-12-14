@@ -105,6 +105,22 @@ function Transcript({ lesson, chapter, form }: { lesson: Lesson; chapter: number
   );
 }
 
+// a visual lesson plays its slide video for now; the real screen recording (Shiriel doing it on screen) comes later
+function RecordingSoon() {
+  const c = useColors();
+  return (
+    <View style={{ marginHorizontal: 20, flexDirection: "row", gap: 12, alignItems: "flex-start", backgroundColor: c.cell, borderRadius: 18, borderCurve: "continuous", borderWidth: 1, borderColor: c.separator, padding: 16 }}>
+      <Icon sf="display" md="desktop_windows" size={22} color={c.secondaryLabel} />
+      <View style={{ flex: 1, gap: 4 }}>
+        <Text style={[type.headline as any, { color: c.label, writingDirection: "rtl" }]}>הדגמה על המסך בקרוב</Text>
+        <Text style={[type.subhead as any, { color: c.secondaryLabel, writingDirection: "rtl", lineHeight: 22 }]}>
+          בינתיים יש כאן סרטון שקפים עם כל השלבים. בקרוב יתווסף סרטון שבו רואים את הפעולות עצמן על המסך, צעד אחר צעד.
+        </Text>
+      </View>
+    </View>
+  );
+}
+
 // before the lesson was played to the end, the quiz waits: it checks what was learned, it does not replace it
 function QuizLocked({ lesson }: { lesson: Lesson }) {
   const c = useColors();
@@ -149,6 +165,7 @@ export function LessonScreen({ id }: { id?: string }) {
         { key: "quiz", label: heard ? `חידון · ${lesson.quiz.length} שאלות` : "חידון · אחרי השיעור" },
       ]} />
       {lesson.visualOnly ? <Note>בשיעור הזה רואים פעולות על המסך, ולכן יש לו רק סרטון (בלי שמע ובלי מצב נסיעה).</Note> : null}
+      {lesson.visualOnly && form === "video" ? <RecordingSoon /> : null}
 
       {form === "quiz" ? (heard ? <Quiz lesson={lesson} /> : <QuizLocked lesson={lesson} />) : (
         <>

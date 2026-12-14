@@ -1,0 +1,21 @@
+{
+  "voice": "Danit (vidIQ s0T0DT6EAPeX57MQpn3I)",
+  "lines": [
+    {
+      "file": "line0.mp3",
+      "duration": 28.369
+    },
+    {
+      "file": "line1.mp3",
+      "duration": 26.828
+    },
+    {
+      "file": "line2.mp3",
+      "duration": 25.156
+    },
+    {
+      "file": "line3.mp3",
+      "duration": 6.844
+    }
+  ]
+}
