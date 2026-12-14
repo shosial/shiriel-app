@@ -4,16 +4,19 @@
 // Run: node scripts/make-covers.mjs (needs Playwright with Chromium, like make-icons.mjs)
 import { createRequire } from "node:module";
 import path from "node:path";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const font = f => `file://${path.join(root, "mobile/assets/fonts", f)}`;
+// fonts as data URIs: a page set with setContent cannot load file:// fonts, and falls back to a serif
+const font = f => `data:font/ttf;base64,${readFileSync(path.join(root, "mobile/assets/fonts", f)).toString("base64")}`;
 const css = `
 @font-face{font-family:H;font-weight:400;src:url(${font("Heebo_400Regular.ttf")})}
 @font-face{font-family:H;font-weight:700;src:url(${font("Heebo_700Bold.ttf")})}
-@font-face{font-family:F;font-weight:500;src:url(${font("FrankRuhlLibre_500Medium.ttf")})}
+@font-face{font-family:H;font-weight:800;src:url(${font("Heebo_800ExtraBold.ttf")})}
+@font-face{font-family:F;src:url(${font("Heebo_800ExtraBold.ttf")})} /* was a serif, dropped 28.11 */
 @font-face{font-family:P;font-weight:400;src:url(${font("Poppins_400Regular.ttf")})}
 *{box-sizing:border-box;margin:0}body{width:400px;height:500px;font-family:H;direction:rtl;color:#1d1814;overflow:hidden}
 .w{width:400px;height:500px;position:relative;padding:34px 30px;display:flex;flex-direction:column;gap:14px}
@@ -59,11 +62,31 @@ const covers = {
     <div style="display:flex;gap:16px;font-size:13px"><span>● רילס</span><span style="color:#b9532e">● סטורי</span></div></div>`,
   "follow-up": `<div class="w" style="background:#f1e6d3;justify-content:center;gap:18px">
     ${[["יום 1","ההודעה הראשונה",1],["יום 3","משהו חדש שראיתי אצלם",1],["יום 7","שאלה קצרה אחת, ואז עוצרים",0]].map(([d,t,on])=>`<div style="display:flex;gap:16px;align-items:center"><div style="width:44px;height:44px;border-radius:50%;${on?"background:#1d1814;color:#f4efe7":"border:1.5px solid #b9532e;color:#b9532e"};display:flex;align-items:center;justify-content:center;font-family:P;font-size:13px">${d.split(" ")[1]}</div><div><div class="t" style="opacity:.6">${d}</div><div style="font-size:19px;font-weight:700">${t}</div></div></div>`).join('<div style="width:1.5px;height:22px;background:rgba(29,24,20,.3);margin-right:21px"></div>')}</div>`,
+  // the course areas (src/content), 14.12.2026: no serif, Heebo only
+  "business-setup": `<div class="w" style="background:#efe6d8;justify-content:center">
+    <div style="background:#fbf8f3;padding:24px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.12)">
+      <div style="font-weight:800;font-size:26px">פתיחת תיק עוסק</div><div class="t">gov.il · 2026</div>
+      <div style="height:1.5px;background:#1d1814;margin:4px 0"></div>
+      ${[["תעודת זהות",1],["אישור חשבון בנק",1],["סוג תיק: פטור",1],["שליחה",0]].map(([t,on])=>`<div style="display:flex;gap:12px;align-items:center;font-size:17px"><div style="width:22px;height:22px;border-radius:6px;${on?"background:#1d1814":"border:1.5px solid #b9532e"}"></div>${t}</div>`).join("")}
+      <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:13px;opacity:.6">תקרה לשנה</span><span style="font-family:P;font-size:24px">₪122,833</span></div></div></div>`,
+  "sales-call": `<div class="w" style="background:#f4efe7;justify-content:center;gap:10px">
+    <div style="font-weight:800;font-size:24px;margin-bottom:6px">שיחת היכרות · 20 דק׳</div>
+    ${["פתיחה","שאלות","סיכום במילים שלהם","הצעה אחת","צעד הבא + תאריך"].map((t,i)=>`<div style="display:flex;gap:14px;align-items:center;background:${i===2?"#1d1814":"#fbf8f3"};color:${i===2?"#f4efe7":"#1d1814"};border-radius:14px;padding:12px 14px;font-size:17px"><span style="font-family:P;font-size:12px;opacity:.6">0${i+1}</span>${t}</div>`).join("")}</div>`,
+  "strategy": `<div class="w" style="background:#e9e2d6;justify-content:center">
+    <div style="background:#fbf8f3;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px">
+      <div class="t" style="opacity:.6">כרטיס לקוח</div>
+      ${[["מי","סטודיו פילאטיס, 1-3 עובדים"],["מה כואב","״אין לי זמן לתוכן״"],["מה רוצים","שיעורים מלאים"]].map(([k,v])=>`<div><div style="font-size:12px;color:#b9532e;font-weight:700">${k}</div><div style="font-size:19px;font-weight:700">${v}</div></div>`).join('<div style="height:1px;background:rgba(29,24,20,.12)"></div>')}
+    </div><div style="font-size:15px;opacity:.7;padding:0 4px">אני עוזר ל... להשיג... בלי...</div></div>`,
+  "pricing": `<div class="w" style="background:#b9532e;justify-content:center;gap:10px">
+    ${[["קטנה","₪1,500",0],["בינונית","₪2,500",1],["מלאה","₪3,800",0]].map(([t,p,on])=>`<div style="background:${on?"#1d1814":"#fbf8f3"};color:${on?"#f4efe7":"#1d1814"};border-radius:16px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:800;font-size:20px">${t}</div>${on?'<div style="font-size:12px;opacity:.7">הכי פופולרי</div>':""}</div><div style="font-family:P;font-size:24px">${p}</div></div>`).join("")}
+    <div style="color:#fbf8f3;font-size:15px;margin-top:6px">10,000 ÷ 2,500 = 4 לקוחות</div></div>`,
 };
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 400, height: 500 } });
-for (const [name, body] of Object.entries(covers)) {
+// ONLY=a,b draws just those covers and leaves the rest as they are
+const only = process.env.ONLY?.split(",");
+for (const [name, body] of Object.entries(covers).filter(([n]) => !only || only.includes(n))) {
   await page.setContent(`<!doctype html><html dir="rtl"><head><meta charset="utf8"><style>${css}</style></head><body>${body}</body></html>`);
   await page.waitForTimeout(150);
   const file = path.join(root, "mobile/assets/covers", `${name}.jpg`);

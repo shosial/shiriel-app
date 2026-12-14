@@ -2,7 +2,8 @@
 // The chapters are the same in every form, so the place is kept by chapter when switching forms.
 // Lengths are in seconds. "visual" marks a chapter that is easier to follow by watching.
 
-export type Chapter = { title: string; video: number; audio: number; visual?: string; slide: string[] };
+// "script" holds the full words of the video and the audio (src/content); the sample lesson below has none
+export type Chapter = { title: string; video: number; audio: number; visual?: string; slide: string[]; script?: { video: string; audio: string } };
 
 export type Question =
   | { kind: "choice"; q: string; options: string[]; answer: number; why: string }
@@ -14,6 +15,8 @@ export type Lesson = {
   id: string; course: string; courseId: string; number: number; title: string; teaser: string;
   chapters: Chapter[]; quiz: Question[]; task: { text: string; why: string };
 };
+
+import { courseLessons } from "@/content";
 
 const short = (title: string, audio: number): Chapter[] => [{ title, video: audio, audio, slide: [] }];
 
@@ -48,6 +51,8 @@ export const lessons: Lesson[] = [
   },
   { id: "l9", course: "גיוס לקוחות מאפס", courseId: "k1", number: 9, title: "מה עונים כשמבקשים מחיר", teaser: "", chapters: short("מה עונים כשמבקשים מחיר", 410), quiz: [], task: { text: "", why: "" } },
   { id: "l10", course: "גיוס לקוחות מאפס", courseId: "k1", number: 10, title: "מעקב בלי להציק", teaser: "", chapters: short("מעקב בלי להציק", 380), quiz: [], task: { text: "", why: "" } },
+  // the course content by area (src/content): summaries, lessons in three forms, quizzes and daily tasks
+  ...courseLessons,
 ];
 
 export const findLesson = (id?: string) => lessons.find(l => l.id === id) ?? lessons[0];

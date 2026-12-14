@@ -1,0 +1,49 @@
+// The course content, one JSON file per area (docs/lessons-and-agents.md). Each area has a short summary and
+// lessons in the three forms: the video script ("show" + "say"), the audio script ("say" + "audioOnly", which
+// tells in words what the video shows), a short quiz and one task for the day.
+// The server's AI agents read the same files (src/agents), so they answer only from what is written here.
+import type { Chapter, Lesson, Question } from "@/data/lessons";
+import businessSetup from "./business-setup.json";
+import sales from "./sales.json";
+import strategy from "./strategy.json";
+import organic from "./organic.json";
+import paid from "./paid.json";
+import management from "./management.json";
+
+export type ContentChapter = { title: string; slide: string[]; show: string; say: string; audioOnly?: string };
+export type ContentLesson = {
+  id: string; number: number; title: string; teaser: string;
+  chapters: ContentChapter[]; quiz: Question[]; task: { text: string; why: string };
+};
+export type Domain = {
+  id: string; title: string; course: string; updated: string;
+  summary: { line: string; points: string[] };
+  lessons: ContentLesson[];
+  sources: { title: string; url: string }[];
+};
+
+// the order the areas are learned in: set up the business, know who to talk to, bring people, sell, run it
+export const domains = [businessSetup, strategy, organic, sales, paid, management] as unknown as Domain[];
+
+// Hebrew speech runs at about 2.2 words a second; the lengths are estimates until real recordings exist
+const seconds = (text: string) => Math.max(20, Math.round(text.split(/\s+/).filter(Boolean).length / 2.2));
+
+export const videoScript = (ch: ContentChapter) => `על המסך: ${ch.show}\n\n${ch.say}`;
+export const audioScript = (ch: ContentChapter) => (ch.audioOnly ? `${ch.say}\n\n${ch.audioOnly}` : ch.say);
+
+const toChapter = (ch: ContentChapter): Chapter => ({
+  title: ch.title,
+  slide: ch.slide,
+  video: seconds(ch.say) + 5,
+  audio: seconds(audioScript(ch)),
+  visual: ch.audioOnly ? "כאן כדאי להציץ בסרטון" : undefined,
+  script: { video: videoScript(ch), audio: audioScript(ch) },
+});
+
+// every lesson in the player's shape, so it opens at /lesson/<id> in the three forms
+export const courseLessons: Lesson[] = domains.flatMap(d => d.lessons.map(l => ({
+  id: l.id, course: d.course, courseId: d.id, number: l.number, title: l.title, teaser: l.teaser,
+  chapters: l.chapters.map(toChapter), quiz: l.quiz, task: l.task,
+})));
+
+export const findDomain = (id?: string) => domains.find(d => d.id === id);

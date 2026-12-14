@@ -2,6 +2,7 @@
 // Each item has a cover (assets/covers, drawn by scripts/make-covers.mjs until Shiriel's real ones arrive),
 // a kind, a length, a level and the package that opens it.
 import type { PlanId } from "./plans";
+import { courseLessons, domains } from "@/content";
 
 export type Kind = "course" | "guide" | "workshop" | "template";
 export const kindLabel: Record<Kind, string> = { course: "קורס", guide: "מדריך", workshop: "סדנה", template: "תבנית" };
@@ -24,6 +25,27 @@ export const items: Item[] = [
     cover: require("../../assets/covers/content-calendar.jpg"), updated: "01.12.26" },
   { id: "i6", kind: "course", title: "הקמפיין הראשון במטא", line: "תקציב קטן, קהל קרוב, ומודעה שמביאה הודעות", minutes: 42, level: "מתקדמים", plan: "plus",
     cover: require("../../assets/covers/first-campaign.jpg"), updated: "05.12.26" },
+  ...courseItems(),
 ];
 
-export const libraryCount = 64;
+// one course per area of the course content (src/content), opening on its first lesson
+function courseItems(): Item[] {
+  const covers: Record<string, number> = {
+    "business-setup": require("../../assets/covers/business-setup.jpg"),
+    strategy: require("../../assets/covers/strategy.jpg"),
+    organic: require("../../assets/covers/reels.jpg"),
+    sales: require("../../assets/covers/sales-call.jpg"),
+    paid: require("../../assets/covers/first-campaign.jpg"),
+    management: require("../../assets/covers/pricing.jpg"),
+  };
+  return domains.map(d => {
+    const ls = courseLessons.filter(l => l.courseId === d.id);
+    const sec = ls.reduce((a, l) => a + l.chapters.reduce((b, ch) => b + ch.video, 0), 0);
+    return {
+      id: `c-${d.id}`, kind: "course" as const, title: d.course, line: d.summary.line, minutes: Math.max(1, Math.round(sec / 60)),
+      level: "מתחילים", plan: "base" as PlanId, cover: covers[d.id], lessonId: ls[0]?.id, updated: "14.12.26",
+    };
+  });
+}
+
+export const libraryCount = 70;
