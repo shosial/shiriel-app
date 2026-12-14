@@ -1,5 +1,6 @@
 // The assistant: answers ONLY from Shiriel's own material (courses, guides, her method), and shows where
-// the answer comes from. With no material on the question it says so and passes the question to Shiriel.
+// the answer comes from. With no material on the question it says so. In the advanced package and up it
+// passes the question to a human mentor (who answers in the app, with a notification); in base it doesn't.
 // Demo: one sample exchange, and the "no material" answer for anything typed.
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
@@ -9,6 +10,9 @@ import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
 import { Press } from "@/components/press";
 import { sampleQA } from "@/data/demo";
+import { features, has } from "@/data/plans";
+import { LockChip } from "@/components/journey";
+import { useRouter } from "expo-router";
 
 function Bubble({ mine, text, source }: { mine?: boolean; text: string; source?: string }) {
   const c = useColors();
@@ -37,11 +41,14 @@ export function Ask() {
   const [msgs, setMsgs] = useState<{ mine: boolean; text: string; source?: string }[]>([]);
   const [draft, setDraft] = useState("");
   const [wa, setWa] = useState(false);
+  const router = useRouter();
   const ask = (text: string) => {
     const known = text === sampleQA.q || text === starters[0];
     setMsgs(m => [...m, { mine: true, text }, known
       ? { mine: false, text: sampleQA.a, source: sampleQA.source }
-      : { mine: false, text: "על זה עוד אין לי חומר מהקורס, אז אני לא רוצה לנחש. העברתי את השאלה לשיריאל, והיא תענה כאן (ראשון עד חמישי, 9:00 עד 19:00)." }]);
+      : { mine: false, text: has("mentor")
+        ? "על זה עוד אין לי חומר מהקורס, אז אני לא רוצה לנחש. העברתי את השאלה למנטור, והתשובה תגיע לכאן עם התראה (ראשון עד חמישי, 9:00 עד 19:00)."
+        : "על זה עוד אין לי חומר מהקורס, אז אני לא רוצה לנחש. אפשר לחפש בספרייה, ובחבילה המתקדמת אפשר לשאול גם מנטור אנושי." }]);
   };
   const send = () => { if (draft.trim()) { ask(draft.trim()); setDraft(""); } };
   return (
@@ -49,7 +56,7 @@ export function Ask() {
       <View style={{ backgroundColor: c.hero, marginHorizontal: 20, borderRadius: 20, borderCurve: "continuous", padding: 20, gap: 12 }}>
         <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>העוזר האישי שלך</Text>
         <Text style={{ fontFamily: font.display, fontSize: 24, lineHeight: 30, color: c.onHero }}>גם בוואטסאפ, בכל שעה</Text>
-        <Text style={[type.subhead as any, { color: c.heroSub }]}>מזכיר את הצעד הבא, עונה על שאלות ומעביר לשיריאל מה שצריך אותה.</Text>
+        <Text style={[type.subhead as any, { color: c.heroSub }]}>מזכיר את הצעד הבא ועונה על שאלות מתוך החומרים. בכל החבילות.</Text>
         <Press label="לפתוח בוואטסאפ" onPress={() => setWa(true)} style={{ alignSelf: "flex-start", marginTop: 4 }}>
           <View style={{ backgroundColor: c.onHero, borderRadius: 12, paddingVertical: 12, paddingHorizontal: 22, flexDirection: "row", alignItems: "center", gap: 8 }}>
             <Icon sf="message" md="chat" size={17} color={c.hero} />
@@ -84,6 +91,16 @@ export function Ask() {
           <Icon sf="arrow.up" md="arrow_upward" size={18} color={c.onTint} weight="bold" />
         </Pressable>
       </View>
+      {/* a human mentor: advanced package and up. In base, a quiet locked row that opens the packages */}
+      <Press label={features.mentor.title} onPress={() => (has("mentor") ? setDraft("") : router.push("/plans"))}
+        style={{ marginHorizontal: 20, flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 14, paddingHorizontal: 16, borderRadius: 18, borderCurve: "continuous", borderWidth: 1, borderColor: c.separator }}>
+        <Icon sf="person.2" md="group" size={20} color={c.label} />
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={[type.body as any, { color: c.label }]}>{features.mentor.title}</Text>
+          <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{features.mentor.line}</Text>
+        </View>
+        {has("mentor") ? null : <LockChip plan={features.mentor.plan} />}
+      </Press>
     </Screen>
   );
 }

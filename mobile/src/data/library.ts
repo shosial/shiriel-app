@@ -23,7 +23,7 @@ export const items: Item[] = [
     cover: require("../../assets/covers/reels.jpg"), saved: true, done: true, updated: "18.11.26" },
   { id: "i5", kind: "template", title: "לוח תוכן לחודש", line: "תבנית מוכנה: 12 פוסטים, 4 רילס, מה עולה מתי", minutes: 10, level: "כל הרמות", plan: "base",
     cover: require("../../assets/covers/content-calendar.jpg"), updated: "01.12.26" },
-  { id: "i6", kind: "course", title: "הקמפיין הראשון במטא", line: "תקציב קטן, קהל קרוב, ומודעה שמביאה הודעות", minutes: 42, level: "מתקדמים", plan: "plus",
+  { id: "i6", kind: "course", title: "הקמפיין הראשון במטא", line: "תקציב קטן, קהל קרוב, ומודעה שמביאה הודעות", minutes: 42, level: "מתקדמים", plan: "base",
     cover: require("../../assets/covers/first-campaign.jpg"), updated: "05.12.26" },
   ...courseItems(),
 ];

@@ -1,5 +1,7 @@
-// "החבילות": the packages side by side, the user's own marked. Names, contents and prices are placeholders
-// until Shiriel sets them. Payment happens on the website (Morning), never inside the app.
+// "החבילות": the packages side by side, the user's own marked, then the ways to move between them.
+// Structure from Shiriel (14.12.2026): base = all the content, advanced = + people, personal = 1:1 coaching,
+// which can start on day one or join later. Names and prices are placeholders, shown as such.
+// Payment happens on the website (Morning), never inside the app.
 import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { Screen } from "@/components/screen";
@@ -8,7 +10,35 @@ import { Icon } from "@/components/icon";
 import { Done, Note } from "@/components/form";
 import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
-import { myPlan, plans } from "@/data/plans";
+import { myPlan, planName, plans } from "@/data/plans";
+
+// the ways to move between packages: up one step, straight to personal, or personal from day one
+const moves: { from: string; to: string; line: string }[] = [
+  { from: planName("base"), to: planName("advanced"), line: "מוסיפים את הקהילה, הלייבים והמנטור. כל מה שלמדת נשאר." },
+  { from: `${planName("base")} או ${planName("advanced")}`, to: planName("personal"), line: "מצטרפים לליווי בכל שלב בדרך, לא רק אחרי ₪10,000." },
+  { from: "היום הראשון", to: planName("personal"), line: "מתחילים יחד מההתחלה: לומדים באפליקציה ונפגשים אחד על אחד." },
+];
+
+function Moves() {
+  const c = useColors();
+  return (
+    <View style={{ marginHorizontal: 20, gap: 10 }}>
+      <Text style={[type.section as any, { color: c.label }]}>איך עוברים חבילה</Text>
+      <View style={{ backgroundColor: c.cell, borderRadius: 18, borderCurve: "continuous", borderWidth: 1, borderColor: c.separator, paddingHorizontal: 16 }}>
+        {moves.map((m, i) => (
+          <View key={m.from + m.to} style={{ paddingVertical: 14, gap: 4, borderTopWidth: i ? StyleSheet.hairlineWidth : 0, borderTopColor: c.separator }}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+              <Text style={[type.headline as any, { color: c.label }]}>{m.from}</Text>
+              <Icon sf="arrow.left" md="arrow_back" size={14} color={c.accent} weight="semibold" />
+              <Text style={[type.headline as any, { color: c.label }]}>{m.to}</Text>
+            </View>
+            <Text style={[type.subhead as any, { color: c.secondaryLabel, writingDirection: "rtl" }]}>{m.line}</Text>
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+}
 
 export function Plans() {
   const c = useColors();
@@ -23,7 +53,8 @@ export function Plans() {
             : { marginHorizontal: 20, padding: 20, gap: 14, backgroundColor: c.cell, borderRadius: 18, borderCurve: "continuous", borderWidth: 1, borderColor: c.separator }}>
             <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" }}>
               <Text style={{ fontFamily: font.num, fontSize: 12, color: mine ? c.heroSub : c.secondaryLabel }}>{String(i + 1).padStart(2, "0")}</Text>
-              {mine ? <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>החבילה שלך</Text> : null}
+              {mine ? <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>החבילה שלך</Text>
+                : <Text style={[type.footnote as any, { color: c.tertiaryLabel }]}>שם זמני</Text>}
             </View>
             <View style={{ gap: 4 }}>
               <Text style={{ fontFamily: font.display, fontSize: 30, lineHeight: 36, color: mine ? c.onHero : c.label }}>{p.name}</Text>
@@ -37,8 +68,19 @@ export function Plans() {
                 </View>
               ))}
             </View>
+            {p.without?.length ? (
+              <View style={{ gap: 8 }}>
+                {p.without.map(x => (
+                  <View key={x} style={{ flexDirection: "row", gap: 10, alignItems: "flex-start" }}>
+                    <View style={{ paddingTop: 3 }}><Icon sf="minus" md="remove" size={15} color={mine ? c.heroSub : c.tertiaryLabel} /></View>
+                    <Text style={[type.callout as any, { flex: 1, color: mine ? c.heroSub : c.secondaryLabel, writingDirection: "rtl" }]}>{`בלי ${x}`}</Text>
+                  </View>
+                ))}
+              </View>
+            ) : null}
+            <Text style={[type.footnote as any, { color: mine ? c.heroSub : c.secondaryLabel }]}>{p.when}</Text>
             <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-              <Text style={[type.footnote as any, { color: mine ? c.heroSub : c.secondaryLabel }]}>{p.price}</Text>
+              <Text style={[type.footnote as any, { color: mine ? c.heroSub : c.secondaryLabel }]}>{`${p.price} · זמני`}</Text>
               {!mine ? (
                 <Press label={`לפרטים על ${p.name}`} onPress={() => setDone(`הקישור לחבילת ${p.name} נשלח אליך במייל. התשלום באתר, לא באפליקציה.`)}>
                   <View style={{ borderWidth: 1, borderColor: c.label, borderRadius: 12, paddingVertical: 10, paddingHorizontal: 22 }}>
@@ -50,8 +92,9 @@ export function Plans() {
           </View>
         );
       })}
+      <Moves />
       <Done text={done} />
-      <Note>השמות, התכולה והמחירים עוד לא סופיים. המעבר בין חבילות נעשה באתר, והגישה נפתחת לבד אחרי התשלום.</Note>
+      <Note>השמות והמחירים זמניים ועוד לא סופיים. בכל החבילות כל התוכן פתוח: המסע המלא וכל הקורסים. המעבר בין חבילות נעשה באתר, והגישה נפתחת לבד אחרי התשלום.</Note>
     </Screen>
   );
 }

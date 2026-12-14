@@ -40,7 +40,7 @@ Users get access after paying (Morning payment page → email added to the allow
   העוזר, העסק שלי (leads, calls, content and money live under העסק שלי). Home: stage bar, the one next step first,
   continue the lesson, streak and money, the next milestone, today's steps 01-05.
   "המסלול שלי" starts from the goal the user writes in their own words (`screens/path-setup.tsx`, `data/path.ts`),
-  then the next step, continue learning and the path chapters. Packages lock content by `plan` (`src/data/plans.ts`).
+  then the next step, continue learning and the path chapters. Packages (`src/data/plans.ts`, `docs/packages.md`): all content is open in every package; only the people features lock.
   The app opens with the logo animation (`src/components/intro.tsx`).
   Users are young beginners: encouraging, no jargon.
 - Before merging: `cd mobile && npm run typecheck`.

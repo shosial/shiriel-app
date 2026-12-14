@@ -22,7 +22,7 @@ boards in the project files `premium-design/`.
 | The journey tab "המסע" (was "למידה") | `screens/learn.tsx`, `screens/journey-path.tsx` | 7 stages, the current one open with lessons, tasks and milestone; the library below |
 | Milestones | `screens/milestones.tsx` | 9 seals, earned with dates, the next in the accent |
 | My money | `screens/money.tsx` | month vs goal, bars by month, who paid, add income |
-| Packages | `data/plans.ts`, `screens/plans.tsx` | every stage and course has `plan`; outside the package = lock chip -> packages screen |
+| Packages | `data/plans.ts`, `screens/plans.tsx` | see `docs/packages.md`: all content open in every package; only people features (community, lives, mentor, 1:1) lock, with a lock chip -> packages screen |
 
 ## 14.12, round 2: no cards, new structure
 Shiriel still felt "AI"; the rounded cards and pill buttons were the cause. Inspired (structure only) by her other app:
