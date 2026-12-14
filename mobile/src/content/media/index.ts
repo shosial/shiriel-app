@@ -15,7 +15,7 @@ const make = (m: Manifest, video: number, audio?: number): LessonMedia => ({
 });
 
 export const lessonMedia: Record<string, LessonMedia> = {
-  "sales-1": make(sales1 as Manifest, require("../../../assets/lessons/sales-1/video.mp4"), require("../../../assets/lessons/sales-1/audio.m4a")),
+  "sales-1": make(sales1 as Manifest, require("../../../assets/lessons/sales-1/video.mp4"), require("../../../assets/lessons/sales-1/audio.mp3")),
 };
 
 // the length of each chapter in a track, from its start times

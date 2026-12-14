@@ -222,9 +222,9 @@ if (!lesson.visualOnly) {
     }
   });
   join(aParts, path.join(work, "audio.wav"));
-  const file = path.join(outDir, "audio.m4a");
-  ff(["-i", path.join(work, "audio.wav"), "-c:a", "aac", "-b:a", "80k", "-movflags", "+faststart", file]);
-  audio = { file: "audio.m4a", duration: +at.toFixed(2), chapters: aStarts.map(s => +s.toFixed(2)), cues: aCues };
+  const file = path.join(outDir, "audio.mp3");
+  ff(["-i", path.join(work, "audio.wav"), "-c:a", "libmp3lame", "-b:a", "80k", file]); // mp3 plays everywhere (m4a is not reviewed for sharing)
+  audio = { file: "audio.mp3", duration: +at.toFixed(2), chapters: aStarts.map(s => +s.toFixed(2)), cues: aCues };
 }
 
 // ---- the manifest the app reads ----
@@ -240,4 +240,4 @@ function fmtT(s) { const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 6
 fs.writeFileSync(path.join(outDir, "video.he.vtt"), vtt(cues));
 if (audio) fs.writeFileSync(path.join(outDir, "audio.he.vtt"), vtt(audio.cues));
 const size = f => `${(fs.statSync(path.join(outDir, f)).size / 1024 / 1024).toFixed(1)} MB`;
-console.log(`${id}: ${beats.length} slides, video ${total.toFixed(1)}s (${size("video.mp4")})${audio ? `, audio ${audio.duration}s (${size("audio.m4a")})` : ""}${hasAudio ? "" : " [no voice files yet: silent]"}`);
+console.log(`${id}: ${beats.length} slides, video ${total.toFixed(1)}s (${size("video.mp4")})${audio ? `, audio ${audio.duration}s (${size("audio.mp3")})` : ""}${hasAudio ? "" : " [no voice files yet: silent]"}`);
