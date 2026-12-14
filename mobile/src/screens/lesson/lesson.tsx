@@ -88,6 +88,19 @@ function AudioFrame({ lesson }: { lesson: Lesson }) {
   );
 }
 
+// the words of the current chapter, for reading along or going back to a sentence (lessons from src/content)
+function Transcript({ lesson, chapter, form }: { lesson: Lesson; chapter: number; form: "video" | "audio" }) {
+  const c = useColors();
+  const script = lesson.chapters[chapter]?.script;
+  if (!script) return null;
+  return (
+    <View style={{ marginHorizontal: 20, gap: 8, backgroundColor: c.cell, borderRadius: 18, borderCurve: "continuous", borderWidth: 1, borderColor: c.separator, padding: 18 }}>
+      <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>מה אומרים בפרק</Text>
+      <Text selectable style={[type.callout as any, { color: c.label, writingDirection: "rtl", lineHeight: 26 }]}>{form === "video" ? script.video : script.audio}</Text>
+    </View>
+  );
+}
+
 export function LessonScreen({ id }: { id?: string }) {
   const c = useColors();
   const lesson = findLesson(id);
@@ -115,6 +128,7 @@ export function LessonScreen({ id }: { id?: string }) {
             <TimeLine at={at} of={of} />
             <Controls />
           </View>
+          <Transcript lesson={lesson} chapter={s.chapter} form={play} />
           {!s.touched ? <Note>ממשיכים מאיפה שעצרתם: פרק {s.chapter + 1}, {fmt(at)}. אפשר לעבור בין סרטון לשמע, והמקום נשמר.</Note> : null}
 
           {form === "audio" ? (

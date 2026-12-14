@@ -1,0 +1,63 @@
+// The course content (mobile/src/content) and the AI agents built on it (src/agents).
+// The content must stay in the shape the app and the agents expect, and every agent must be limited to it.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { loadDomains, material } from "../src/agents/knowledge.js";
+import { agents, systemPrompt, NO_MATERIAL } from "../src/agents/agents.js";
+
+const domains = [...loadDomains().values()];
+const kinds = new Set(["choice", "truefalse", "fill", "order"]);
+
+test("every area has a summary, lessons in three forms, a quiz and a daily task", () => {
+  assert.ok(domains.length >= 6);
+  const ids = new Set();
+  for (const d of domains) {
+    assert.ok(d.id && d.title && d.course && d.summary.line, d.id);
+    assert.ok(d.summary.points.length >= 3, `${d.id}: summary points`);
+    assert.ok(d.lessons.length >= 1, `${d.id}: lessons`);
+    for (const l of d.lessons) {
+      assert.ok(!ids.has(l.id), `duplicate lesson id ${l.id}`);
+      ids.add(l.id);
+      assert.ok(l.chapters.length >= 2, `${l.id}: chapters`);
+      for (const ch of l.chapters) {
+        assert.ok(ch.title && ch.show && ch.say && ch.slide.length, `${l.id}: chapter "${ch.title}" needs show, say and slide`);
+      }
+      assert.ok(l.quiz.length >= 5 && l.quiz.length <= 7, `${l.id}: 5 to 7 quiz questions`);
+      for (const q of l.quiz) {
+        assert.ok(kinds.has(q.kind) && q.q && q.why, `${l.id}: question "${q.q}"`);
+        if (q.kind === "choice" || q.kind === "fill") assert.ok(q.answer >= 0 && q.answer < q.options.length, `${l.id}: answer in range for "${q.q}"`);
+        if (q.kind === "truefalse") assert.equal(typeof q.answer, "boolean");
+        if (q.kind === "order") assert.ok(q.parts.length >= 2);
+      }
+      assert.ok(l.task.text && l.task.why, `${l.id}: daily task`);
+    }
+  }
+});
+
+test("lesson text uses general language, not feminine-only forms", () => {
+  // a few feminine-only forms that slipped into earlier copy; quotes of a person speaking are allowed
+  const feminineOnly = [/(^|\s)את יכולה/, /(^|\s)תלמדי(\s|$)/, /(^|\s)תכתבי(\s|$)/, /(^|\s)תשלחי(\s|$)/, /(^|\s)נסי(\s|$)/];
+  for (const d of domains) for (const l of d.lessons) for (const ch of l.chapters) {
+    for (const re of feminineOnly) assert.ok(!re.test(ch.say), `${l.id}: "${re}" in "${ch.title}"`);
+  }
+});
+
+test("every agent answers only from known areas and says when there is no material", () => {
+  const areas = new Set(domains.map(d => d.id));
+  assert.equal(new Set(agents.map(a => a.id)).size, agents.length);
+  for (const a of agents) {
+    assert.ok(a.areas.length && a.areas.every(x => areas.has(x)), `${a.id}: areas`);
+    const p = systemPrompt(a.id);
+    assert.ok(p.includes(NO_MATERIAL), `${a.id}: no-material answer`);
+    assert.ok(p.includes("רק מתוך החומר"), `${a.id}: only from the material`);
+    for (const x of a.areas) assert.ok(p.includes(`<material area="${x}">`), `${a.id}: material for ${x}`);
+    for (const x of areas) if (!a.areas.includes(x)) assert.ok(!p.includes(`<material area="${x}">`), `${a.id}: no material from ${x}`);
+  }
+  // the general assistant sees every area
+  assert.deepEqual(new Set(agents.find(a => a.id === "assistant").areas), areas);
+});
+
+test("unknown areas and agents fail loudly", () => {
+  assert.throws(() => material(["nope"]));
+  assert.throws(() => systemPrompt("nope"));
+});
