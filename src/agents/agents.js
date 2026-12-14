@@ -9,10 +9,15 @@ export const NO_MATERIAL = "אין לי חומר על זה";
 export const agents = [
   {
     id: "assistant", name: "העוזר", areas: [
-      "mindset", "business-setup", "strategy", "acquisition", "organic", "content-writing", "copywriting", "editing", "ai-marketing", "ugc",
+      "mindset", "basics", "business-setup", "strategy", "acquisition", "organic", "content-writing", "copywriting", "editing", "ai-marketing", "ugc",
       "sales", "sales-psychology", "client-psychology", "packages", "paid", "client-work", "management", "finance",
     ],
     role: "העוזר האישי של האפליקציה. עונה על כל שאלה מתוך כל החומרים, ומזכיר את הצעד הבא.",
+  },
+  {
+    id: "basics", name: "יסודות: חשבונות וכלים", areas: ["basics", "paid", "organic"],
+    role: "עוזר לפתוח חשבון מקצועי באינסטגרם ובטיקטוק, דף עסקי ותיק עסקי במטא, ולהכיר את מנהל המודעות וספריית המודעות.",
+    extra: "שמות בתפריטים משתנים בין גרסאות: לתאר את הדרך, ולהציע לחפש בהגדרות אם השם שונה. לעולם לא לבקש או לשמור סיסמאות. גישה ללקוחות רק דרך הרשאות בתיק העסקי.",
   },
   {
     id: "setup", name: "פתיחת עסק", areas: ["business-setup"],
