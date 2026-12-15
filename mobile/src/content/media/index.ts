@@ -6,6 +6,16 @@ import m_acquisition_1 from "./acquisition-1.json";
 import m_acquisition_2 from "./acquisition-2.json";
 import m_ai_marketing_1 from "./ai-marketing-1.json";
 import m_ai_marketing_2 from "./ai-marketing-2.json";
+import m_ai_marketing_3 from "./ai-marketing-3.json";
+import m_ai_marketing_4 from "./ai-marketing-4.json";
+import m_ai_marketing_5 from "./ai-marketing-5.json";
+import m_ai_marketing_6 from "./ai-marketing-6.json";
+import m_basics_1 from "./basics-1.json";
+import m_basics_2 from "./basics-2.json";
+import m_basics_3 from "./basics-3.json";
+import m_basics_4 from "./basics-4.json";
+import m_basics_5 from "./basics-5.json";
+import m_basics_6 from "./basics-6.json";
 import m_client_psychology_1 from "./client-psychology-1.json";
 import m_client_psychology_2 from "./client-psychology-2.json";
 import m_client_work_1 from "./client-work-1.json";
@@ -29,6 +39,7 @@ import m_organic_2 from "./organic-2.json";
 import m_organic_3 from "./organic-3.json";
 import m_packages_1 from "./packages-1.json";
 import m_packages_2 from "./packages-2.json";
+import m_packages_3 from "./packages-3.json";
 import m_paid_1 from "./paid-1.json";
 import m_paid_2 from "./paid-2.json";
 import m_paid_3 from "./paid-3.json";
@@ -43,6 +54,8 @@ import m_setup_3 from "./setup-3.json";
 import m_strategy_1 from "./strategy-1.json";
 import m_strategy_2 from "./strategy-2.json";
 import m_strategy_3 from "./strategy-3.json";
+import m_strategy_4 from "./strategy-4.json";
+import m_strategy_5 from "./strategy-5.json";
 import m_ugc_1 from "./ugc-1.json";
 import m_ugc_2 from "./ugc-2.json";
 
@@ -61,6 +74,16 @@ export const lessonMedia: Record<string, LessonMedia> = {
   "acquisition-2": make(m_acquisition_2 as Manifest, require("../../../assets/lessons/acquisition-2/video.mp4"), require("../../../assets/lessons/acquisition-2/audio.mp3")),
   "ai-marketing-1": make(m_ai_marketing_1 as Manifest, require("../../../assets/lessons/ai-marketing-1/video.mp4"), require("../../../assets/lessons/ai-marketing-1/audio.mp3")),
   "ai-marketing-2": make(m_ai_marketing_2 as Manifest, require("../../../assets/lessons/ai-marketing-2/video.mp4")),
+  "ai-marketing-3": make(m_ai_marketing_3 as Manifest, require("../../../assets/lessons/ai-marketing-3/video.mp4"), require("../../../assets/lessons/ai-marketing-3/audio.mp3")),
+  "ai-marketing-4": make(m_ai_marketing_4 as Manifest, require("../../../assets/lessons/ai-marketing-4/video.mp4")),
+  "ai-marketing-5": make(m_ai_marketing_5 as Manifest, require("../../../assets/lessons/ai-marketing-5/video.mp4"), require("../../../assets/lessons/ai-marketing-5/audio.mp3")),
+  "ai-marketing-6": make(m_ai_marketing_6 as Manifest, require("../../../assets/lessons/ai-marketing-6/video.mp4"), require("../../../assets/lessons/ai-marketing-6/audio.mp3")),
+  "basics-1": make(m_basics_1 as Manifest, require("../../../assets/lessons/basics-1/video.mp4"), require("../../../assets/lessons/basics-1/audio.mp3")),
+  "basics-2": make(m_basics_2 as Manifest, require("../../../assets/lessons/basics-2/video.mp4")),
+  "basics-3": make(m_basics_3 as Manifest, require("../../../assets/lessons/basics-3/video.mp4")),
+  "basics-4": make(m_basics_4 as Manifest, require("../../../assets/lessons/basics-4/video.mp4")),
+  "basics-5": make(m_basics_5 as Manifest, require("../../../assets/lessons/basics-5/video.mp4")),
+  "basics-6": make(m_basics_6 as Manifest, require("../../../assets/lessons/basics-6/video.mp4")),
   "client-psychology-1": make(m_client_psychology_1 as Manifest, require("../../../assets/lessons/client-psychology-1/video.mp4"), require("../../../assets/lessons/client-psychology-1/audio.mp3")),
   "client-psychology-2": make(m_client_psychology_2 as Manifest, require("../../../assets/lessons/client-psychology-2/video.mp4"), require("../../../assets/lessons/client-psychology-2/audio.mp3")),
   "client-work-1": make(m_client_work_1 as Manifest, require("../../../assets/lessons/client-work-1/video.mp4"), require("../../../assets/lessons/client-work-1/audio.mp3")),
@@ -84,6 +107,7 @@ export const lessonMedia: Record<string, LessonMedia> = {
   "organic-3": make(m_organic_3 as Manifest, require("../../../assets/lessons/organic-3/video.mp4"), require("../../../assets/lessons/organic-3/audio.mp3")),
   "packages-1": make(m_packages_1 as Manifest, require("../../../assets/lessons/packages-1/video.mp4"), require("../../../assets/lessons/packages-1/audio.mp3")),
   "packages-2": make(m_packages_2 as Manifest, require("../../../assets/lessons/packages-2/video.mp4"), require("../../../assets/lessons/packages-2/audio.mp3")),
+  "packages-3": make(m_packages_3 as Manifest, require("../../../assets/lessons/packages-3/video.mp4"), require("../../../assets/lessons/packages-3/audio.mp3")),
   "paid-1": make(m_paid_1 as Manifest, require("../../../assets/lessons/paid-1/video.mp4"), require("../../../assets/lessons/paid-1/audio.mp3")),
   "paid-2": make(m_paid_2 as Manifest, require("../../../assets/lessons/paid-2/video.mp4")),
   "paid-3": make(m_paid_3 as Manifest, require("../../../assets/lessons/paid-3/video.mp4"), require("../../../assets/lessons/paid-3/audio.mp3")),
@@ -98,6 +122,8 @@ export const lessonMedia: Record<string, LessonMedia> = {
   "strategy-1": make(m_strategy_1 as Manifest, require("../../../assets/lessons/strategy-1/video.mp4"), require("../../../assets/lessons/strategy-1/audio.mp3")),
   "strategy-2": make(m_strategy_2 as Manifest, require("../../../assets/lessons/strategy-2/video.mp4"), require("../../../assets/lessons/strategy-2/audio.mp3")),
   "strategy-3": make(m_strategy_3 as Manifest, require("../../../assets/lessons/strategy-3/video.mp4"), require("../../../assets/lessons/strategy-3/audio.mp3")),
+  "strategy-4": make(m_strategy_4 as Manifest, require("../../../assets/lessons/strategy-4/video.mp4"), require("../../../assets/lessons/strategy-4/audio.mp3")),
+  "strategy-5": make(m_strategy_5 as Manifest, require("../../../assets/lessons/strategy-5/video.mp4"), require("../../../assets/lessons/strategy-5/audio.mp3")),
   "ugc-1": make(m_ugc_1 as Manifest, require("../../../assets/lessons/ugc-1/video.mp4"), require("../../../assets/lessons/ugc-1/audio.mp3")),
   "ugc-2": make(m_ugc_2 as Manifest, require("../../../assets/lessons/ugc-2/video.mp4"), require("../../../assets/lessons/ugc-2/audio.mp3")),
 };
