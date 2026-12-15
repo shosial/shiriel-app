@@ -52,7 +52,7 @@ screen recording later.
 
 ## Done (14.12.2026, night)
 
-All 43 lessons are produced: 18 areas, about 66 minutes of video (each lesson 1:15 to 2:00), audio form for the
+All 43 lessons are produced (56 since 15.12, see below): 18 areas, about 66 minutes of video (each lesson 1:15 to 2:00), audio form for the
 38 talk lessons, Hebrew captions for all. The 3 content-writing lessons got their voiceover the same night (84 credits,
 batch 5 in `voice-batches.json`). Total vidIQ cost of the course voice: 28 + 588 + 84 = 700 credits.
 
@@ -77,3 +77,8 @@ The 5 visual lessons (setup-2, paid-2, ai-marketing-2, editing-1, editing-2) pla
    Secret Access Key and the account's S3 endpoint.
 3. Add them as environment secrets (`R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_ENDPOINT`, `R2_BUCKET`), never in code.
 Then: an upload script, `src` becomes a URL, and the server signs short-lived links only for users whose package opens the lesson.
+
+## 15.12.2026: the 13 new lessons (PR 18)
+basics-1..6, ai-marketing-3..6, strategy-4, strategy-5, packages-3: voice batch 6 (196 credits), all produced.
+56 lessons in all; 7 visual-only lessons now (the basics screen demos too) show the "screen demo coming soon" card.
+Run renders in the foreground (`xargs -P3`), a background loop in a cloud session can be stopped between calls.
