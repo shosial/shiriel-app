@@ -43,3 +43,8 @@ export function material(domainIds) {
     return `<material area="${d.id}">\n${domainText(d)}\n</material>`;
   }).join("\n\n");
 }
+
+// the Claude tools (content/tools/claude-tools.json): each has its prompt, the lesson that teaches it, and its areas
+export function loadTools() {
+  return JSON.parse(readFileSync(path.join(contentDir, "tools", "claude-tools.json"), "utf8")).tools;
+}

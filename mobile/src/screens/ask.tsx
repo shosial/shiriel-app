@@ -13,6 +13,8 @@ import { sampleQA } from "@/data/demo";
 import { features, has } from "@/data/plans";
 import { LockChip } from "@/components/journey";
 import { useRouter } from "expo-router";
+import { Section, Row } from "@/components/grouped-list";
+import { claudeTools } from "@/data/claude-tools";
 
 function Bubble({ mine, text, source }: { mine?: boolean; text: string; source?: string }) {
   const c = useColors();
@@ -91,6 +93,9 @@ export function Ask() {
           <Icon sf="arrow.up" md="arrow_upward" size={18} color={c.onTint} weight="bold" />
         </Pressable>
       </View>
+      <Section header="כלים עם Claude" footer="הנחיות מוכנות להעתקה ל-Claude, או להעלאה כסקיל. כל כלי עם השיעור שמלמד אותו.">
+        {claudeTools.map(t => <Row key={t.id} title={t.title} subtitle={t.line} href={`/tool/${t.id}`} />)}
+      </Section>
       {/* a human mentor: advanced package and up. In base, a quiet locked row that opens the packages */}
       <Press label={features.mentor.title} onPress={() => (has("mentor") ? setDraft("") : router.push("/plans"))}
         style={{ marginHorizontal: 20, flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 14, paddingHorizontal: 16, borderRadius: 18, borderCurve: "continuous", borderWidth: 1, borderColor: c.separator }}>
