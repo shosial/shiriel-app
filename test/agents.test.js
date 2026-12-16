@@ -81,3 +81,16 @@ test("every lesson of the mentoring program's 8 meetings exists", async () => {
   const known = new Set(domains.flatMap(d => d.lessons.map(l => l.id)));
   for (const id of ids) assert.ok(known.has(id), `program: unknown lesson ${id}`);
 });
+
+test("client message templates are complete and in general language", async () => {
+  // mobile/src/data/client-system.ts (16.12.2026): every group has templates, ids are unique, no feminine-only forms
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync(new URL("../mobile/src/data/client-system.ts", import.meta.url), "utf8");
+  const ids = [...src.matchAll(/\{ id: "([^"]+)", group: "(\w+)"/g)];
+  assert.ok(ids.length >= 15);
+  assert.equal(new Set(ids.map(m => m[1])).size, ids.length);
+  for (const g of [...src.matchAll(/\{ key: "(\w+)", label: "[^"]+" \}/g)].map(m => m[1]).filter(k => !["plan", "create", "approve", "live"].includes(k))) {
+    assert.ok(ids.some(m => m[2] === g), `group ${g} has templates`);
+  }
+  for (const re of [/(^|\s)את יכולה/, /(^|\s)תשלחי(\s|$)/, /(^|\s)תכתבי(\s|$)/]) assert.ok(!re.test(src), String(re));
+});
