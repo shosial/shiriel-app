@@ -52,7 +52,7 @@ screen recording later.
 
 ## Done (14.12.2026, night)
 
-All 43 lessons are produced (56 since 15.12, see below): 18 areas, about 66 minutes of video (each lesson 1:15 to 2:00), audio form for the
+All 43 lessons are produced (80 since 16.12, see below): 18 areas, about 66 minutes of video (each lesson 1:15 to 2:00), audio form for the
 38 talk lessons, Hebrew captions for all. The 3 content-writing lessons got their voiceover the same night (84 credits,
 batch 5 in `voice-batches.json`). Total vidIQ cost of the course voice: 28 + 588 + 84 = 700 credits.
 
@@ -82,3 +82,9 @@ Then: an upload script, `src` becomes a URL, and the server signs short-lived li
 basics-1..6, ai-marketing-3..6, strategy-4, strategy-5, packages-3: voice batch 6 (196 credits), all produced.
 56 lessons in all; 7 visual-only lessons now (the basics screen demos too) show the "screen demo coming soon" card.
 Run renders in the foreground (`xargs -P3`), a background loop in a cloud session can be stopped between calls.
+
+## 16.12.2026: the 24 new lessons (PR 20, 21, 24, 25)
+strategy-6/7, content-writing-4, filming-1/2, editing-3, paid-4..10, organic-4..6, sales-4/5, client-work-3/4,
+claude-tools-1..4: voice batches 7-9 (168 + 154 + 168 = 490 credits), all produced. None is visual-only.
+80 lessons in all, about 215 MB in `mobile/assets/lessons` (moving to storage before a store build is now urgent).
+Course voice total so far: 700 + 196 + 490 = 1,386 credits.

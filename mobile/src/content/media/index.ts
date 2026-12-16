@@ -16,17 +16,27 @@ import m_basics_3 from "./basics-3.json";
 import m_basics_4 from "./basics-4.json";
 import m_basics_5 from "./basics-5.json";
 import m_basics_6 from "./basics-6.json";
+import m_claude_tools_1 from "./claude-tools-1.json";
+import m_claude_tools_2 from "./claude-tools-2.json";
+import m_claude_tools_3 from "./claude-tools-3.json";
+import m_claude_tools_4 from "./claude-tools-4.json";
 import m_client_psychology_1 from "./client-psychology-1.json";
 import m_client_psychology_2 from "./client-psychology-2.json";
 import m_client_work_1 from "./client-work-1.json";
 import m_client_work_2 from "./client-work-2.json";
+import m_client_work_3 from "./client-work-3.json";
+import m_client_work_4 from "./client-work-4.json";
 import m_content_writing_1 from "./content-writing-1.json";
 import m_content_writing_2 from "./content-writing-2.json";
 import m_content_writing_3 from "./content-writing-3.json";
+import m_content_writing_4 from "./content-writing-4.json";
 import m_copywriting_1 from "./copywriting-1.json";
 import m_copywriting_2 from "./copywriting-2.json";
 import m_editing_1 from "./editing-1.json";
 import m_editing_2 from "./editing-2.json";
+import m_editing_3 from "./editing-3.json";
+import m_filming_1 from "./filming-1.json";
+import m_filming_2 from "./filming-2.json";
 import m_finance_1 from "./finance-1.json";
 import m_finance_2 from "./finance-2.json";
 import m_management_1 from "./management-1.json";
@@ -37,15 +47,27 @@ import m_mindset_2 from "./mindset-2.json";
 import m_organic_1 from "./organic-1.json";
 import m_organic_2 from "./organic-2.json";
 import m_organic_3 from "./organic-3.json";
+import m_organic_4 from "./organic-4.json";
+import m_organic_5 from "./organic-5.json";
+import m_organic_6 from "./organic-6.json";
 import m_packages_1 from "./packages-1.json";
 import m_packages_2 from "./packages-2.json";
 import m_packages_3 from "./packages-3.json";
 import m_paid_1 from "./paid-1.json";
+import m_paid_10 from "./paid-10.json";
 import m_paid_2 from "./paid-2.json";
 import m_paid_3 from "./paid-3.json";
+import m_paid_4 from "./paid-4.json";
+import m_paid_5 from "./paid-5.json";
+import m_paid_6 from "./paid-6.json";
+import m_paid_7 from "./paid-7.json";
+import m_paid_8 from "./paid-8.json";
+import m_paid_9 from "./paid-9.json";
 import m_sales_1 from "./sales-1.json";
 import m_sales_2 from "./sales-2.json";
 import m_sales_3 from "./sales-3.json";
+import m_sales_4 from "./sales-4.json";
+import m_sales_5 from "./sales-5.json";
 import m_sales_psychology_1 from "./sales-psychology-1.json";
 import m_sales_psychology_2 from "./sales-psychology-2.json";
 import m_setup_1 from "./setup-1.json";
@@ -56,6 +78,8 @@ import m_strategy_2 from "./strategy-2.json";
 import m_strategy_3 from "./strategy-3.json";
 import m_strategy_4 from "./strategy-4.json";
 import m_strategy_5 from "./strategy-5.json";
+import m_strategy_6 from "./strategy-6.json";
+import m_strategy_7 from "./strategy-7.json";
 import m_ugc_1 from "./ugc-1.json";
 import m_ugc_2 from "./ugc-2.json";
 
@@ -84,17 +108,27 @@ export const lessonMedia: Record<string, LessonMedia> = {
   "basics-4": make(m_basics_4 as Manifest, require("../../../assets/lessons/basics-4/video.mp4")),
   "basics-5": make(m_basics_5 as Manifest, require("../../../assets/lessons/basics-5/video.mp4")),
   "basics-6": make(m_basics_6 as Manifest, require("../../../assets/lessons/basics-6/video.mp4")),
+  "claude-tools-1": make(m_claude_tools_1 as Manifest, require("../../../assets/lessons/claude-tools-1/video.mp4"), require("../../../assets/lessons/claude-tools-1/audio.mp3")),
+  "claude-tools-2": make(m_claude_tools_2 as Manifest, require("../../../assets/lessons/claude-tools-2/video.mp4"), require("../../../assets/lessons/claude-tools-2/audio.mp3")),
+  "claude-tools-3": make(m_claude_tools_3 as Manifest, require("../../../assets/lessons/claude-tools-3/video.mp4"), require("../../../assets/lessons/claude-tools-3/audio.mp3")),
+  "claude-tools-4": make(m_claude_tools_4 as Manifest, require("../../../assets/lessons/claude-tools-4/video.mp4"), require("../../../assets/lessons/claude-tools-4/audio.mp3")),
   "client-psychology-1": make(m_client_psychology_1 as Manifest, require("../../../assets/lessons/client-psychology-1/video.mp4"), require("../../../assets/lessons/client-psychology-1/audio.mp3")),
   "client-psychology-2": make(m_client_psychology_2 as Manifest, require("../../../assets/lessons/client-psychology-2/video.mp4"), require("../../../assets/lessons/client-psychology-2/audio.mp3")),
   "client-work-1": make(m_client_work_1 as Manifest, require("../../../assets/lessons/client-work-1/video.mp4"), require("../../../assets/lessons/client-work-1/audio.mp3")),
   "client-work-2": make(m_client_work_2 as Manifest, require("../../../assets/lessons/client-work-2/video.mp4"), require("../../../assets/lessons/client-work-2/audio.mp3")),
+  "client-work-3": make(m_client_work_3 as Manifest, require("../../../assets/lessons/client-work-3/video.mp4"), require("../../../assets/lessons/client-work-3/audio.mp3")),
+  "client-work-4": make(m_client_work_4 as Manifest, require("../../../assets/lessons/client-work-4/video.mp4"), require("../../../assets/lessons/client-work-4/audio.mp3")),
   "content-writing-1": make(m_content_writing_1 as Manifest, require("../../../assets/lessons/content-writing-1/video.mp4"), require("../../../assets/lessons/content-writing-1/audio.mp3")),
   "content-writing-2": make(m_content_writing_2 as Manifest, require("../../../assets/lessons/content-writing-2/video.mp4"), require("../../../assets/lessons/content-writing-2/audio.mp3")),
   "content-writing-3": make(m_content_writing_3 as Manifest, require("../../../assets/lessons/content-writing-3/video.mp4"), require("../../../assets/lessons/content-writing-3/audio.mp3")),
+  "content-writing-4": make(m_content_writing_4 as Manifest, require("../../../assets/lessons/content-writing-4/video.mp4"), require("../../../assets/lessons/content-writing-4/audio.mp3")),
   "copywriting-1": make(m_copywriting_1 as Manifest, require("../../../assets/lessons/copywriting-1/video.mp4"), require("../../../assets/lessons/copywriting-1/audio.mp3")),
   "copywriting-2": make(m_copywriting_2 as Manifest, require("../../../assets/lessons/copywriting-2/video.mp4"), require("../../../assets/lessons/copywriting-2/audio.mp3")),
   "editing-1": make(m_editing_1 as Manifest, require("../../../assets/lessons/editing-1/video.mp4")),
   "editing-2": make(m_editing_2 as Manifest, require("../../../assets/lessons/editing-2/video.mp4")),
+  "editing-3": make(m_editing_3 as Manifest, require("../../../assets/lessons/editing-3/video.mp4"), require("../../../assets/lessons/editing-3/audio.mp3")),
+  "filming-1": make(m_filming_1 as Manifest, require("../../../assets/lessons/filming-1/video.mp4"), require("../../../assets/lessons/filming-1/audio.mp3")),
+  "filming-2": make(m_filming_2 as Manifest, require("../../../assets/lessons/filming-2/video.mp4"), require("../../../assets/lessons/filming-2/audio.mp3")),
   "finance-1": make(m_finance_1 as Manifest, require("../../../assets/lessons/finance-1/video.mp4"), require("../../../assets/lessons/finance-1/audio.mp3")),
   "finance-2": make(m_finance_2 as Manifest, require("../../../assets/lessons/finance-2/video.mp4"), require("../../../assets/lessons/finance-2/audio.mp3")),
   "management-1": make(m_management_1 as Manifest, require("../../../assets/lessons/management-1/video.mp4"), require("../../../assets/lessons/management-1/audio.mp3")),
@@ -105,15 +139,27 @@ export const lessonMedia: Record<string, LessonMedia> = {
   "organic-1": make(m_organic_1 as Manifest, require("../../../assets/lessons/organic-1/video.mp4"), require("../../../assets/lessons/organic-1/audio.mp3")),
   "organic-2": make(m_organic_2 as Manifest, require("../../../assets/lessons/organic-2/video.mp4"), require("../../../assets/lessons/organic-2/audio.mp3")),
   "organic-3": make(m_organic_3 as Manifest, require("../../../assets/lessons/organic-3/video.mp4"), require("../../../assets/lessons/organic-3/audio.mp3")),
+  "organic-4": make(m_organic_4 as Manifest, require("../../../assets/lessons/organic-4/video.mp4"), require("../../../assets/lessons/organic-4/audio.mp3")),
+  "organic-5": make(m_organic_5 as Manifest, require("../../../assets/lessons/organic-5/video.mp4"), require("../../../assets/lessons/organic-5/audio.mp3")),
+  "organic-6": make(m_organic_6 as Manifest, require("../../../assets/lessons/organic-6/video.mp4"), require("../../../assets/lessons/organic-6/audio.mp3")),
   "packages-1": make(m_packages_1 as Manifest, require("../../../assets/lessons/packages-1/video.mp4"), require("../../../assets/lessons/packages-1/audio.mp3")),
   "packages-2": make(m_packages_2 as Manifest, require("../../../assets/lessons/packages-2/video.mp4"), require("../../../assets/lessons/packages-2/audio.mp3")),
   "packages-3": make(m_packages_3 as Manifest, require("../../../assets/lessons/packages-3/video.mp4"), require("../../../assets/lessons/packages-3/audio.mp3")),
   "paid-1": make(m_paid_1 as Manifest, require("../../../assets/lessons/paid-1/video.mp4"), require("../../../assets/lessons/paid-1/audio.mp3")),
+  "paid-10": make(m_paid_10 as Manifest, require("../../../assets/lessons/paid-10/video.mp4"), require("../../../assets/lessons/paid-10/audio.mp3")),
   "paid-2": make(m_paid_2 as Manifest, require("../../../assets/lessons/paid-2/video.mp4")),
   "paid-3": make(m_paid_3 as Manifest, require("../../../assets/lessons/paid-3/video.mp4"), require("../../../assets/lessons/paid-3/audio.mp3")),
+  "paid-4": make(m_paid_4 as Manifest, require("../../../assets/lessons/paid-4/video.mp4"), require("../../../assets/lessons/paid-4/audio.mp3")),
+  "paid-5": make(m_paid_5 as Manifest, require("../../../assets/lessons/paid-5/video.mp4"), require("../../../assets/lessons/paid-5/audio.mp3")),
+  "paid-6": make(m_paid_6 as Manifest, require("../../../assets/lessons/paid-6/video.mp4"), require("../../../assets/lessons/paid-6/audio.mp3")),
+  "paid-7": make(m_paid_7 as Manifest, require("../../../assets/lessons/paid-7/video.mp4"), require("../../../assets/lessons/paid-7/audio.mp3")),
+  "paid-8": make(m_paid_8 as Manifest, require("../../../assets/lessons/paid-8/video.mp4"), require("../../../assets/lessons/paid-8/audio.mp3")),
+  "paid-9": make(m_paid_9 as Manifest, require("../../../assets/lessons/paid-9/video.mp4"), require("../../../assets/lessons/paid-9/audio.mp3")),
   "sales-1": make(m_sales_1 as Manifest, require("../../../assets/lessons/sales-1/video.mp4"), require("../../../assets/lessons/sales-1/audio.mp3")),
   "sales-2": make(m_sales_2 as Manifest, require("../../../assets/lessons/sales-2/video.mp4"), require("../../../assets/lessons/sales-2/audio.mp3")),
   "sales-3": make(m_sales_3 as Manifest, require("../../../assets/lessons/sales-3/video.mp4"), require("../../../assets/lessons/sales-3/audio.mp3")),
+  "sales-4": make(m_sales_4 as Manifest, require("../../../assets/lessons/sales-4/video.mp4"), require("../../../assets/lessons/sales-4/audio.mp3")),
+  "sales-5": make(m_sales_5 as Manifest, require("../../../assets/lessons/sales-5/video.mp4"), require("../../../assets/lessons/sales-5/audio.mp3")),
   "sales-psychology-1": make(m_sales_psychology_1 as Manifest, require("../../../assets/lessons/sales-psychology-1/video.mp4"), require("../../../assets/lessons/sales-psychology-1/audio.mp3")),
   "sales-psychology-2": make(m_sales_psychology_2 as Manifest, require("../../../assets/lessons/sales-psychology-2/video.mp4"), require("../../../assets/lessons/sales-psychology-2/audio.mp3")),
   "setup-1": make(m_setup_1 as Manifest, require("../../../assets/lessons/setup-1/video.mp4"), require("../../../assets/lessons/setup-1/audio.mp3")),
@@ -124,6 +170,8 @@ export const lessonMedia: Record<string, LessonMedia> = {
   "strategy-3": make(m_strategy_3 as Manifest, require("../../../assets/lessons/strategy-3/video.mp4"), require("../../../assets/lessons/strategy-3/audio.mp3")),
   "strategy-4": make(m_strategy_4 as Manifest, require("../../../assets/lessons/strategy-4/video.mp4"), require("../../../assets/lessons/strategy-4/audio.mp3")),
   "strategy-5": make(m_strategy_5 as Manifest, require("../../../assets/lessons/strategy-5/video.mp4"), require("../../../assets/lessons/strategy-5/audio.mp3")),
+  "strategy-6": make(m_strategy_6 as Manifest, require("../../../assets/lessons/strategy-6/video.mp4"), require("../../../assets/lessons/strategy-6/audio.mp3")),
+  "strategy-7": make(m_strategy_7 as Manifest, require("../../../assets/lessons/strategy-7/video.mp4"), require("../../../assets/lessons/strategy-7/audio.mp3")),
   "ugc-1": make(m_ugc_1 as Manifest, require("../../../assets/lessons/ugc-1/video.mp4"), require("../../../assets/lessons/ugc-1/audio.mp3")),
   "ugc-2": make(m_ugc_2 as Manifest, require("../../../assets/lessons/ugc-2/video.mp4"), require("../../../assets/lessons/ugc-2/audio.mp3")),
 };
