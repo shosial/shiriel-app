@@ -71,3 +71,13 @@ test("lessons that show actions on screen are video only (no audio, no drive mod
     assert.equal(Boolean(l.visualOnly), visual.has(l.id), `${l.id}: visualOnly`);
   }
 });
+
+test("every lesson of the mentoring program's 8 meetings exists", async () => {
+  // mobile/src/data/program.ts lists the meetings Shiriel set (16.12.2026); a missing id would break the screen
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync(new URL("../mobile/src/data/program.ts", import.meta.url), "utf8");
+  const ids = [...src.matchAll(/lessonIds: \[([^\]]*)\]/g)].flatMap(m => [...m[1].matchAll(/"([^"]+)"/g)].map(x => x[1]));
+  assert.equal(src.match(/number: \d+/g).length, 8);
+  const known = new Set(domains.flatMap(d => d.lessons.map(l => l.id)));
+  for (const id of ids) assert.ok(known.has(id), `program: unknown lesson ${id}`);
+});

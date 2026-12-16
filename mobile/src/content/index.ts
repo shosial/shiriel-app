@@ -22,6 +22,7 @@ import basics from "./basics.json";
 import contentWriting from "./content-writing.json";
 import clientWork from "./client-work.json";
 import mindset from "./mindset.json";
+import filming from "./filming.json";
 import { chapterLengths, lessonMedia } from "./media";
 
 export type ContentChapter = { title: string; slide: string[]; show: string; say: string; audioOnly?: string };
@@ -39,7 +40,7 @@ export type Domain = {
 // the order the areas are learned in: mindset first, set up the business, know who to talk to, find and bring people,
 // sell, then run the work and the money
 export const domains = [
-  mindset, basics, businessSetup, strategy, acquisition, organic, contentWriting, copywriting, editing, aiMarketing, ugc,
+  mindset, basics, businessSetup, strategy, acquisition, organic, contentWriting, copywriting, filming, editing, aiMarketing, ugc,
   sales, salesPsychology, clientPsychology, packages, paid, clientWork, management, finance,
 ] as unknown as Domain[];
 
