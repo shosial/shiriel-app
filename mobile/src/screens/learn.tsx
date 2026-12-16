@@ -24,6 +24,7 @@ import { JourneyPath } from "./journey-path";
 import { LockChip } from "@/components/journey";
 import { currentStageIndex, milestones, stageProgress, stages } from "@/data/journey";
 import { opens } from "@/data/plans";
+import { meetings } from "@/data/program";
 
 // "ממשיכים ללמוד": the lesson in progress, with the place it stopped and the three forms to continue in
 function ContinueCard() {
@@ -147,6 +148,9 @@ export function Learn() {
             <JourneyPath />
           </View>
           <Streak />
+          <Section header="תכנית הליווי" footer="שמונה המפגשים של הליווי, ולכל מפגש השיעורים שלו. השיעורים פתוחים בכל חבילה.">
+            <Row title={`${meetings.length} המפגשים`} subtitle={meetings.map(m => m.title).slice(0, 3).join(" · ") + " ועוד"} href="/program" />
+          </Section>
           <Section header="בדרך" footer="השיעורים ברצף, בשמע, עם כפתורים גדולים. ממשיכים מאיפה שעצרתם.">
             <Row title="מצב נסיעה" subtitle={`${audioLessons.length} שיעורים ברצף, ${Math.round(audioLessons.reduce((m, x) => m + total(x, "audio"), 0) / 60)} דק'`} href="/drive" />
           </Section>
