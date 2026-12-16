@@ -150,6 +150,7 @@ export function Learn() {
           <Streak />
           <Section header="תכנית הליווי" footer="שמונה המפגשים של הליווי, ולכל מפגש השיעורים שלו. השיעורים פתוחים בכל חבילה.">
             <Row title={`${meetings.length} המפגשים`} subtitle={meetings.map(m => m.title).slice(0, 3).join(" · ") + " ועוד"} href="/program" />
+            <Row title="אתגר סטורי של שבוע" subtitle="משימה אחת קטנה כל יום, שבעה ימים" href="/story-challenge" />
           </Section>
           <Section header="בדרך" footer="השיעורים ברצף, בשמע, עם כפתורים גדולים. ממשיכים מאיפה שעצרתם.">
             <Row title="מצב נסיעה" subtitle={`${audioLessons.length} שיעורים ברצף, ${Math.round(audioLessons.reduce((m, x) => m + total(x, "audio"), 0) / 60)} דק'`} href="/drive" />

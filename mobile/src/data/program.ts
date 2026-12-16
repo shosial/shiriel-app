@@ -4,7 +4,8 @@
 // The guest coach (meeting 3) and the monthly marketing coach will be named later.
 import { courseLessons } from "@/content";
 
-export type Meeting = { number: number; title: string; goal: string; format: string; note?: string; lessonIds: string[] };
+// extra: a hands-on part of the meeting that is not a lesson (e.g. the 7-day story challenge screen)
+export type Meeting = { number: number; title: string; goal: string; format: string; note?: string; lessonIds: string[]; extra?: { title: string; subtitle: string; href: "/story-challenge" } };
 
 export const meetings: Meeting[] = [
   { number: 1, title: "אפיון העסק שלכם", format: "מפגש",
@@ -24,11 +25,12 @@ export const meetings: Meeting[] = [
     goal: "ללמוד מה חשוב בעריכה, לנתח סגנונות, לא להיתקע בסגנון אחד, ולהשתמש ב-AI.",
     lessonIds: ["editing-3", "editing-1", "editing-2"] },
   { number: 6, title: "קמפיין ממומן", format: "שיעור מצולם, ובניית קמפיין במפגש",
-    goal: "להבין מתי משלמים, לקדם פוסט נכון, ולבנות קמפיין ראשון יחד.",
-    lessonIds: ["paid-1", "paid-4", "basics-5", "paid-5", "paid-2", "paid-3"] },
+    goal: "להבין מתי משלמים, להחליט בין בוסט לקמפיין, לבנות קריאייטיב ותקציב, ולבנות קמפיין ראשון יחד, ידנית ואז עם AI.",
+    lessonIds: ["paid-1", "paid-9", "paid-4", "basics-5", "paid-7", "paid-8", "paid-5", "paid-2", "paid-3", "paid-10"] },
   { number: 7, title: "סטורי ממומן", format: "מפגש",
     goal: "לבנות סטורי ממומן, ולעשות אתגר סטורי: כל יום משימה שקשורה לנושא השבוע.",
-    lessonIds: ["paid-6", "organic-4", "organic-3"] },
+    lessonIds: ["organic-5", "paid-6", "organic-4", "organic-3"],
+    extra: { title: "אתגר סטורי של שבוע", subtitle: "שבעה ימים, משימה אחת כל יום, ובסוף בודקים מה עבד", href: "/story-challenge" } },
   { number: 8, title: "מכירות, חוזים ותמחור", format: "מפגש",
     goal: "לנהל שיחת מכירה, לסגור עם הסכם מסודר, ולקבוע את המחיר שלכם.",
     lessonIds: ["sales-1", "sales-3", "sales-4", "packages-3", "management-1"] },
