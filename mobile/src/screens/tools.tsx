@@ -12,7 +12,8 @@ export function Tools({ withMoney = true }: { withMoney?: boolean }) {
       <Row title="יומן ושיחות שקבעתי" href="/calendar" />
       <Row title="חוזים, הצעות מחיר וחתימות" href="/contracts" />
       <Row title="קישור לקביעת פגישות" href="/booking" />
-      <Row title="ניהול הלקוחות שלי" subtitle="גאנט תוכן, אישורים, דוחות ובוסטים" href="/clients" />
+      <Row title="ניהול הלקוחות שלי" subtitle="כל הלקוחות במקביל: מה מחכה לך ומה ללקוחות" href="/clients" />
+      <Row title="תבניות הודעות ללקוחות" subtitle="הודעה מוכנה לכל רגע, נשלחת בוואטסאפ" href="/templates" />
       <Row title="חשבוניות" href="/invoices" />
       <Row title="מעקב (רק לך כמנהלת)" subtitle="משתמשות, תור ניתוחים וגיבויים" href="/admin" />
       <Row title="הגדרות" href="/settings" />
