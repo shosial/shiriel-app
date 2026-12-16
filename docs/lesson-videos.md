@@ -67,7 +67,7 @@ The 5 visual lessons (setup-2, paid-2, ai-marketing-2, editing-1, editing-2) pla
 ### Where the files are now
 - In the app: `mobile/assets/lessons/<id>/` (about 107 MB for 43 lessons). Fine for Expo Go and the demo; too heavy
   for a store build, so before the app ships they move to storage (below).
-- In the demo artifact: published from files. `node scripts/inline-demo.mjs dist out/index.html --media out` keeps the
+- In the demo artifact: published from files. `cd mobile && npx expo export -p web --output-dir <dist>`, then `node scripts/inline-demo.mjs <dist> out/index.html --media out` keeps the
   page itself small (6.5 MB) and writes the videos to `out/media/`; the page loads them by relative path.
   Publish in two calls (each call is at most 64 MiB).
 
