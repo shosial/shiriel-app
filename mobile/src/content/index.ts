@@ -22,6 +22,7 @@ import basics from "./basics.json";
 import contentWriting from "./content-writing.json";
 import clientWork from "./client-work.json";
 import mindset from "./mindset.json";
+import mentoring from "./mentoring.json";
 import { chapterLengths, lessonMedia } from "./media";
 
 export type ContentChapter = { title: string; slide: string[]; show: string; say: string; audioOnly?: string };
@@ -37,10 +38,12 @@ export type Domain = {
 };
 
 // the order the areas are learned in: mindset first, set up the business, know who to talk to, find and bring people,
-// sell, then run the work and the money
+// sell, then run the work and the money; the mentoring program's eight meetings come last
 export const domains = [
   mindset, basics, businessSetup, strategy, acquisition, organic, contentWriting, copywriting, editing, aiMarketing, ugc,
   sales, salesPsychology, clientPsychology, packages, paid, clientWork, management, finance,
+  // the eight meetings of the personal mentoring program (Shiriel, 16.12.2026), as lessons anyone can open
+  mentoring,
 ] as unknown as Domain[];
 
 // Hebrew speech runs at about 2.2 words a second; the lengths are estimates until real recordings exist

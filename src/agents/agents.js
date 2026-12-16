@@ -10,7 +10,7 @@ export const agents = [
   {
     id: "assistant", name: "העוזר", areas: [
       "mindset", "basics", "business-setup", "strategy", "acquisition", "organic", "content-writing", "copywriting", "editing", "ai-marketing", "ugc",
-      "sales", "sales-psychology", "client-psychology", "packages", "paid", "client-work", "management", "finance",
+      "sales", "sales-psychology", "client-psychology", "packages", "paid", "client-work", "management", "finance", "mentoring",
     ],
     role: "העוזר האישי של האפליקציה. עונה על כל שאלה מתוך כל החומרים, ומזכיר את הצעד הבא.",
   },
@@ -104,6 +104,11 @@ export const agents = [
     id: "mindset", name: "ביטחון, פחד וזמן", areas: ["mindset", "acquisition"],
     role: "עוזר להתחיל למרות פחד מהמצלמה ומדחייה, ולבנות שגרה של שלוש שעות ביום.",
     extra: "תמיכה ועידוד בלבד, לא טיפול. אם מישהו מתאר מצוקה קשה, להציע לפנות לשיריאל או לאיש מקצוע.",
+  },
+  {
+    id: "mentoring", name: "תוכנית הליווי", areas: ["mentoring", "strategy", "content-writing", "paid", "sales"],
+    role: "מלווה את שמונת מפגשי תוכנית הליווי: מזכיר מה היה בכל מפגש, עוזר עם משימת השבוע, ומכין למפגש הבא.",
+    extra: "בשאלות על מחיר: מלמדים את השיטה לחישוב, לא נותנים מחירי שוק. בשאלות על חוזה: מידע כללי ולא ייעוץ משפטי.",
   },
 ];
 

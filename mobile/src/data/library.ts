@@ -53,6 +53,7 @@ function courseItems(): Item[] {
     "basics": require("../../assets/covers/basics.jpg"),
     "client-work": require("../../assets/covers/client-work.jpg"),
     "mindset": require("../../assets/covers/mindset.jpg"),
+    "mentoring": require("../../assets/covers/mentoring.jpg"),
   };
   return domains.map(d => {
     const ls = courseLessons.filter(l => l.courseId === d.id);
@@ -64,4 +65,4 @@ function courseItems(): Item[] {
   });
 }
 
-export const libraryCount = 83;
+export const libraryCount = 84;
