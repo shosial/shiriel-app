@@ -3,13 +3,14 @@
 // a kind, a length, a level and the package that opens it.
 import type { PlanId } from "./plans";
 import { courseLessons, domains } from "@/content";
+import { guides } from "@/content/guides";
 
 export type Kind = "course" | "guide" | "workshop" | "template";
 export const kindLabel: Record<Kind, string> = { course: "קורס", guide: "מדריך", workshop: "סדנה", template: "תבנית" };
 
 export type Item = {
   id: string; kind: Kind; title: string; line: string; minutes: number; level: string; plan: PlanId;
-  cover: number; lessonId?: string; progress?: number; saved?: boolean; done?: boolean; updated: string;
+  cover: number; lessonId?: string; guideId?: string; progress?: number; saved?: boolean; done?: boolean; updated: string;
 };
 
 export const items: Item[] = [
@@ -28,8 +29,22 @@ export const items: Item[] = [
     cover: require("../../assets/covers/content-calendar.jpg"), updated: "01.12.26" },
   { id: "i6", kind: "course", title: "הקמפיין הראשון במטא", line: "תקציב קטן, קהל קרוב, ומודעה שמביאה הודעות", minutes: 42, level: "מתקדמים", plan: "base",
     cover: require("../../assets/covers/first-campaign.jpg"), updated: "05.12.26" },
+  ...guideItems(),
   ...courseItems(),
 ];
+
+// the written guides and checklists (src/content/guides), open in every package, opening at /guide/<id>
+function guideItems(): Item[] {
+  const covers: Record<string, number> = {
+    filming: require("../../assets/covers/reels.jpg"),
+    editing: require("../../assets/covers/editing.jpg"),
+    organic: require("../../assets/covers/content-writing.jpg"),
+  };
+  return guides.map(g => ({
+    id: `g-${g.id}`, kind: "guide" as const, title: g.title, line: g.line, minutes: g.minutes, level: g.level, plan: "base" as const,
+    cover: covers[g.domain] ?? covers.editing, guideId: g.id, updated: g.updated.slice(8, 10) + "." + g.updated.slice(5, 7) + "." + g.updated.slice(2, 4),
+  }));
+}
 
 // one course per area of the course content (src/content), opening on its first lesson
 function courseItems(): Item[] {
@@ -65,4 +80,4 @@ function courseItems(): Item[] {
   });
 }
 
-export const libraryCount = 84;
+export const libraryCount = 89;

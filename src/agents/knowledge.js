@@ -34,12 +34,32 @@ export function domainText(d) {
   return out.join("\n");
 }
 
-// the material for a list of areas, each in its own tagged block
+// the written guides and checklists (mobile/src/content/guides/*.json); each belongs to one area by its "domain"
+let guideCache;
+export function loadGuides() {
+  if (!guideCache) {
+    const dir = path.join(contentDir, "guides");
+    guideCache = readdirSync(dir).filter(f => f.endsWith(".json")).sort()
+      .map(f => JSON.parse(readFileSync(path.join(dir, f), "utf8")));
+  }
+  return guideCache;
+}
+
+export function guideText(g) {
+  const out = ["", `## מדריך: ${g.title} (עודכן ${g.updated})`, g.intro];
+  for (const s of g.sections) {
+    out.push("", `### ${s.title}`, ...(s.intro ? [s.intro] : []), ...s.items.map(i => `- ${i}`), ...(s.tip ? [`טיפ: ${s.tip}`] : []));
+  }
+  return out.join("\n");
+}
+
+// the material for a list of areas, each in its own tagged block, with the area's guides at the end
 export function material(domainIds) {
   const all = loadDomains();
   return domainIds.map(id => {
     const d = all.get(id);
     if (!d) throw new Error(`unknown content area: ${id}`);
-    return `<material area="${d.id}">\n${domainText(d)}\n</material>`;
+    const guides = loadGuides().filter(g => g.domain === d.id).map(guideText).join("\n");
+    return `<material area="${d.id}">\n${domainText(d)}${guides}\n</material>`;
   }).join("\n\n");
 }

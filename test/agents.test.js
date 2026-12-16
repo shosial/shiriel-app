@@ -2,7 +2,7 @@
 // The content must stay in the shape the app and the agents expect, and every agent must be limited to it.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { loadDomains, material } from "../src/agents/knowledge.js";
+import { loadDomains, loadGuides, material } from "../src/agents/knowledge.js";
 import { agents, systemPrompt, NO_MATERIAL } from "../src/agents/agents.js";
 
 const domains = [...loadDomains().values()];
@@ -80,4 +80,21 @@ test("every lesson of the mentoring program's 8 meetings exists", async () => {
   assert.equal(src.match(/number: \d+/g).length, 8);
   const known = new Set(domains.flatMap(d => d.lessons.map(l => l.id)));
   for (const id of ids) assert.ok(known.has(id), `program: unknown lesson ${id}`);
+});
+
+test("every guide belongs to a known area, is well formed, and reaches that area's agents", () => {
+  const areas = loadDomains();
+  const guides = loadGuides();
+  assert.ok(guides.length >= 5);
+  const ids = new Set();
+  for (const g of guides) {
+    assert.ok(!ids.has(g.id), `${g.id}: duplicate id`); ids.add(g.id);
+    assert.ok(areas.has(g.domain), `${g.id}: unknown area ${g.domain}`);
+    assert.ok(["guide", "checklist"].includes(g.kind), `${g.id}: kind`);
+    assert.ok(g.title && g.line && g.intro && g.minutes > 0, `${g.id}: title, line, intro, minutes`);
+    assert.match(g.updated, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(g.sections.length > 0 && g.sections.every(s => s.title && s.items.length > 0), `${g.id}: sections`);
+    for (const s of g.sources) assert.match(s.url, /^https:\/\//);
+    assert.ok(material([g.domain]).includes(`מדריך: ${g.title}`), `${g.id}: in the ${g.domain} material`);
+  }
 });
