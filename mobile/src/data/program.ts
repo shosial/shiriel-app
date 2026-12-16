@@ -1,7 +1,7 @@
 // "תכנית הליווי": the 8 meetings of the mentoring program, as Shiriel set them (16.12.2026). Every meeting has the
 // app lessons that go with it (src/content), so a student can learn before or after the meeting. The lessons are
 // open in every package; the live meetings themselves are part of personal mentoring (data/plans.ts).
-// Formats marked "open" are still being decided by Shiriel.
+// The guest coach (meeting 3) and the monthly marketing coach will be named later.
 import { courseLessons } from "@/content";
 
 export type Meeting = { number: number; title: string; goal: string; format: string; note?: string; lessonIds: string[] };
@@ -15,9 +15,9 @@ export const meetings: Meeting[] = [
     lessonIds: ["strategy-7", "strategy-5", "strategy-2", "ai-marketing-4"] },
   { number: 3, title: "כתיבת תוכן", format: "מפגש עם מאמן אורח",
     goal: "לכתוב תוכן שעוצר את הגלילה ומביא פניות, מרעיון ועד הנעה לפעולה.",
-    note: "מאמן אורח שמלמד יצירת תוכן, וקורס דיגיטלי. בנוסף, פעם בחודש מפגש עם מאמנת שיווק.",
+    note: "מאמן אורח שמלמד יצירת תוכן. בנוסף, פעם בחודש מפגש עם מאמן או מאמנת שיווק.",
     lessonIds: ["content-writing-4", "content-writing-1", "content-writing-2", "content-writing-3", "ai-marketing-1"] },
-  { number: 4, title: "צילום התוכן", format: "מפגש או שיעור מצולם (עוד נבדק)",
+  { number: 4, title: "צילום התוכן", format: "שיעור מצולם",
     goal: "לצלם בטלפון ולהיראות מקצועיים: אור, סאונד, מסגרת, ויום צילום אחד לשבוע של תוכן.",
     lessonIds: ["filming-1", "filming-2", "mindset-1"] },
   { number: 5, title: "עריכת התוכן", format: "מפגש",
