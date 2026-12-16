@@ -16,7 +16,7 @@ export const meetings: Meeting[] = [
   { number: 3, title: "כתיבת תוכן", format: "מפגש עם מאמן אורח",
     goal: "לכתוב תוכן שעוצר את הגלילה ומביא פניות, מרעיון ועד הנעה לפעולה.",
     note: "מאמן אורח שמלמד יצירת תוכן, וקורס דיגיטלי. בנוסף, פעם בחודש מפגש עם מאמנת שיווק.",
-    lessonIds: ["content-writing-4", "content-writing-1", "content-writing-2", "claude-tools-4", "content-writing-3", "claude-tools-3", "organic-5", "ai-marketing-1"] },
+    lessonIds: ["content-writing-4", "content-writing-1", "content-writing-2", "claude-tools-4", "content-writing-3", "claude-tools-3", "organic-6", "ai-marketing-1"] },
   { number: 4, title: "צילום התוכן", format: "מפגש או שיעור מצולם (עוד נבדק)",
     goal: "לצלם בטלפון ולהיראות מקצועיים: אור, סאונד, מסגרת, ויום צילום אחד לשבוע של תוכן.",
     lessonIds: ["filming-1", "filming-2", "mindset-1"] },
