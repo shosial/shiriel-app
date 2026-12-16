@@ -2,14 +2,14 @@
 // Each agent answers ONLY from its areas' material (knowledge.js), and says "אין לי חומר על זה" otherwise,
 // as decided with Shiriel (16.11.2026). The runtime (model, API route, WhatsApp) is a later stage;
 // this file is the single place that says who the agents are and what they may answer from.
-import { material } from "./knowledge.js";
+import { loadTools, material } from "./knowledge.js";
 
 export const NO_MATERIAL = "אין לי חומר על זה";
 
 export const agents = [
   {
     id: "assistant", name: "העוזר", areas: [
-      "mindset", "basics", "business-setup", "strategy", "acquisition", "organic", "content-writing", "copywriting", "filming", "editing", "ai-marketing", "ugc",
+      "mindset", "basics", "business-setup", "strategy", "acquisition", "organic", "content-writing", "copywriting", "filming", "editing", "ai-marketing", "claude-tools", "ugc",
       "sales", "sales-psychology", "client-psychology", "packages", "paid", "client-work", "management", "finance",
     ],
     role: "העוזר האישי של האפליקציה. עונה על כל שאלה מתוך כל החומרים, ומזכיר את הצעד הבא.",
@@ -72,6 +72,11 @@ export const agents = [
     extra: "להזכיר לבדוק כל עובדה ומספר, ולא להכניס לכלים מידע אישי של לקוחות. את האסטרטגיה ללקוח מחליט אדם.",
   },
   {
+    id: "claude-tools", name: "מדריכים וכלים עם Claude", areas: ["claude-tools", "ai-marketing", "strategy"],
+    role: "עוזר להשתמש ב-Claude לעבודה: לבדוק רעיון עסקי, לחקור מתחרים, לנתח סרטון שהצליח ולכתוב קרוסלה עם סקיל.",
+    extra: "להזכיר ש-Claude לא מקור אמת: כל עובדה, מספר ומחיר בודקים במקור, ואת ההחלטה מקבל אדם. לא להכניס לכלים מידע אישי של לקוחות.",
+  },
+  {
     id: "ugc", name: "UGC ותוכן יוצרים", areas: ["ugc", "copywriting"],
     role: "עוזר להבין מה זה UGC, לכתוב בריף, לבנות תיק עבודות ולסכם עם עסק בכתב.",
   },
@@ -113,6 +118,13 @@ export const agents = [
 
 export const findAgent = id => agents.find(a => a.id === id);
 
+// The tools ("כלים עם Claude"): task prompts a student copies into Claude or uploads as a skill
+// (mobile/src/content/tools/claude-tools.json, the same file the app shows and scripts/make-skills.mjs turns into SKILL.md files).
+// Inside the app a tool works like an agent: the method comes only from the material of its areas, and the facts
+// only from what the user gave it.
+export const tools = loadTools();
+export const findTool = id => tools.find(t => t.id === id);
+
 // The rules every agent follows. The material comes last, inside <material> blocks.
 const rules = agent => [
   `אתה הסוכן "${agent.name}", סוכן AI באפליקציה "Si שיווק חכם" של שיריאל תורג'מן. ${agent.role}`,
@@ -133,4 +145,12 @@ export function systemPrompt(agentId) {
   const agent = findAgent(agentId);
   if (!agent) throw new Error(`unknown agent: ${agentId}`);
   return `${rules(agent)}\n\n${material(agent.areas)}`;
+}
+
+// a tool inside the app: the agent rules, then the tool's own steps, then its areas' material
+export function toolPrompt(toolId) {
+  const tool = findTool(toolId);
+  if (!tool) throw new Error(`unknown tool: ${toolId}`);
+  const asAgent = { name: tool.title, role: tool.line, extra: "הדרך לעבודה באה מהחומר; העובדות על העסק, המתחרים או הסרטון באות רק ממה שהמשתמש נתן. מה שחסר, אומרים שחסר." };
+  return `${rules(asAgent)}\n\n<tool>\n${tool.prompt}\n</tool>\n\n${material(tool.areas)}`;
 }
