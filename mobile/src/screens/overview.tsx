@@ -1,4 +1,5 @@
-// "היום שלי": the home screen, laid out like a page from a magazine, not like a dashboard.
+// "היום שלי": the home screen. 17.12.2026 (berry look): the date, a big greeting, "חשוב לדעת" (updates that close),
+// today's tasks on a wine card ("3 / 5 בוצעו") with the next one and its button, then the task list with tags.
 // Top: the Si mark, the name and the date, a big greeting, and where you are on the journey (stage bar).
 // Then the one next step on a dark ink card, with what it opens next; the streak and the money toward the goal
 // side by side; the next milestone; today's steps 01-05; tomorrow; what is waiting; all the tools.
@@ -17,18 +18,18 @@ import { JourneyBar, Seal, WeekDots, two } from "@/components/journey";
 import { Celebrate } from "@/components/celebrate";
 import { AppHeader } from "@/components/app-header";
 import { items, kindLabel } from "@/data/library";
-import { useColors } from "@/theme/colors";
+import { useColors, lift, heroFill } from "@/theme/colors";
 import { font, type } from "@/theme/type";
 import { useColorScheme } from "react-native";
 import { Tools } from "./tools";
-import { me, shekel, today, tomorrow, waiting } from "@/data/demo";
+import { me, shekel, today, tomorrow, updates, waiting } from "@/data/demo";
 import { currentStageIndex, goal, income, milestones, stageProgress, stages } from "@/data/journey";
 import { streak } from "@/data/lessons";
 
 // a white card with soft corners (style 2 "airy and soft")
 function useBox() {
   const c = useColors();
-  return { backgroundColor: c.cell, borderRadius: 18, borderCurve: "continuous" as const, borderWidth: 1, borderColor: c.separator };
+  return { backgroundColor: c.cell, borderRadius: 18, borderCurve: "continuous" as const, borderWidth: 1, borderColor: c.separator, ...lift(c) };
 }
 
 function Heading({ text, side }: { text: string; side?: string }) {
@@ -46,10 +47,11 @@ function Masthead({ left }: { left: number }) {
   return (
     <View style={{ gap: 22 }}>
       <AppHeader />
-      <View style={{ gap: 6, paddingHorizontal: 20 }}>
-        <Text accessibilityRole="header" style={{ fontFamily: font.display, fontSize: 32, lineHeight: 38, letterSpacing: -0.3, color: c.label }}>{today.greeting}, {me.name}. שנמשיך?</Text>
+      <View style={{ gap: 4, paddingHorizontal: 20 }}>
+        <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>{today.dateLabel}</Text>
+        <Text accessibilityRole="header" style={{ fontFamily: font.display, fontSize: 32, lineHeight: 38, letterSpacing: -0.3, color: c.label }}>{today.greeting}, {me.name}</Text>
         <Text style={[type.callout as any, { color: c.secondaryLabel }]}>
-          {left ? `${today.dateLabel}. עוד ${left} צעדים קטנים להיום.` : `${today.dateLabel}. היום מאחוריך.`}
+          {left ? `עוד ${left} צעדים קטנים להיום. שנמשיך?` : "היום מאחוריך. אפשר לנוח."}
         </Text>
       </View>
     </View>
@@ -98,23 +100,27 @@ function JourneyStrip() {
   );
 }
 
-function NextStep({ steps, onDone }: { steps: typeof today.steps; onDone: (id: string) => void }) {
+// today's tasks on the hero card: how many are done, a bar, the next one and its button
+function TodayCard({ steps, onDone }: { steps: typeof today.steps; onDone: (id: string) => void }) {
   const c = useColors();
-  const i = steps.findIndex(s => !s.done);
-  const next = steps[i];
+  const done = steps.filter(s => s.done).length;
+  const next = steps.find(s => !s.done);
   return (
-    <Animated.View entering={FadeInDown.duration(420)} style={{ backgroundColor: c.hero, marginHorizontal: 20, borderRadius: 22, borderCurve: "continuous", padding: 20, gap: 16 }}>
-      <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-        <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>{next ? "הצעד הבא" : "סיימת להיום"}</Text>
-        {next ? <Text style={{ fontFamily: font.numLight, fontSize: 24, lineHeight: 28, color: c.onHero }}>{two(i + 1)}<Text style={{ fontSize: 15, color: c.heroSub }}> / {two(steps.length)}</Text></Text> : null}
+    <Animated.View entering={FadeInDown.duration(420)} style={{ ...heroFill(c), marginHorizontal: 20, borderRadius: 22, borderCurve: "continuous", padding: 20, gap: 14 }}>
+      <View style={{ flexDirection: "row", alignItems: "baseline", gap: 8 }} accessible accessibilityLabel={`${done} מתוך ${steps.length} בוצעו`}>
+        <Text style={{ fontFamily: font.black, fontSize: 40, lineHeight: 44, color: c.onHero, writingDirection: "ltr" }}>{done} / {steps.length}</Text>
+        <Text style={[type.subhead as any, { color: c.heroSub }]}>בוצעו היום</Text>
       </View>
-      <Animated.View key={next?.id ?? "done"} entering={FadeIn.duration(320)} style={{ gap: 6 }}>
-        <Text style={{ fontFamily: font.display, fontSize: 24, lineHeight: 30, color: c.onHero, writingDirection: "rtl" }}>
+      <View style={{ height: 5, borderRadius: 3, backgroundColor: "rgba(255,255,255,0.22)", flexDirection: "row" }}>
+        <View style={{ width: `${(done / steps.length) * 100}%`, borderRadius: 3, backgroundColor: c.onHero }} />
+      </View>
+      <Animated.View key={next?.id ?? "done"} entering={FadeIn.duration(320)} style={{ gap: 4, marginTop: 4 }}>
+        <Text style={[type.footnote as any, { color: c.heroSub, fontFamily: font.bold }]}>{next ? "הצעד הבא" : "סיימת להיום"}</Text>
+        <Text style={{ fontFamily: font.display, fontSize: 22, lineHeight: 28, color: c.onHero, writingDirection: "rtl" }}>
           {next ? next.text : "זהו להיום. נתראה מחר."}
         </Text>
-        {next ? <Text style={[type.subhead as any, { color: c.heroSub }]}>{next.why}</Text> : null}
         {next?.unlocks ? (
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginTop: 4 }}>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginTop: 2 }}>
             <Icon sf="lock.open" md="lock_open" size={14} color={c.heroSub} />
             <Text style={[type.footnote as any, { color: c.heroSub, flex: 1 }]}>אחרי זה נפתח: {next.unlocks}</Text>
           </View>
@@ -123,7 +129,7 @@ function NextStep({ steps, onDone }: { steps: typeof today.steps; onDone: (id: s
       {next ? (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 20 }}>
           <Press onPress={() => onDone(next.id)} label="עשיתי">
-            <View style={{ backgroundColor: c.onHero, borderRadius: 14, paddingVertical: 13, paddingHorizontal: 26, flexDirection: "row", alignItems: "center", gap: 10 }}>
+            <View style={{ backgroundColor: c.onHero, borderRadius: 14, paddingVertical: 12, paddingHorizontal: 24, flexDirection: "row", alignItems: "center", gap: 10 }}>
               <Text style={[type.headline as any, { color: c.hero }]}>עשיתי</Text>
               <Icon sf="arrow.left" md="arrow_back" size={16} color={c.hero} />
             </View>
@@ -134,6 +140,41 @@ function NextStep({ steps, onDone }: { steps: typeof today.steps; onDone: (id: s
         </View>
       ) : null}
     </Animated.View>
+  );
+}
+
+// "חשוב לדעת": short updates; the first on a soft wine card, the rest white; each one closes
+function Updates() {
+  const c = useColors();
+  const router = useRouter();
+  const [open, setOpen] = useState(updates);
+  if (!open.length) return null;
+  return (
+    <View style={{ gap: 10 }}>
+      <Heading text="חשוב לדעת" side={`${open.length} עדכונים`} />
+      {open.map((u, i) => {
+        const strong = i === 0;
+        const ink = strong ? c.blushInk : c.label;
+        return (
+          <Animated.View key={u.id} entering={FadeInDown.duration(360).delay(i * 60)}
+            style={[{ marginHorizontal: 20, borderRadius: 18, borderCurve: "continuous", flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12, paddingStart: 14, paddingEnd: 8 },
+              strong ? { backgroundColor: c.blush } : { backgroundColor: c.cell, borderWidth: 1, borderColor: c.separator, ...lift(c) }]}>
+            <Press role="link" label={u.title} onPress={() => router.push(u.href)} style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 12 }}>
+              <View style={{ width: 36, height: 36, borderRadius: 11, alignItems: "center", justifyContent: "center", backgroundColor: strong ? c.cell : c.fill }}>
+                <Icon sf={u.sf} md={u.md} size={19} color={strong ? c.blushInk : c.tint} />
+              </View>
+              <View style={{ flex: 1, gap: 1 }}>
+                <Text style={[type.headline as any, { color: ink, fontSize: 16 }]}>{u.title}</Text>
+                <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>{u.sub}</Text>
+              </View>
+            </Press>
+            <Press label="לסגור את העדכון" onPress={() => setOpen(open.filter(x => x.id !== u.id))}>
+              <View style={{ padding: 8 }}><Icon sf="xmark" md="close" size={15} color={c.tertiaryLabel} /></View>
+            </Press>
+          </Animated.View>
+        );
+      })}
+    </View>
   );
 }
 
@@ -182,7 +223,7 @@ function NextMilestone() {
   );
 }
 
-function Steps({ steps }: { steps: typeof today.steps }) {
+function Steps({ steps, onToggle }: { steps: typeof today.steps; onToggle: (id: string) => void }) {
   const c = useColors();
   const nextId = steps.find(s => !s.done)?.id;
   const box = useBox();
@@ -190,18 +231,28 @@ function Steps({ steps }: { steps: typeof today.steps }) {
     <View style={[box, { marginHorizontal: 20, paddingHorizontal: 16 }]}>
       {steps.map((s, i) => {
         const isNext = s.id === nextId;
+        const urgent = (s as { urgent?: boolean }).urgent && !s.done;
         return (
-          <View key={s.id} style={{ flexDirection: "row", alignItems: "center", gap: 14, paddingVertical: 14, borderTopWidth: i ? StyleSheet.hairlineWidth : 0, borderTopColor: c.separator }}>
-            <View style={{ width: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: s.done ? c.label : "transparent", borderWidth: s.done ? 0 : 1.5, borderColor: isNext ? c.accent : c.tertiaryLabel }}>
-              {s.done ? <Icon sf="checkmark" md="check" size={13} color={c.groupedBackground} weight="bold" /> : null}
+          <Press key={s.id} onPress={() => onToggle(s.id)} label={`${s.text}${s.done ? ", בוצע" : ""}`}
+            style={{ flexDirection: "row", alignItems: "center", gap: 14, paddingVertical: 13, borderTopWidth: i ? StyleSheet.hairlineWidth : 0, borderTopColor: c.separator }}>
+            <View style={{ width: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: s.done ? c.tint : "transparent", borderWidth: s.done ? 0 : 1.5, borderColor: isNext ? c.accent : c.tertiaryLabel }}>
+              {s.done ? <Icon sf="checkmark" md="check" size={13} color={c.onTint} weight="bold" /> : null}
             </View>
-            <Text style={[type.body as any, {
-              flex: 1, writingDirection: "rtl",
-              color: s.done ? c.tertiaryLabel : c.label,
-              fontFamily: isNext ? font.bold : font.regular,
-              textDecorationLine: s.done ? "line-through" : "none",
-            }]}>{s.text}</Text>
-          </View>
+            <View style={{ flex: 1, gap: 1 }}>
+              <Text style={[type.body as any, {
+                writingDirection: "rtl",
+                color: s.done ? c.tertiaryLabel : c.label,
+                fontFamily: isNext ? font.bold : font.regular,
+                textDecorationLine: s.done ? "line-through" : "none",
+              }]}>{s.text}</Text>
+              <Text style={[type.footnote as any, { color: c.tertiaryLabel }]}>{s.why}</Text>
+            </View>
+            {urgent ? (
+              <View style={{ backgroundColor: c.blush, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2 }}>
+                <Text style={{ fontFamily: font.bold, fontSize: 12, color: c.blushInk }}>דחוף</Text>
+              </View>
+            ) : null}
+          </Press>
         );
       })}
     </View>
@@ -222,22 +273,28 @@ export function Overview() {
     setSteps(list);
     if (list.every(s => s.done)) setTimeout(() => setParty(true), 350);
   };
+  const toggle = (id: string) => {
+    const s = steps.find(x => x.id === id);
+    if (s && !s.done) return markDone(id);
+    setSteps(steps.map(x => (x.id === id ? { ...x, done: false } : x)));
+  };
 
   return (
     <View style={{ flex: 1 }}>
       <ScrollView style={{ flex: 1, backgroundColor: c.groupedBackground }}
         contentContainerStyle={{ paddingTop: insets.top + 8, paddingBottom: web ? 110 : 40, gap: 22, width: "100%", maxWidth: 680, alignSelf: "center" }}>
         <Masthead left={steps.length - done} />
+        <Updates />
+        <View style={{ gap: 10 }}>
+          <Heading text="המשימות של היום" />
+          <TodayCard steps={steps} onDone={markDone} />
+          <Steps steps={steps} onToggle={toggle} />
+        </View>
         <JourneyStrip />
-        <NextStep steps={steps} onDone={markDone} />
         <ContinueLesson />
         <Numbers />
         <NextMilestone />
 
-        <View style={{ gap: 6 }}>
-          <Heading text="היום" side={`${done} מתוך ${steps.length}`} />
-          <Steps steps={steps} />
-        </View>
 
         <Press role="link" onPress={() => router.navigate("/ask")} label="לשאול את העוזרת" style={{ marginHorizontal: 20 }}>
           <View style={{ backgroundColor: c.soft, borderRadius: 18, borderCurve: "continuous", paddingVertical: 16, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 10 }}>

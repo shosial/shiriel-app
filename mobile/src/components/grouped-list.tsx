@@ -3,7 +3,7 @@
 import { Children, isValidElement, type ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Link, type Href } from "expo-router";
-import { useColors, type Tone } from "@/theme/colors";
+import { useColors, lift, type Tone } from "@/theme/colors";
 import { font, type } from "@/theme/type";
 import { Icon } from "./icon";
 
@@ -13,7 +13,7 @@ export function Section({ header, footer, children }: { header?: string; footer?
   return (
     <View style={{ paddingHorizontal: 20, gap: 10 }}>
       {header ? <Text style={[type.section as any, { color: c.label, paddingHorizontal: 4 }]}>{header}</Text> : null}
-      <View style={{ backgroundColor: c.cell, borderRadius: 16, borderCurve: "continuous", borderWidth: 1, borderColor: c.separator, paddingHorizontal: 16 }}>
+      <View style={{ backgroundColor: c.cell, borderRadius: 16, borderCurve: "continuous", borderWidth: 1, borderColor: c.separator, paddingHorizontal: 16, ...lift(c) }}>
         {rows.map((row, i) => (
           <View key={i}>
             {i > 0 && <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: c.separator }} />}

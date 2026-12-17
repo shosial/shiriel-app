@@ -15,7 +15,7 @@ export function Tools({ withMoney = true }: { withMoney?: boolean }) {
       <Row title="ניהול הלקוחות שלי" subtitle="כל הלקוחות במקביל: מה מחכה לך ומה ללקוחות" href="/clients" />
       <Row title="תבניות הודעות ללקוחות" subtitle="הודעה מוכנה לכל רגע, נשלחת בוואטסאפ" href="/templates" />
       <Row title="חשבוניות" href="/invoices" />
-      <Row title="מעקב (רק לך כמנהלת)" subtitle="משתמשות, תור ניתוחים וגיבויים" href="/admin" />
+      <Row title="ניהול המערכת (צוות)" subtitle="תלמידים, בקשות, תשלומים וגישה" href="/admin" />
       <Row title="הגדרות" href="/settings" />
     </Section>
   );

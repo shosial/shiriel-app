@@ -13,7 +13,7 @@ export function JourneyBar({ count, current, progress }: { count: number; curren
   return (
     <View style={{ flexDirection: "row", gap: 4 }} accessibilityRole="progressbar" accessibilityLabel={`שלב ${current + 1} מתוך ${count}`}>
       {Array.from({ length: count }, (_, i) => (
-        <View key={i} style={{ flex: 1, height: 4, borderRadius: 12, overflow: "hidden", backgroundColor: i < current ? c.label : c.fill, flexDirection: "row" }}>
+        <View key={i} style={{ flex: 1, height: 4, borderRadius: 12, overflow: "hidden", backgroundColor: i < current ? c.tint : c.fill, flexDirection: "row" }}>
           {i === current ? <View style={{ width: `${Math.max(0.08, progress) * 100}%`, backgroundColor: c.accent }} /> : null}
         </View>
       ))}
@@ -49,7 +49,7 @@ export function WeekDots({ week, today }: { week: boolean[]; today: number }) {
         <View key={d} style={{ alignItems: "center", gap: 4 }}>
           <View style={{
             width: 9, height: 9, borderRadius: 5,
-            backgroundColor: week[i] ? c.label : "transparent",
+            backgroundColor: week[i] ? c.tint : "transparent",
             borderWidth: week[i] ? 0 : i === today ? 1.5 : 1, borderColor: i === today ? c.accent : c.tertiaryLabel,
           }} />
           <Text style={{ fontFamily: font.regular, fontSize: 10, color: c.tertiaryLabel }}>{d}</Text>

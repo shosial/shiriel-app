@@ -19,6 +19,12 @@ export const waiting = [
 ];
 
 // Today's steps: small and clear, one thing at a time. The first one not done is "the next step".
+// "חשוב לדעת" on home: short updates the user can close. The first one is the important one.
+export const updates = [
+  { id: "u1", title: "הלייב השבועי מחר ב-18:00", sub: "נושא: איך עונים כשמבקשים מחיר", sf: "bell", md: "notifications", href: "/calendar" as const },
+  { id: "u2", title: "נפתח שיעור חדש במסלול שלך", sub: "שיעור 9: מה עונים כשמבקשים מחיר", sf: "play.rectangle", md: "smart_display", href: "/lesson/l9" as const },
+];
+
 export const today = {
   dateLabel: "יום שני, 16 בנובמבר",
   greeting: "ערב טוב",
@@ -26,7 +32,7 @@ export const today = {
   steps: [
     { id: "s1", text: "לצלם סטורי מאחורי הקלעים", why: "התוכן שלי", done: true },
     { id: "s2", text: "לשלוח הודעה ראשונה לעסק אחד", why: "המשימה משיעור 8 · 10 דקות", unlocks: "שיעור 9: מה עונים כשמבקשים מחיר", done: false },
-    { id: "s3", text: "לחזור לנועה (סטודיו פילאטיס) עם הצעת מחיר", why: "היא ביקשה עד מחר", done: false },
+    { id: "s3", text: "לחזור לנועה (סטודיו פילאטיס) עם הצעת מחיר", why: "היא ביקשה עד מחר", urgent: true, done: false },
     { id: "s4", text: "להעלות את השיחה עם דניאל לניתוח", why: "שיחות", done: false },
     { id: "s5", text: "לענות ל-3 הלידים החדשים", why: "לידים", done: false },
   ],

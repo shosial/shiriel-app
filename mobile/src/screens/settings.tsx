@@ -7,6 +7,8 @@ import { Section, Row } from "@/components/grouped-list";
 import { Done, Note } from "@/components/form";
 import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
+import { setLook, useLook } from "@/theme/look";
+import { Icon } from "@/components/icon";
 
 function Toggle({ title, subtitle, on }: { title: string; subtitle?: string; on?: boolean }) {
   const c = useColors();
@@ -19,6 +21,7 @@ export function Settings() {
   const [done, setDone] = useState<string>();
   return (
     <Screen back title="הגדרות">
+      <LookPicker />
       <Section header="אני והמותג שלי" footer="הלוגו והצבע שלך מופיעים בדוחות, בחוזים ובדפים שהלקוחות רואים.">
         <Row title="השם שלי" value="שיריאל" />
         <Row title="הלוגו שלי" sf="photo" md="image" value="הועלה" valueColor={c.green} onPress={() => {}} />
@@ -53,5 +56,21 @@ export function Settings() {
       </Section>
       <Note>המסך "מעקב" (כל המשתמשות, תור הניתוחים, גיבויים) מופיע רק לך כמנהלת.</Note>
     </Screen>
+  );
+}
+
+// The look of the app: berry (wine and rose, 17.12.2026) or warm (paper and terracotta, 14.12.2026).
+function LookPicker() {
+  const c = useColors();
+  const look = useLook();
+  const opt = (key: "berry" | "warm", title: string, sub: string) => (
+    <Row title={title} subtitle={sub} onPress={() => setLook(key)}
+      accessory={look === key ? <Icon sf="checkmark" md="check" size={18} color={c.tint} weight="bold" /> : undefined} />
+  );
+  return (
+    <Section header="המראה" footer="אפשר להחליף בכל רגע ולהשוות. מצב כהה מגיע מהגדרות הטלפון.">
+      {opt("berry", "יין ורוד", "רקע ורוד בהיר, כרטיס יין לצעד הבא")}
+      {opt("warm", "חם ורך", "נייר חם וטרקוטה, כמו קודם")}
+    </Section>
   );
 }
