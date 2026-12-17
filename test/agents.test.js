@@ -94,3 +94,27 @@ test("client message templates are complete and in general language", async () =
   }
   for (const re of [/(^|\s)את יכולה/, /(^|\s)תשלחי(\s|$)/, /(^|\s)תכתבי(\s|$)/]) assert.ok(!re.test(src), String(re));
 });
+
+test("every Claude tool has its lesson, its areas, the no-invention rule, and an up-to-date skill file", async () => {
+  // mobile/src/content/tools/claude-tools.json (16.12.2026): the app shows it, the agents use it, scripts/make-skills.mjs writes the skills
+  const { tools, toolPrompt } = await import("../src/agents/agents.js");
+  const { skillFile, skillsDir } = await import("../scripts/make-skills.mjs");
+  const { readFileSync } = await import("node:fs");
+  const lessons = new Set(domains.flatMap(d => d.lessons.map(l => l.id)));
+  const areas = new Set(domains.map(d => d.id));
+  assert.ok(tools.length >= 5);
+  assert.equal(new Set(tools.map(t => t.id)).size, tools.length);
+  for (const t of tools) {
+    assert.ok(t.title && t.line && t.when && t.output && t.prompt && t.bring.length, `${t.id}: fields`);
+    assert.match(t.name, /^[a-z0-9-]+$/, `${t.id}: skill name`);
+    assert.ok(lessons.has(t.lessonId), `${t.id}: lesson ${t.lessonId}`);
+    assert.ok(t.areas.every(a => areas.has(a)), `${t.id}: areas`);
+    assert.ok(t.prompt.includes("לא להמציא"), `${t.id}: must not invent facts or numbers`);
+    const p = toolPrompt(t.id);
+    assert.ok(p.includes("רק מתוך החומר") && p.includes(NO_MATERIAL), `${t.id}: agent rules`);
+    for (const a of t.areas) assert.ok(p.includes(`<material area="${a}">`), `${t.id}: material for ${a}`);
+    const file = readFileSync(`${skillsDir}/${t.name}/SKILL.md`, "utf8");
+    assert.equal(file, skillFile(t), `${t.id}: run node scripts/make-skills.mjs`);
+  }
+  assert.throws(() => toolPrompt("nope"));
+});

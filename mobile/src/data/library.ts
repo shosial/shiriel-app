@@ -54,6 +54,7 @@ function courseItems(): Item[] {
     "client-work": require("../../assets/covers/client-work.jpg"),
     "mindset": require("../../assets/covers/mindset.jpg"),
     "filming": require("../../assets/covers/reels.jpg"),
+    "claude-tools": require("../../assets/covers/ai-marketing.jpg"),
   };
   return domains.map(d => {
     const ls = courseLessons.filter(l => l.courseId === d.id);
@@ -65,4 +66,4 @@ function courseItems(): Item[] {
   });
 }
 
-export const libraryCount = 84;
+export const libraryCount = 85;

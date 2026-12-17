@@ -16,6 +16,7 @@ export function Program() {
             <Row key={l.id} title={l.title} subtitle={l.course}
               onPress={() => { player.setForm("video"); router.push(`/lesson/${l.id}`); }} />
           ))}
+          {m.extra ? <Row title={m.extra.title} subtitle={m.extra.subtitle} href={m.extra.href} /> : null}
         </Section>
       ))}
     </Screen>
