@@ -7,7 +7,7 @@ import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";
 import { Progress } from "@/components/progress";
 import { Icon } from "@/components/icon";
-import { useColors } from "@/theme/colors";
+import { useColors, heroFill } from "@/theme/colors";
 import { type } from "@/theme/type";
 import { agents, courses } from "@/data/demo";
 import { Press } from "@/components/press";
@@ -39,7 +39,7 @@ function ContinueCard() {
     { key: "quiz" as const, label: "חידון", sf: "checklist", md: "quiz" },
   ];
   return (
-    <View style={{ backgroundColor: c.hero, marginHorizontal: 20, borderRadius: 20, borderCurve: "continuous", padding: 20, gap: 16 }}>
+    <View style={{ ...heroFill(c), marginHorizontal: 20, borderRadius: 20, borderCurve: "continuous", padding: 20, gap: 16 }}>
       <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>ממשיכים ללמוד</Text>
       <View style={{ gap: 4 }}>
         <Text style={{ fontFamily: font.display, fontSize: 26, lineHeight: 32, color: c.onHero, writingDirection: "rtl" }}>{l.title}</Text>

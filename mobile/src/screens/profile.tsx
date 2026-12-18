@@ -11,12 +11,14 @@ import { font, type } from "@/theme/type";
 import { me } from "@/data/demo";
 import { features, has, myPlan, planName, type Feature } from "@/data/plans";
 import { LockChip } from "@/components/journey";
+import { useViewAs } from "@/theme/look";
 
 // what opens each "together" feature when the user has it
 const together: [Feature, string][] = [["community", "/soon/community"], ["lives", "/calendar"], ["mentor", "/ask"], ["oneOnOne", "/booking"]];
 
 export function Profile() {
   const c = useColors();
+  const viewAs = useViewAs();
   return (
     <Screen back title="הפרופיל שלי">
       <View style={{ flexDirection: "row", alignItems: "center", gap: 16, paddingHorizontal: 20 }}>
@@ -44,6 +46,11 @@ export function Profile() {
         })}
         <Row title="העוזר האישי בוואטסאפ" subtitle="בכל החבילות" href="/ask" />
       </Section>
+      {viewAs ? (
+        <Section header="צוות">
+          <Row title="ניהול המערכת" subtitle="תלמידים, בקשות, תשלומים וגישה" href="/admin" />
+        </Section>
+      ) : null}
       <Section header="חשבון">
         <Row title="הגדרות" href="/settings" />
       </Section>

@@ -9,12 +9,13 @@ import { Icon } from "./icon";
 import { useColors } from "@/theme/colors";
 import { font } from "@/theme/type";
 import { me } from "@/data/demo";
+import { useViewAs } from "@/theme/look";
 
 export function Avatar({ size = 34 }: { size?: number }) {
   const c = useColors();
   return (
-    <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: c.label, alignItems: "center", justifyContent: "center" }}>
-      <Text style={{ fontFamily: font.display, fontSize: size * 0.46, color: c.groupedBackground }}>{me.name[0]}</Text>
+    <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: c.tint, alignItems: "center", justifyContent: "center" }}>
+      <Text style={{ fontFamily: font.display, fontSize: size * 0.46, color: c.onTint }}>{me.name[0]}</Text>
     </View>
   );
 }
@@ -23,6 +24,7 @@ export function AppHeader() {
   const c = useColors();
   const router = useRouter();
   const dark = useColorScheme() === "dark";
+  const viewAs = useViewAs();
   return (
     <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 20, height: 44 }}>
       <Press role="link" label="חיפוש בספרייה" onPress={() => router.navigate("/library")}>
@@ -33,6 +35,15 @@ export function AppHeader() {
       <Image source={require("../../assets/brand/si-mark.png")} accessibilityLabel="Si שיווק חכם"
         style={{ width: 32, height: 32, borderRadius: 7, borderWidth: dark ? 1 : 0, borderColor: c.separator }} contentFit="contain" />
       <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
+        {viewAs ? (
+          // a team member looking at the app as a student: one tap back to the team dashboard
+          <Press role="link" label="מעבר לניהול המערכת" onPress={() => router.push("/admin")}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: c.tint, borderRadius: 12, paddingHorizontal: 10, height: 30 }}>
+              <Icon sf="person.2" md="groups" size={15} color={c.onTint} />
+              <Text style={{ fontFamily: font.bold, fontSize: 13, color: c.onTint }}>ניהול</Text>
+            </View>
+          </Press>
+        ) : null}
         <Press role="link" label="התראות, 3 חדשות" onPress={() => router.push("/profile")}>
           <View>
             <Icon sf="bell" md="notifications" size={22} color={c.label} />

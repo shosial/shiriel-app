@@ -32,6 +32,10 @@ Users get access after paying (Morning payment page → email added to the allow
   rejecting the serif "magazine" look and the no-card editorial layout, see `docs/premium-design.md`): light warm
   background (#faf7f2), warm ink text (#2a241f), white cards with soft corners (16-20) and a faint outline, the next step
   on a soft terracotta card (#f1e3d6) with a dark rounded button, one terracotta accent (#b9532e) only for progress.
+  17-18.12.2026: a second look, "ink", from a reference Shiriel sent, in the brand's BLACK AND CREAM only (she said no
+  light pink, 18.12): cream background (#f6f1e9), white cards on a soft shadow, a black hero card with a soft charcoal
+  two-tone fill and cream text, black for the active tab and progress. It is the default; the warm look stays in
+  Settings > המראה (`src/theme/look.ts`). No pink, wine or purple.
   All values live in `src/theme/colors.ts`, with a dark version. Type (`src/theme/type.ts`): ONE Hebrew sans,
   Assistant (static weights 300-800 in `mobile/assets/fonts`), headlines extra bold; Poppins only for small Latin labels.
   No serif, no handwriting font (dropped 28.11.2026). Real covers (`mobile/assets/covers`, `scripts/make-covers.mjs`).
@@ -42,6 +46,8 @@ Users get access after paying (Morning payment page → email added to the allow
   "המסלול שלי" starts from the goal the user writes in their own words (`screens/path-setup.tsx`, `data/path.ts`),
   then the next step, continue learning and the path chapters. Packages (`src/data/plans.ts`, `docs/packages.md`): all content is open in every package; only the people features lock.
   The app opens with the logo animation (`src/components/intro.tsx`).
+  Team dashboard "ניהול המערכת" (`screens/admin.tsx`, `data/team.ts`): a team member switches between the team view and
+  the student view (the "ניהול" chip in the top bar goes back). Demo data until the server's admin API exists.
   Users are young beginners: encouraging, no jargon.
 - Lesson videos (`docs/lesson-videos.md`): `node scripts/lesson-video.mjs <lessonId>` draws slides in the brand look, adds the Hebrew
   voiceover from `media-src/<id>/`, writes the mp4, the audio form and captions; the player plays them with expo-video.
