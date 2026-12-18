@@ -3,8 +3,8 @@
 // and one terracotta accent used only for progress (the current stage, today, the next milestone).
 // The soft area tones (blush, sage, lavender, sand) are kept for small marks only, never big blocks.
 // Every color has a light and a dark version; the app follows the phone setting.
-// 17.12.2026: a second look, "berry" (wine and rose), the direction Shiriel asked for from a reference she sent.
-// It is the default now; the warm look stays one switch away (Settings > המראה, theme/look.ts).
+// 17.12.2026: a second look from a reference Shiriel sent (soft shadows, a dark hero card, a floating tab bar),
+// in the brand's black and cream ("ink", 18.12). It is the default; the warm look stays in Settings > המראה.
 import { useColorScheme } from "react-native";
 import { useLook } from "./look";
 
@@ -35,7 +35,7 @@ const light = {
   soft: "#f4e4d8", onSoft: "#2a241f",
   // the seal of a milestone that was reached
   seal: "#2a241f", onSeal: "#faf7f2",
-  // the hero card's soft two-tone fill (berry only) and the cards' soft shadow (berry only)
+  // the hero card's soft two-tone fill (ink only) and the cards' soft shadow (ink only)
   heroImage: null as string | null,
   cardShadow: null as string | null,
 };
@@ -69,63 +69,64 @@ const dark: typeof light = {
   cardShadow: null,
 };
 
-// "berry": a pale rose background, white cards with a soft shadow, deep wine for the hero card,
-// the active tab and progress. Wine leans red, not purple. One accent; the area tones turn rose.
-const berryLight: typeof light = {
-  label: "#2b1520",
-  secondaryLabel: "rgba(43,21,32,0.6)",
-  tertiaryLabel: "rgba(43,21,32,0.3)",
-  separator: "rgba(122,24,64,0.09)",
-  groupedBackground: "#fbf4f6",
+// "ink" (black and cream, the brand's own colors): a cream background, white cards on a soft shadow, a black hero
+// card with a soft charcoal two-tone fill and cream text, black for the active tab and progress. No pink, no purple.
+// 18.12.2026: replaced the wine-and-rose colors of 17.12 at Shiriel's ask; the layout stayed.
+const inkLight: typeof light = {
+  label: "#161412",
+  secondaryLabel: "rgba(22,20,18,0.6)",
+  tertiaryLabel: "rgba(22,20,18,0.3)",
+  separator: "rgba(22,20,18,0.08)",
+  groupedBackground: "#f6f1e9",
   cell: "#ffffff",
-  fill: "rgba(122,24,64,0.07)",
-  tint: "#7a1840",
-  onTint: "#ffffff",
-  accent: "#9c1f52",
-  onAccent: "#ffffff",
-  green: "#3f7a52",
-  orange: "#b9741f",
-  red: "#b3263a",
+  fill: "rgba(22,20,18,0.06)",
+  tint: "#161412",
+  onTint: "#f6f1e9",
+  accent: "#161412",
+  onAccent: "#f6f1e9",
+  green: "#4c7a55",
+  orange: "#b07a2a",
+  red: "#b3412f",
   blue: "#3d6a88",
   bar: "rgba(255,255,255,0.96)",
   shadow: "none",
-  blush: "#f8e4eb", blushInk: "#8a1d47",
-  sage: "#e6efe6", sageInk: "#3f7a52",
-  lavender: "#f1e6ec", lavenderInk: "#6e3552",
-  sand: "#f6ebe1", sandInk: "#8a5a2a",
-  hero: "#7a1840", onHero: "#ffffff", heroSub: "rgba(255,255,255,0.74)",
-  soft: "#f8e4eb", onSoft: "#2b1520",
-  seal: "#7a1840", onSeal: "#ffffff",
-  heroImage: "linear-gradient(135deg, #a32a5e 0%, #7a1840 55%, #5c0f2f 100%)",
-  cardShadow: "0px 6px 18px rgba(122,24,64,0.07)",
+  blush: "#efe6d8", blushInk: "#3b3127",
+  sage: "#e6ebe2", sageInk: "#4c7a52",
+  lavender: "#ebe7e1", lavenderInk: "#4d463e",
+  sand: "#f1e6d3", sandInk: "#7a5a24",
+  hero: "#161412", onHero: "#f6f1e9", heroSub: "rgba(246,241,233,0.66)",
+  soft: "#efe6d8", onSoft: "#161412",
+  seal: "#161412", onSeal: "#f6f1e9",
+  heroImage: "linear-gradient(135deg, #34302b 0%, #1b1916 55%, #0e0d0c 100%)",
+  cardShadow: "0px 6px 18px rgba(22,20,18,0.06)",
 };
 
-const berryDark: typeof light = {
-  label: "#f7e9ee",
-  secondaryLabel: "rgba(247,233,238,0.64)",
-  tertiaryLabel: "rgba(247,233,238,0.32)",
-  separator: "rgba(247,233,238,0.10)",
-  groupedBackground: "#160b10",
-  cell: "#22131a",
-  fill: "rgba(247,233,238,0.08)",
-  tint: "#f08bb2",
-  onTint: "#160b10",
-  accent: "#e8709f",
-  onAccent: "#160b10",
+const inkDark: typeof light = {
+  label: "#f4ede2",
+  secondaryLabel: "rgba(244,237,226,0.64)",
+  tertiaryLabel: "rgba(244,237,226,0.32)",
+  separator: "rgba(244,237,226,0.10)",
+  groupedBackground: "#12110f",
+  cell: "#1e1c19",
+  fill: "rgba(244,237,226,0.08)",
+  tint: "#f4ede2",
+  onTint: "#12110f",
+  accent: "#f4ede2",
+  onAccent: "#12110f",
   green: "#7fb08a",
   orange: "#e0a650",
-  red: "#ef6f7f",
+  red: "#e0705c",
   blue: "#7fa9c6",
-  bar: "rgba(22,11,16,0.94)",
+  bar: "rgba(18,17,15,0.94)",
   shadow: "none",
-  blush: "#3a1a27", blushInk: "#f3a2c0",
-  sage: "#1f2a22", sageInk: "#93c29a",
-  lavender: "#2e1a24", lavenderInk: "#e0b0c6",
-  sand: "#30241c", sandInk: "#dcb47c",
-  hero: "#6b1538", onHero: "#ffffff", heroSub: "rgba(255,255,255,0.72)",
-  soft: "#3a1a27", onSoft: "#f7e9ee",
-  seal: "#f08bb2", onSeal: "#160b10",
-  heroImage: "linear-gradient(135deg, #8c2453 0%, #6b1538 60%, #4a0c27 100%)",
+  blush: "#2e2a24", blushInk: "#efe2cc",
+  sage: "#232b24", sageInk: "#93c29a",
+  lavender: "#2a2723", lavenderInk: "#d8cfc2",
+  sand: "#30291e", sandInk: "#dcbd7c",
+  hero: "#f4ede2", onHero: "#12110f", heroSub: "rgba(18,17,15,0.62)",
+  soft: "#2e2a24", onSoft: "#f4ede2",
+  seal: "#f4ede2", onSeal: "#12110f",
+  heroImage: "linear-gradient(135deg, #fbf6ee 0%, #efe5d6 100%)",
   cardShadow: null,
 };
 
@@ -135,11 +136,11 @@ export type Tone = "blush" | "sage" | "lavender" | "sand";
 export function useColors(): Palette {
   const scheme = useColorScheme();
   const look = useLook();
-  if (look === "berry") return scheme === "dark" ? berryDark : berryLight;
+  if (look === "ink") return scheme === "dark" ? inkDark : inkLight;
   return scheme === "dark" ? dark : light;
 }
 
-// The hero card's fill: the soft wine two-tone in the berry look, the plain hero color otherwise.
+// The hero card's fill: the soft two-tone in the ink look, the plain hero color otherwise.
 export function heroFill(c: Palette): any {
   if (!c.heroImage) return { backgroundColor: c.hero };
   // react-native-web passes plain CSS through; iPhone/Android read the experimental key
@@ -148,7 +149,7 @@ export function heroFill(c: Palette): any {
     : { backgroundColor: c.hero, experimental_backgroundImage: c.heroImage };
 }
 
-// White cards float on a soft shadow in the berry look (instead of the faint outline of the warm look).
+// White cards float on a soft shadow in the ink look (instead of the faint outline of the warm look).
 export function lift(c: Palette): any {
   return c.cardShadow ? { boxShadow: c.cardShadow, borderColor: "transparent" } : {};
 }

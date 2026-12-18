@@ -59,17 +59,17 @@ export function Settings() {
   );
 }
 
-// The look of the app: berry (wine and rose, 17.12.2026) or warm (paper and terracotta, 14.12.2026).
+// The look of the app: ink (black and cream, 18.12.2026) or warm (paper and terracotta, 14.12.2026).
 function LookPicker() {
   const c = useColors();
   const look = useLook();
-  const opt = (key: "berry" | "warm", title: string, sub: string) => (
+  const opt = (key: "ink" | "warm", title: string, sub: string) => (
     <Row title={title} subtitle={sub} onPress={() => setLook(key)}
       accessory={look === key ? <Icon sf="checkmark" md="check" size={18} color={c.tint} weight="bold" /> : undefined} />
   );
   return (
     <Section header="המראה" footer="אפשר להחליף בכל רגע ולהשוות. מצב כהה מגיע מהגדרות הטלפון.">
-      {opt("berry", "יין ורוד", "רקע ורוד בהיר, כרטיס יין לצעד הבא")}
+      {opt("ink", "שחור ושמנת", "רקע שמנת, כרטיס שחור לצעד הבא")}
       {opt("warm", "חם ורך", "נייר חם וטרקוטה, כמו קודם")}
     </Section>
   );

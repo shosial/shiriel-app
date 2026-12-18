@@ -1,5 +1,5 @@
-// "היום שלי": the home screen. 17.12.2026 (berry look): the date, a big greeting, "חשוב לדעת" (updates that close),
-// today's tasks on a wine card ("3 / 5 בוצעו") with the next one and its button, then the task list with tags.
+// "היום שלי": the home screen. 17.12.2026 (black and cream): the date, a big greeting, "חשוב לדעת" (updates that close),
+// today's tasks on a black card ("3 / 5 בוצעו") with the next one and its button, then the task list with tags.
 // Top: the Si mark, the name and the date, a big greeting, and where you are on the journey (stage bar).
 // Then the one next step on a dark ink card, with what it opens next; the streak and the money toward the goal
 // side by side; the next milestone; today's steps 01-05; tomorrow; what is waiting; all the tools.
@@ -111,7 +111,8 @@ function TodayCard({ steps, onDone }: { steps: typeof today.steps; onDone: (id: 
         <Text style={{ fontFamily: font.black, fontSize: 40, lineHeight: 44, color: c.onHero, writingDirection: "ltr" }}>{done} / {steps.length}</Text>
         <Text style={[type.subhead as any, { color: c.heroSub }]}>בוצעו היום</Text>
       </View>
-      <View style={{ height: 5, borderRadius: 3, backgroundColor: "rgba(255,255,255,0.22)", flexDirection: "row" }}>
+      <View style={{ height: 5, borderRadius: 3, flexDirection: "row" }}>
+        <View style={{ position: "absolute", top: 0, bottom: 0, left: 0, right: 0, borderRadius: 3, backgroundColor: c.onHero, opacity: 0.2 }} />
         <View style={{ width: `${(done / steps.length) * 100}%`, borderRadius: 3, backgroundColor: c.onHero }} />
       </View>
       <Animated.View key={next?.id ?? "done"} entering={FadeIn.duration(320)} style={{ gap: 4, marginTop: 4 }}>
@@ -143,7 +144,7 @@ function TodayCard({ steps, onDone }: { steps: typeof today.steps; onDone: (id: 
   );
 }
 
-// "חשוב לדעת": short updates; the first on a soft wine card, the rest white; each one closes
+// "חשוב לדעת": short updates; the first on a soft cream card, the rest white; each one closes
 function Updates() {
   const c = useColors();
   const router = useRouter();

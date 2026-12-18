@@ -32,9 +32,10 @@ Users get access after paying (Morning payment page → email added to the allow
   rejecting the serif "magazine" look and the no-card editorial layout, see `docs/premium-design.md`): light warm
   background (#faf7f2), warm ink text (#2a241f), white cards with soft corners (16-20) and a faint outline, the next step
   on a soft terracotta card (#f1e3d6) with a dark rounded button, one terracotta accent (#b9532e) only for progress.
-  17.12.2026: a second look, "berry" (pale rose background, white cards on a soft shadow, a deep wine hero card with a
-  soft two-tone fill, wine for the active tab and progress), from a reference Shiriel sent. It is the default; the warm
-  look stays in Settings > המראה (`src/theme/look.ts`). Wine leans red, never purple.
+  17-18.12.2026: a second look, "ink", from a reference Shiriel sent, in the brand's BLACK AND CREAM only (she said no
+  light pink, 18.12): cream background (#f6f1e9), white cards on a soft shadow, a black hero card with a soft charcoal
+  two-tone fill and cream text, black for the active tab and progress. It is the default; the warm look stays in
+  Settings > המראה (`src/theme/look.ts`). No pink, wine or purple.
   All values live in `src/theme/colors.ts`, with a dark version. Type (`src/theme/type.ts`): ONE Hebrew sans,
   Assistant (static weights 300-800 in `mobile/assets/fonts`), headlines extra bold; Poppins only for small Latin labels.
   No serif, no handwriting font (dropped 28.11.2026). Real covers (`mobile/assets/covers`, `scripts/make-covers.mjs`).
