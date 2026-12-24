@@ -69,6 +69,8 @@ Users get access after paying (Morning payment page → email added to the allow
   Team dashboard "ניהול המערכת" (`screens/admin.tsx`, `data/team.ts`): a team member switches between the team view and
   the student view (the "ניהול" chip in the top bar goes back; students never see it, the address is /admin). Demo data until the server's admin API exists.
   Users are young beginners: encouraging, no jargon.
+  "לבנות אסטרטגיה עם Si" (`screens/strategy.tsx`, `data/strategy.ts`, `src/agents/strategy.js`, `docs/strategy-agent.md`): the PERSON
+  chooses the direction, Si writes. It is not connected yet, and the screen says so: never show a made-up strategy.
 - Lesson videos (`docs/lesson-videos.md`): `node scripts/lesson-video.mjs <lessonId>` draws slides in the brand look, adds the Hebrew
   voiceover from `media-src/<id>/`, writes the mp4, the audio form and captions; the player plays them with expo-video. A lesson without files is read on the screen and says so.
 - Before merging: `cd mobile && npm run typecheck`.

@@ -110,6 +110,7 @@ export function Ask() {
       ) : null}
       {guided && how ? <AskWell /> : null}
       <Section header="סוכני Si" footer="העוזר והסוכנים כלולים בכל חבילה, עד המכסה. לא צריך חשבון או מנוי בכלי אחר.">
+        <Row title="לבנות אסטרטגיה" subtitle="שמונה שאלות על העסק שלך, והבחירה בכיוון שלך" href="/strategy" />
         {siAgents.map(t => <Row key={t.id} title={t.title} subtitle={t.line} href={`/tool/${t.id}`} />)}
       </Section>
       <Section header="אנשים">

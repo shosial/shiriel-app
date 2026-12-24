@@ -62,6 +62,11 @@ export function AssetScreen({ id }: { id: string }) {
       </Buttons>
       <Done text={done} />
       {done && gaps.length ? <View style={{ gap: 6 }}>{gaps.map(g => <Note key={g}>{g}</Note>)}</View> : null}
+      {a.id === "strategy" ? (
+        <Section header="לבנות את זה עם Si">
+          <Row title="לבנות אסטרטגיה" subtitle="שמונה שאלות על העסק שלך" href="/strategy" />
+        </Section>
+      ) : null}
       <Section header="השיעור שמלמד את זה">
         <Row title={findLesson(a.lessonId).title} subtitle={findLesson(a.lessonId).course} onPress={() => router.push(`/lesson/${a.lessonId}`)} />
       </Section>
