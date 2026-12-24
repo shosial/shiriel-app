@@ -1,0 +1,45 @@
+# The public demo site (Shiriel chose an open site, 24.12.2026): https://shosial.github.io/shiriel-app/
+# Needs Settings > Pages > Source: GitHub Actions. Everything in the build is public, lesson videos included.
+name: demo site
+on:
+  push:
+    branches: [main]
+    paths: ["mobile/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm ci
+      - run: npx expo export -p web --output-dir "$RUNNER_TEMP/site"
+        env:
+          WEB_BASE_URL: /shiriel-app
+      # Demo data only: keep it out of search engines. 404.html lets a refresh on an inner screen open the app.
+      - run: |
+          sed -i 's|<head>|<head><meta name="robots" content="noindex">|' "$RUNNER_TEMP/site/index.html"
+          grep -q 'name="robots"' "$RUNNER_TEMP/site/index.html"
+          cp "$RUNNER_TEMP/site/index.html" "$RUNNER_TEMP/site/404.html"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+      - id: deploy
+        uses: actions/deploy-pages@v4
