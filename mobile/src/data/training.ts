@@ -30,7 +30,7 @@ const stages: TrainingStage[] = [
   { id: "j5", title: "תוכן וסושיאל", promise: "נוכחות שמביאה פניות, לא רק צפיות",
     own: "פותחים עמוד לעסק שלך, מעלים שלושה תכנים, ופונים לעסק אחד עם מה שכבר בנית.",
     core: ["strategy-9", "organic-6", "basics-2", "organic-3", "strategy-4", "t:להעלות 3 תכנים בעמוד של העסק שלך", "t:לפנות לעסק אחד מהרשימה, עם מה שכבר בנית", "a:strategy", "m:העמוד באוויר"],
-    more: ["organic-1", "organic-2", "organic-4", "organic-5", "organic-7", "content-writing-2", "content-writing-3", "content-writing-4", "basics-1", "basics-3", "ai-marketing-1", "ai-talk-1", "ai-talk-2", "claude-tools-4", "ai-talk-3", "ai-talk-4", "ai-talk-5"] },
+    more: ["organic-1", "organic-2", "organic-4", "organic-5", "organic-8", "organic-7", "content-writing-2", "content-writing-3", "content-writing-4", "basics-1", "basics-3", "ai-marketing-1", "ai-talk-1", "ai-talk-2", "claude-tools-4", "ai-talk-3", "ai-talk-4", "ai-talk-5"] },
   { id: "j6", title: "צילום ועריכה", promise: "הידיים, אחרי שהראש יודע מה לצלם ולמה",
     own: "מצלמים, עורכים ומעלים רילס אחד על העסק שלך.",
     core: ["filming-1", "editing-1", "t:להעלות רילס אחד על העסק שלך", "acquisition-1", "a:works", "m:שלוש עבודות להראות"],
