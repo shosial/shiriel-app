@@ -9,12 +9,22 @@ import { Field, Fields, Button, Buttons, Done, Note } from "@/components/form";
 import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
 import { invoices, shekel } from "@/data/demo";
+import { Empty } from "@/components/empty";
+import { useUser } from "@/data/user";
 
 export function Invoices() {
   const c = useColors();
   const [adding, setAdding] = useState(false);
   const [done, setDone] = useState<string>();
   const color = (s: string) => (s === "שולמה" ? c.green : s === "באיחור" ? c.red : s === "טיוטה" ? c.secondaryLabel : c.orange);
+  if (!useUser().sample) {
+    return (
+      <Screen back title="חשבוניות">
+        <Empty sf="doc.text" md="receipt_long" title="עוד אין חשבוניות" line="אחרי התשלום הראשון מוציאים כאן קבלה או חשבונית. הצעד הראשון: לבחור סוג עוסק ולפתוח תיק, ואז לחבר תוכנת חשבוניות." lessonId="setup-1" />
+        <Note>החיבור לתוכנת החשבוניות ייפתח בהמשך.</Note>
+      </Screen>
+    );
+  }
   return (
     <Screen back title="חשבוניות" subtitle="מחובר למורנינג · עוסקת פטורה">
       <Section header="נובמבר">
@@ -27,7 +37,7 @@ export function Invoices() {
       {adding ? (
         <>
           <Fields header="מסמך חדש">
-            <Field label="לקוח" placeholder="בחרי לקוח" />
+            <Field label="לקוח" placeholder="לבחור לקוח" />
             <Field label="סכום" placeholder="₪" ltr />
             <Field label="תיאור" placeholder="ניהול סושיאל, דצמבר" last />
           </Fields>

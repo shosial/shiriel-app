@@ -61,7 +61,7 @@ function Today({ d, onDone, onLesson }: { d: ChallengeDay; onDone: () => void; o
   const lesson = courseLessons.find(l => l.id === d.lessonId);
   return (
     <Card bg={c.hero}>
-      <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>המשימה של היום · יום {d.day}</Text>
+      <Text style={[type.footnote as any, { color: c.secondaryLabel, fontFamily: font.bold }]}>המשימה של היום · יום {d.day}</Text>
       <Text style={{ fontFamily: font.display, fontSize: 24, lineHeight: 30, color: c.onHero, writingDirection: "rtl" }}>{d.title}</Text>
       <Text style={[type.callout as any, { color: c.onHero }]}>{d.task}</Text>
       <View style={{ gap: 4 }}>

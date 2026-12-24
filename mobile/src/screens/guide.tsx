@@ -49,7 +49,7 @@ function Section({ s, si, done, toggle }: { s: GuideSection; si: number; done: R
             <View style={{ flexDirection: "row", gap: 12, paddingVertical: 11, alignItems: "flex-start", borderTopWidth: i ? 1 : 0, borderTopColor: c.separator }}>
               {s.check
                 ? <Icon sf={on ? "checkmark.circle.fill" : "circle"} md={on ? "check_circle" : "radio_button_unchecked"} size={22} color={on ? c.accent : c.tertiaryLabel} />
-                : <Text style={{ fontFamily: font.bold, fontSize: 15, lineHeight: 23, color: c.accent, minWidth: 18 }}>{i + 1}</Text>}
+                : <Text style={{ fontFamily: font.bold, fontSize: 15, lineHeight: 23, color: c.secondaryLabel, minWidth: 18 }}>{i + 1}</Text>}
               <Text style={[type.body as any, { flex: 1, color: on ? c.secondaryLabel : c.label, writingDirection: "rtl" }]}>{item}</Text>
             </View>
           );

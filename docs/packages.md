@@ -23,3 +23,9 @@ Payment and upgrades happen on the website (Morning), never inside the app; acce
 ## Still to do
 - **Server-side enforcement**: the app only shows locks. The server must check the user's package on every route that serves a locked feature (community, lives, mentor questions, 1:1 booking). Not built yet.
 - Final names, prices and the exact contents of each package (from Shiriel).
+
+
+## 24.12.2026: מה כלול ומה לא
+
+במסך החבילות יש עכשיו "כלול במחיר" ו"לא כלול" (`covered`, `notCovered` ב-`plans.ts`). העוזר והסוכנים של Si הם חלק מהמחיר, בלי מנוי
+נוסף. מחיר (`price`), תקופת חיוב (`billing`) והמלצות (`proofs`) מחכים לנתונים אמיתיים משיריאל, ולא מוצגים עד אז.

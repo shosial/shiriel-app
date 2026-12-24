@@ -8,16 +8,22 @@ import { Seal } from "@/components/journey";
 import { Celebrate } from "@/components/celebrate";
 import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
-import { milestones, type Milestone } from "@/data/journey";
+import type { Milestone } from "@/data/journey";
+import { Section, Row } from "@/components/grouped-list";
+import { useJourney, useWins } from "@/data/mine";
+import { useUser } from "@/data/user";
 
 export function Milestones() {
   const c = useColors();
   const [show, setShow] = useState<Milestone>();
+  const { milestones } = useJourney();
+  const { wins, thisWeek } = useWins();
+  const { sample } = useUser();
   const earned = milestones.filter(m => m.date).length;
   const nextId = milestones.find(m => !m.date)?.id;
   return (
     <View style={{ flex: 1 }}>
-      <Screen back title="ציוני דרך" subtitle={`${earned} מתוך ${milestones.length}.`}>
+      <Screen back title="ציוני דרך" subtitle={earned ? `${earned} מתוך ${milestones.length}` : "כל ציון דרך נפתח מצעד אחד קטן. הראשון: לשלוח הודעה לעסק אחד."}>
         <View style={{ flexDirection: "row", flexWrap: "wrap", paddingHorizontal: 12, rowGap: 26 }}>
           {milestones.map(m => {
             const state = m.date ? "earned" : m.id === nextId ? "next" : "locked";
@@ -32,6 +38,12 @@ export function Milestones() {
             );
           })}
         </View>
+        {!sample ? (
+          <Section header="ניצחונות קטנים" footer={wins.length ? undefined : "כל שיעור, הודעה ותרגיל שמסיימים נרשם כאן, כדי שבשבוע קשה יהיה על מה להסתכל."}>
+            <Row title={wins.length ? (thisWeek === 1 ? "ניצחון אחד השבוע" : `${thisWeek} ניצחונות השבוע`) : "הראשון מחכה בבית"} href={wins.length ? undefined : "/"} />
+            {wins.slice(0, 8).map((w, i) => <Row key={i} title={w.text} value={w.date.split("-").reverse().slice(0, 2).join(".")} />)}
+          </Section>
+        ) : null}
       </Screen>
       {show ? <Celebrate mark={show.mark} eyebrow={`ציון דרך · ${show.date}`} title={show.title} line={show.hint} onClose={() => setShow(undefined)} /> : null}
     </View>

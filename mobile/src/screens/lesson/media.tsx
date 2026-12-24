@@ -87,7 +87,7 @@ export function LessonMedia({ lesson, form, captions = true, onToggleCaptions }:
           <Press onPress={onToggleCaptions} label={captions ? "להסתיר כתוביות" : "להציג כתוביות"} style={{ position: "absolute", top: 8, left: 8 }}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: "rgba(42,36,31,0.55)", borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 }}>
               <Icon sf={captions ? "captions.bubble.fill" : "captions.bubble"} md={captions ? "closed_caption" : "closed_caption_disabled"} size={14} color="#fffdfa" />
-              <Text style={{ fontFamily: font.medium, fontSize: 11, color: "#fffdfa" }}>כתוביות</Text>
+              <Text style={{ fontFamily: font.medium, fontSize: 14, color: "#fffdfa" }}>כתוביות</Text>
             </View>
           </Press>
         ) : null}

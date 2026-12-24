@@ -40,15 +40,27 @@ Users get access after paying (Morning payment page → email added to the allow
   Assistant (static weights 300-800 in `mobile/assets/fonts`), headlines extra bold; Poppins only for small Latin labels.
   No serif, no handwriting font (dropped 28.11.2026). Real covers (`mobile/assets/covers`, `scripts/make-covers.mjs`).
   Avoid the "made with AI" look: no purple, gradients, glow, sparkle icons, confetti, emoji or pastel tiles everywhere.
-  Every tab has the top bar (`components/app-header.tsx`: avatar, bell, logo, search). Tabs: בית, ספרייה, המסלול שלי,
-  העוזר, העסק שלי (leads, calls, content and money live under העסק שלי). Home: stage bar, the one next step first,
-  continue the lesson, streak and money, the next milestone, today's steps 01-05.
-  "המסלול שלי" starts from the goal the user writes in their own words (`screens/path-setup.tsx`, `data/path.ts`),
-  then the next step, continue learning and the path chapters. Packages (`src/data/plans.ts`, `docs/packages.md`): all content is open in every package; only the people features lock.
+  24.12.2026: one accent in the ink look, DARK GOLD (approved by Shiriel), only for progress, something achieved and the
+  one important button (`accent`, `heroAccent`, `cta`). Never for plain text, links or decoration. Text contrast is tested.
+  The app answers one question at every moment: what is happening with me now, and what is the next step (24.12.2026).
+  Five tabs named by what one does there (`components/tabs.ts`): בית, המסלול שלי, ללמוד, לשאול, הלקוחות שלי. Every inner
+  screen is shared by all tabs (`src/app/(home,path,learn,talk,work)`) and opens in the current one; one tap on a tab lands
+  on its main screen. Home holds THREE things only: today's one task, the step after it, one number that moves.
+  Daily loop (`screens/overview.tsx`, `data/mine.ts`): one task a day, a check that drops in, tomorrow's task waiting,
+  what changed since yesterday, a celebration for a finished stage or a milestone.
+  "עזרה" is always in the same corner (`components/help.tsx`) and knows the screen; every new screen gets a sentence in
+  `data/screens.ts`, shown once on the first visit. Empty screens explain the first step (`components/empty.tsx`).
+  A new user answers four questions (`screens/onboarding.tsx`) and starts empty. Sample data only by choice, in Settings.
+  The training is ten stages, from the head to the hands (`data/training.ts`, `docs/training.md`): every lesson in exactly
+  one stage, every stage ends in an asset for the portfolio. Add a lesson = place it there (tested).
+  The brand facing the user is Si only ("העוזר של Si", "סוכני Si"): never name the model or its maker on a screen.
+  Never invent testimonials, results or market prices; examples are marked as examples.
+  Packages (`src/data/plans.ts`, `docs/packages.md`): all content is open in every package; only the people features lock.
+  Stores: `data/store.ts`, read with `x.useStore()` (a hook named just `use` is cached by the React compiler).
   The app opens with the logo animation (`src/components/intro.tsx`).
   Team dashboard "ניהול המערכת" (`screens/admin.tsx`, `data/team.ts`): a team member switches between the team view and
-  the student view (the "ניהול" chip in the top bar goes back). Demo data until the server's admin API exists.
+  the student view (the "ניהול" chip in the top bar goes back; students never see it, the address is /admin). Demo data until the server's admin API exists.
   Users are young beginners: encouraging, no jargon.
 - Lesson videos (`docs/lesson-videos.md`): `node scripts/lesson-video.mjs <lessonId>` draws slides in the brand look, adds the Hebrew
-  voiceover from `media-src/<id>/`, writes the mp4, the audio form and captions; the player plays them with expo-video.
+  voiceover from `media-src/<id>/`, writes the mp4, the audio form and captions; the player plays them with expo-video. A lesson without files is read on the screen and says so.
 - Before merging: `cd mobile && npm run typecheck`.

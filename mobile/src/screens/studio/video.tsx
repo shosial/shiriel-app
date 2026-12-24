@@ -61,7 +61,7 @@ export function VideoEditor({ id }: { id: string }) {
   const caption = wordByWord ? "'אני לא איש של מצלמה'" : "הוא אמר לי 'אני לא איש של מצלמה'. חודש אחרי, 19 אלף צפיות.";
 
   return (
-    <Screen back title="עריכת הסרטון" subtitle={`${p.title} · ${v.length} דקות`}>
+    <Screen back example title="עריכת הסרטון" subtitle={`${p.title} · ${v.length} דקות`}>
       <Preview caption={caption} styleId={styleId} playing={playing} onPlay={() => setPlaying(x => !x)} position={position} />
       <View style={{ alignItems: "center" }}><Match value={prof.match} small /></View>
 
@@ -115,7 +115,7 @@ export function VideoEditor({ id }: { id: string }) {
       {tab === "broll" && (
         <Section header="סרטון רקע לכל משפט" footer="קודם מהגלריה שלך, אחר כך ממאגר חינמי. 'צריך לצלם' נכנס לרשימת הצילומים של מחר.">
           {broll.map(b => (
-            <Row key={b.at} title={b.clip} subtitle={`${b.at} · "${b.line}"`} value={b.from} valueColor={b.from === "צריך לצלם" ? c.accent : undefined}
+            <Row key={b.at} title={b.clip} subtitle={`${b.at} · "${b.line}"`} value={b.from} valueColor={b.from === "צריך לצלם" ? c.orange : undefined}
               accessory={<View style={{ width: 30, height: 40, borderRadius: 6, backgroundColor: b.tone }} />} onPress={() => setDone(`אפשר להחליף את "${b.clip}" בקליפ אחר`)} />
           ))}
         </Section>

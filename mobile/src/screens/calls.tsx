@@ -2,9 +2,19 @@ import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";
 import { useColors } from "@/theme/colors";
 import { calls } from "@/data/demo";
+import { Empty } from "@/components/empty";
+import { useUser } from "@/data/user";
 
 export function Calls() {
   const c = useColors();
+  if (!useUser().sample) {
+    return (
+      <Screen back title="שיחות מכירה">
+        <Empty sf="phone" md="call" title="עוד אין שיחות" line="אחרי שיחת המכירה הראשונה מעלים לכאן את ההקלטה, ומקבלים ניתוח: מה עבד, איפה נתקע, ומה לשאול בפעם הבאה. עד אז, הצעד הראשון הוא להכין שלוש שאלות פתיחה."
+          action="להעלות הקלטה" href="/upload" lessonId="sales-1" />
+      </Screen>
+    );
+  }
   return (
     <Screen back title="שיחות מכירה" subtitle="מעלים הקלטה, ומקבלים ניתוח מלא בפורמט של 8 החלקים.">
       <Section>

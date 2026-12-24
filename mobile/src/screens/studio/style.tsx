@@ -29,7 +29,7 @@ export function StyleScreen() {
   const pick = (v: string) => { setId(v); setScales(styles.find(x => x.id === v)!.scales); setTried(false); setDone(undefined); };
 
   return (
-    <Screen back title="הסגנון שלי" subtitle="איך התוכן שלך נשמע ונראה. הסטודיו כותב לפי זה, ולומד מכל תיקון.">
+    <Screen back example title="הסגנון שלי" subtitle="איך התוכן שלך נשמע ונראה. הסטודיו כותב לפי זה, ולומד מכל תיקון.">
       <Segmented value={id} onChange={pick} options={[...styles.map(x => ({ key: x.id, label: x.id === "me" ? "העסק שלי" : "יואב (לקוח)" }))]} />
 
       <View style={{ marginHorizontal: 20, backgroundColor: c.soft, borderRadius: 14, borderCurve: "continuous", padding: 20, gap: 10 }}>

@@ -14,7 +14,7 @@ import { TimeLine } from "./parts";
 
 const ink = "#f3ece3";
 const soft = "rgba(243,236,227,0.6)";
-const accent = "#e07b55";
+const accent = "#cfa955";
 
 function Big({ sf, md, label, onPress, size = 76 }: { sf: string; md: string; label: string; onPress: () => void; size?: number }) {
   return (
@@ -45,7 +45,7 @@ export function Drive() {
           <Icon sf="car.fill" md="directions_car" size={20} color={accent} />
           <Text style={{ fontFamily: font.bold, fontSize: 17, color: ink }}>מצב נסיעה</Text>
         </View>
-        <Press onPress={() => (router.canGoBack() ? router.back() : router.replace("/learn"))} label="סגירה">
+        <Press onPress={() => (router.canGoBack() ? router.back() : router.replace("/path"))} label="סגירה">
           <View style={{ paddingVertical: 10, paddingHorizontal: 18, borderRadius: 14, borderWidth: 1, borderColor: "rgba(243,236,227,0.3)" }}>
             <Text style={{ fontFamily: font.medium, fontSize: 16, color: ink }}>סגירה</Text>
           </View>

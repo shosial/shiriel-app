@@ -16,7 +16,7 @@ function Minutes({ text, onSeek }: { text: string; onSeek: (t: string) => void }
   return (
     <Text style={[type.body as any, { color: c.label, writingDirection: "rtl" }]}>
       {parts.map((p, i) => /^\d{1,2}:\d{2}$/.test(p)
-        ? <Text key={i} onPress={() => onSeek(p)} accessibilityRole="button" style={{ color: c.accent, fontFamily: font.bold, fontVariant: ["tabular-nums"] }}>{p}</Text>
+        ? <Text key={i} onPress={() => onSeek(p)} accessibilityRole="button" style={{ color: c.label, textDecorationLine: "underline", fontFamily: font.bold, fontVariant: ["tabular-nums"] }}>{p}</Text>
         : <Text key={i}>{i > 0 ? `\u200F\u2060${p}` : p}</Text>)}
     </Text>
   );
@@ -35,7 +35,7 @@ export function CallDetail({ id }: { id: string }) {
   return (
     <Screen back title={call.label} subtitle={`${call.date} · ${call.duration}`}>
       <Text style={{ fontFamily: font.medium, fontSize: 16, lineHeight: 22, color: c.green, paddingHorizontal: 20, writingDirection: "rtl" }}>
-        נותחה{call.result ? <Text style={{ color: c.accent }}>{`  ·  ${call.result}`}</Text> : null}
+        נותחה{call.result ? <Text style={{ color: c.label }}>{`  ·  ${call.result}`}</Text> : null}
       </Text>
       <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 14, borderCurve: "continuous", padding: 16, gap: 12 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>

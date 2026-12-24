@@ -11,13 +11,22 @@ import { Field, Fields, Button, Buttons, Done, Note } from "@/components/form";
 import { Segmented } from "@/components/segmented";
 import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
+import { Empty } from "@/components/empty";
+import { useUser } from "@/data/user";
 import { contractClauses, contracts, contractStatusLabel, contractTemplates, quote } from "@/data/demo";
 
 export function Contracts() {
   const c = useColors();
   const router = useRouter();
+  if (!useUser().sample) {
+    return (
+      <Screen back title="חוזים והצעות מחיר">
+        <Empty sf="signature" md="draw" title="עוד אין חוזים" line="אחרי שעסק אומר כן, שולחים מכאן הסכם קצר והוא חותם בטלפון. כדאי לקרוא את הנוסח כבר עכשיו, כדי שיהיה מוכן." action="לראות את הנוסח" href="/contract/k3" lessonId="sales-4" />
+      </Screen>
+    );
+  }
   return (
-    <Screen back title="חוזים והצעות מחיר" subtitle="שולחים, הלקוח חותם בטלפון, ואת מקבלת הודעה.">
+    <Screen back title="חוזים והצעות מחיר" subtitle="שולחים, הלקוח חותם בטלפון, ומגיעה הודעה.">
       <Buttons>
         <Button flex title="חוזה חדש" sf="plus" md="add" onPress={() => router.push("/contract/k3")} />
       </Buttons>
@@ -65,9 +74,9 @@ function ClauseEditor({ initial, locked, onSaved }: { initial: string[]; locked?
           <View key={i} style={{ padding: 14, gap: 8, borderTopWidth: i ? StyleSheet.hairlineWidth : 0, borderTopColor: c.separator, backgroundColor: editing === i ? c.fill : "transparent" }}>
             {editing === i ? (
               <>
-                <Text style={{ fontFamily: font.num, color: c.accent }}>סעיף {i + 1}</Text>
+                <Text style={{ fontFamily: font.num, color: c.secondaryLabel }}>סעיף {i + 1}</Text>
                 <TextInput defaultValue={t} onChangeText={v => update(i, v)} multiline autoFocus accessibilityLabel={`סעיף ${i + 1}`}
-                  placeholder="כתבי את הסעיף. שדות משתנים בסוגריים, למשל {שם הלקוח}" placeholderTextColor={c.tertiaryLabel}
+                  placeholder="לכתוב את הסעיף. שדות משתנים בסוגריים, למשל {שם הלקוח}" placeholderTextColor={c.tertiaryLabel}
                   style={[type.callout as any, { color: c.label, minHeight: 70, textAlign: "right", textAlignVertical: "top", backgroundColor: c.cell, borderRadius: 14, padding: 10 }]} />
                 <View style={{ flexDirection: "row", gap: 16, flexWrap: "wrap" }}>
                   <Small t="סיום" onPress={() => setEditing(null)} />
@@ -101,7 +110,7 @@ export function ContractEdit({ id }: { id: string }) {
   const [done, setDone] = useState<string>();
   const [tpl, setTpl] = useState(k.supplier ? "supplier" : k.kind.includes("קמפיינים") ? "ads" : "social");
   return (
-    <Screen back title={`חוזה: ${k.client}`} subtitle={contractStatusLabel[k.status]}>
+    <Screen back example title={`חוזה: ${k.client}`} subtitle={contractStatusLabel[k.status]}>
       <Fields header="פרטים" footer="הפרטים נכנסים לנוסח במקומות שמסומנים בסוגריים.">
         <Field label="שם העסק" value={k.client === "נועה כהן" ? "סטודיו פילאטיס" : k.client === "רוני שמש" ? "מאפייה" : "חנות אופניים"} />
         <Field label="מחיר לחודש" value="3,500" ltr />
@@ -113,7 +122,7 @@ export function ContractEdit({ id }: { id: string }) {
         <Section header="בחירת נוסח" footer="בוחרים נוסח, ואז אפשר לערוך כל סעיף.">
           {contractTemplates.map(t => (
             <Row key={t.id} title={t.name} onPress={() => setTpl(t.id)}
-              accessory={tpl === t.id ? <Text style={{ fontFamily: font.medium, fontSize: 15, color: c.accent }}>נבחר</Text> : undefined} />
+              accessory={tpl === t.id ? <Text style={{ fontFamily: font.medium, fontSize: 15, color: c.secondaryLabel }}>נבחר</Text> : undefined} />
           ))}
         </Section>
       ) : null}
@@ -153,7 +162,7 @@ export function Sign() {
           <Pressable onPress={() => setSigned(true)} accessibilityRole="button" accessibilityLabel="חתימה"
             style={{ marginHorizontal: 20, height: 130, backgroundColor: c.cell, borderRadius: 14, borderWidth: 1, borderStyle: "dashed", borderColor: c.separator, alignItems: "center", justifyContent: "center" }}>
             {signed ? <Text style={{ fontFamily: font.medium, fontSize: 28, color: c.label }}>{name || "נועה כהן"}</Text>
-              : <Text style={[type.subhead as any, { color: c.tertiaryLabel }]}>חתמי כאן באצבע</Text>}
+              : <Text style={[type.subhead as any, { color: c.tertiaryLabel }]}>לחתום כאן באצבע</Text>}
           </Pressable>
           <Buttons><Button flex title="אני מאשרת וחותמת" onPress={() => signed && setSent(true)} /></Buttons>
         </>
@@ -168,12 +177,12 @@ export function Quote() {
   const [view, setView] = useState<"edit" | "client">("edit");
   const [picked, setPicked] = useState<string>();
   return (
-    <Screen back title={`הצעת מחיר: ${quote.lead}`} subtitle={`${quote.business} · בתוקף עד ${quote.validUntil}`}>
+    <Screen back example title={`הצעת מחיר: ${quote.lead}`} subtitle={`${quote.business} · בתוקף עד ${quote.validUntil}`}>
       <Segmented<"edit" | "client"> value={view} onChange={setView} options={[{ key: "edit", label: "ההצעה שלי" }, { key: "client", label: "מה הלקוח רואה" }]} />
       {quote.packages.map(p => (
         <View key={p.id} style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 14, padding: 16, gap: 10, borderWidth: picked === p.id || (view === "edit" && p.recommended) ? 1.5 : 0, borderColor: c.tint }}>
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" }}>
-            <Text style={[type.title3 as any, { color: c.label }]}>{p.name}{p.recommended ? <Text style={{ fontFamily: font.regular, fontSize: 14, color: c.accent }}>  מומלץ</Text> : null}</Text>
+            <Text style={[type.title3 as any, { color: c.label }]}>{p.name}{p.recommended ? <Text style={{ fontFamily: font.regular, fontSize: 14, color: c.secondaryLabel }}>  מומלץ</Text> : null}</Text>
             <Text style={{ fontFamily: font.numLight, fontSize: 26, color: c.label }}>₪{p.price.toLocaleString("he-IL")}</Text>
           </View>
           {p.items.map(it => <Text key={it} style={[type.callout as any, { color: c.secondaryLabel }]}>· {it}</Text>)}

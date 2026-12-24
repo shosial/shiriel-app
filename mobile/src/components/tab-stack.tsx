@@ -2,6 +2,7 @@
 // a regular title with a back button on the screens it opens. On the web the bar is hidden and
 // the screen draws the large title and a back button itself (right to left, like iOS in Hebrew).
 import { Stack } from "expo-router/stack";
+import { HelpButton } from "./help";
 import { useColors } from "@/theme/colors";
 import { font } from "@/theme/type";
 
@@ -23,6 +24,7 @@ export function TabStack({ root, title, bare }: { root: string; title: string; b
         headerBlurEffect: "systemMaterial",
         headerBackButtonDisplayMode: "minimal",
         headerShown: !web,
+        headerRight: () => <HelpButton />,
         contentStyle: { backgroundColor: c.groupedBackground },
       }}
     >

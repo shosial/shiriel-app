@@ -56,7 +56,7 @@ export function Row({ title, subtitle, value, valueColor, sf, md, iconBg, hand, 
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={[type.body as any, { color: c.label, writingDirection: "rtl" }, hand && { fontFamily: font.medium, fontSize: 17, lineHeight: 23 }]} numberOfLines={3}>{title}</Text>
         {subtitle ? <Text style={[type.subhead as any, { color: c.secondaryLabel, writingDirection: "rtl" }]} numberOfLines={2}>{subtitle}</Text> : null}
-        {note ? <Text style={{ fontFamily: font.regular, fontSize: 14, lineHeight: 20, color: c.accent, writingDirection: "rtl" }} numberOfLines={2}>{note}</Text> : null}
+        {note ? <Text style={{ fontFamily: font.regular, fontSize: 14, lineHeight: 20, color: c.label, writingDirection: "rtl" }} numberOfLines={2}>{note}</Text> : null}
       </View>
       {value ? <Text selectable style={[type.body as any, { color: valueColor ?? c.secondaryLabel, fontVariant: ["tabular-nums"], writingDirection: "rtl" }, hand && { fontFamily: font.medium, fontSize: 15 }]}>{value}</Text> : null}
       {accessory}

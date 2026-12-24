@@ -8,8 +8,8 @@ export type Look = "ink" | "warm";
 export type ViewAs = "student" | "team";
 
 type State = { look: Look; viewAs: ViewAs | null };
-// the demo user is on the team and starts by looking at the app as a student
-let state: State = { look: "ink", viewAs: "student" };
+// everyone starts as a regular student; only opening the team dashboard (/admin) turns the team switch on
+let state: State = { look: "ink", viewAs: null };
 const subs = new Set<() => void>();
 
 function set(patch: Partial<State>) {
@@ -26,7 +26,7 @@ export function useLook(): Look {
 }
 export function setLook(look: Look) { set({ look }); }
 
-// null: a regular student (no team switch). The demo user is a team member, so the switch shows.
+// null: a regular student (no team switch). The real app will ask the server who is on the team.
 export function useViewAs(): ViewAs | null {
   return useSyncExternalStore(subscribe, () => state.viewAs, () => state.viewAs);
 }
