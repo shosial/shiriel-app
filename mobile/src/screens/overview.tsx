@@ -188,7 +188,7 @@ function Moving() {
       <Text style={[type.footnote as any, { color: c.secondaryLabel, fontFamily: font.bold }]}>המדד שזז</Text>
       <View style={{ flexDirection: "row", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
         <Text style={{ fontFamily: font.display, fontSize: 36, lineHeight: 42, color: c.label }}>{paid ? shekel(now) : outOf(j.stepsDone, j.stepsTotal)}</Text>
-        <Text style={[type.callout as any, { color: c.secondaryLabel }]}>{paid ? "הכנסה החודש" : j.inCore ? "צעדים עד הלקוח הראשון" : "צעדים במסלול"}</Text>
+        <Text style={[type.callout as any, { color: c.secondaryLabel }]}>{paid ? "הכנסה החודש" : j.inCore ? "צעדים במסלול הליבה" : "צעדים במסלול"}</Text>
       </View>
       {part || !paid ? (
         <View style={{ height: 8, borderRadius: 4, backgroundColor: c.fill, flexDirection: "row" }}>

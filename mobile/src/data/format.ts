@@ -11,6 +11,8 @@ export const streakText = (n: number) => `${daysText(n)}${NB}ברצף`;
 export const lessonsText = (n: number) => count(n, `שיעור${NB}אחד`, `שני${NB}שיעורים`, "שיעורים");
 export const clientsText = (n: number) => count(n, `לקוח${NB}אחד`, `שני${NB}לקוחות`, "לקוחות");
 export const callsText = (n: number) => count(n, `שיחה${NB}אחת`, `שתי${NB}שיחות`, "שיחות");
+export const questionsText = (n: number) => count(n, `שאלה${NB}אחת`, `שתי${NB}שאלות`, "שאלות");
+export const meetingsText = (n: number) => count(n, `מפגש${NB}אחד`, `שני${NB}מפגשים`, "מפגשים");
 export const stepsText = (n: number) => count(n, `צעד${NB}אחד`, `שני${NB}צעדים`, "צעדים");
 export const minutesText = (n: number) => `${n}${NB}דק׳`;
 export const perDayText = (minutes: number) => (minutes < 60 ? `${minutes}${NB}דקות` : hoursText(minutes / 60));

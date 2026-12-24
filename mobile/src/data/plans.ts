@@ -1,36 +1,35 @@
-// Packages (structure from Shiriel, 14.12.2026). NAMES AND PRICES ARE PLACEHOLDERS, not final.
-// - base: the app alone. ALL content is open: the full journey, every course (paid campaigns and social
-//   included), the library, the business tools and the AI assistant/agents. No human or community parts.
-// - advanced: everything in base, plus the WhatsApp community, weekly lives and answers from a human mentor
-//   (the mentor answers from the app, with a notification).
-// - personal: 1:1 coaching with Shiriel. Can start on day one (learning in the app + one-on-one sessions),
-//   or be added later along the way. Not only for people who already reached ₪10,000.
+// Packages and prices (Shiriel's brief, 24.12.2026; docs/packages.md). There is no free package: before joining, only the short
+// diagnosis and the free guides are free.
+// - base: the app alone. ALL content is open: the full journey, every course, the library, the business tools and Si's agents.
+// - advanced ("מלווה", the recommended one): base, plus the WhatsApp community, weekly lives and a human mentor.
+// - personal ("VIP ליווי אישי"): 1:1 coaching with Shiriel, limited places, sold outside the app.
 // Content (stages, courses, library) stays `plan: "base"`. Only the human/community FEATURES below are locked.
 // The app only shows the lock; the real check must also run on the server (a later step): the server decides.
 export type PlanId = "base" | "advanced" | "personal";
 
 export type Plan = {
   id: PlanId; name: string; line: string;
-  // the real monthly price in shekels and how one pays; undefined until Shiriel sets them, and never invented
-  price?: number; billing?: string;
+  // shekels a month: the founders' price, for how many months, and the regular price that comes after it
+  price: number; founders: number; foundersMonths: number; recommended?: boolean; note?: string;
   includes: string[]; without?: string[]; when: string;
 };
 
 export const plans: Plan[] = [
   {
-    id: "base", name: "בסיס", line: "האפליקציה, עם כל התוכן",
+    id: "base", name: "בסיס", line: "האפליקציה, עם כל התוכן", price: 197, founders: 127, foundersMonths: 12,
+    note: "לקוח אחד שמשלם 2,000 עד 3,000 ₪ בחודש מכסה שנה שלמה במחיר המייסדים. זה חשבון, לא הבטחה.",
     includes: [
       "כל המסלול: עשרה שלבים, ונכס לתיק העבודות מכל שלב",
       "כל הקורסים, גם קמפיינים ממומנים וגם סושיאל",
       "שיעורים בסרטון ובשמע, חידונים ותרגילי החלטה",
       "לידים, שיחות, תוכן וכלים לניהול לקוחות",
-      "העוזר והסוכנים של Si, מתוך החומרים של שיריאל",
+      "העוזר והסוכנים של Si, עד המכסה החודשית",
     ],
     without: ["קהילה בוואטסאפ", "לייבים שבועיים", "מענה ממנטור אנושי"],
     when: "מתחילים כאן, ואפשר לשדרג בכל שלב",
   },
   {
-    id: "advanced", name: "מתקדם", line: "הכול בבסיס, ועוד אנשים לצידך",
+    id: "advanced", name: "מלווה", line: "הכול בבסיס, ועוד אנשים לצידך", price: 497, founders: 327, foundersMonths: 12, recommended: true,
     includes: [
       "הכול מהבסיס",
       "הקהילה בוואטסאפ",
@@ -40,19 +39,33 @@ export const plans: Plan[] = [
     when: "אפשר לעבור אליו בכל רגע, גם מהיום הראשון",
   },
   {
-    id: "personal", name: "ליווי אישי", line: "מתחילים יחד, אחד על אחד",
+    id: "personal", name: "VIP ליווי אישי", line: "אחד על אחד עם שיריאל", price: 2997, founders: 1997, foundersMonths: 6,
+    note: "מספר המקומות מוגבל. ההצטרפות מחוץ לאפליקציה, אחרי שיחת היכרות.",
     includes: [
-      "הכול מהמתקדם",
+      "הכול מחבילת מלווה",
       "מפגשים אישיים אחד על אחד עם שיריאל",
-      "בונים יחד את הדרך שלך, מההתחלה ועד הסוף",
+      "בונים יחד את העסק שלך, צעד אחרי צעד",
       "האפליקציה מלווה בין המפגשים",
     ],
     when: "אפשר להתחיל בו מההתחלה, או להצטרף בהמשך הדרך",
   },
 ];
 
+// free, before joining: a taste. Paid: the daily work itself
+export const free = [
+  { title: "אבחון קצר", line: "ארבע שאלות, ובסוף: מאיפה מתחילים ומה הצעד הראשון" },
+  { title: "המדריכים החינמיים", line: "כל מדריך פותר דבר אחד קטן" },
+];
+export const paid = "במנוי נמצא כל השאר: המסלול המלא, משימה לכל יום, מעקב, כלים וסוכנים. בחבילת מלווה יש גם קהילה ומנטור.";
+export const foundersTerms = [
+  { title: "למי", line: "למצטרפים הראשונים. מספר המקומות והתאריך יפורסמו בפתיחה" },
+  { title: "מה קורה כשזה נגמר", line: "עוברים למחיר הרגיל שכתוב בכל חבילה" },
+  { title: "בלי הפתעות", line: "חודש לפני שהמחיר עולה מגיעה תזכורת" },
+];
+export const foundersTotal = (p: Plan) => p.founders * p.foundersMonths;
+
 // what the price covers and what one pays for elsewhere, the same in every package
-export const covered = ["כל השיעורים, התרגילים והתבניות", "העוזר והסוכנים של Si, בלי לפתוח מנוי לשום כלי AI", "כל מה שיתווסף למסלול בהמשך"];
+export const covered = ["כל השיעורים, התרגילים והתבניות", "העוזר והסוכנים של Si, עד המכסה החודשית, בלי מנוי לכלי AI אחר", "כל מה שיתווסף למסלול בהמשך"];
 export const notCovered = ["תקציב הפרסום של הלקוח. הוא משלם אותו ישר לפלטפורמה", "כלים שבוחרים להוסיף, למשל תוכנת עריכה בתשלום", "הוצאות של העסק שלך, כמו רואה חשבון"];
 // real results and words of students, only with their permission. Empty = the section is not shown.
 export const proofs: { text: string; who: string }[] = [];
@@ -60,7 +73,7 @@ export const proofs: { text: string; who: string }[] = [];
 // The parts that differ between packages. Content is never on this list.
 export type Feature = "community" | "lives" | "mentor" | "oneOnOne";
 export const features: Record<Feature, { title: string; line: string; plan: PlanId }> = {
-  community: { title: "הקהילה בוואטסאפ", line: "שאלות, הצלחות ועזרה הדדית", plan: "advanced" },
+  community: { title: "הקהילה בוואטסאפ", line: "שאלות, עדכונים ועזרה הדדית", plan: "advanced" },
   lives: { title: "לייבים שבועיים", line: "לייב עם שיריאל כל שבוע", plan: "advanced" },
   mentor: { title: "שאלה למנטור", line: "מנטור אמיתי עונה, ומקבלים התראה", plan: "advanced" },
   oneOnOne: { title: "מפגש אחד על אחד", line: "פגישה אישית עם שיריאל", plan: "personal" },

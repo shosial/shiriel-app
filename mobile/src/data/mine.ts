@@ -149,7 +149,7 @@ export function useFocus() {
 
 // what was reached and not celebrated yet: a stage first, then a milestone. ids: everything one celebration covers
 export type Reached = { ids: string[]; mark: string; eyebrow: string; title: string; line: string };
-const sameSeal: Record<string, string> = { j8: "m3", j9: "m6", j10: "m9" };
+const sameSeal: Record<string, string> = { j8: "m3", j9: "m6" };
 export function useReached(): Reached | undefined {
   const { celebrated } = store.useStore();
   const { stages, milestones } = useJourney();
@@ -221,7 +221,7 @@ export function useJourney() {
     const best = Math.max(...money.months.map(x => x.total));
     return ({
       m1: step("j5-לפנות לעסק אחד מהרשימה, עם מה שכבר בנית") || step("j8-לשלוח 5 הודעות ראשונות"), m2: step("j8-לקיים שיחת היכרות אחת"), m3: step("j8-m"), m4: reached(best >= 1000), m5: reached(streak.days >= 7),
-      m6: step("j9-m"), m7: reached(streak.days >= 30), m8: reached(best >= 5000), m9: step("j10-m") || reached(best >= 10000),
+      m6: step("j9-m"), m7: reached(streak.days >= 30), m8: reached(best >= 5000), m9: reached(best >= 10000),
     } as Record<string, string | undefined>)[mId] || undefined;
   };
   // the sample's hints are about the sample student ("one more client"); a new user gets neutral ones

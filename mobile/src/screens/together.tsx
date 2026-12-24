@@ -64,7 +64,7 @@ export function Together() {
       </Section>
       {!inside ? (
         <>
-          <Note>{`הקהילה, הלייבים והמנטור נמצאים בחבילת ${need}. כל השיעורים והכלים פתוחים כבר עכשיו, בכל חבילה.`}</Note>
+          <Note>{`הקהילה, הלייבים והמנטור נמצאים בחבילת ${need}. כל השיעורים והכלים פתוחים בכל חבילה.`}</Note>
           <Buttons><Button flex title={`מה כלול בחבילת ${need}`} onPress={() => router.push("/plans")} /></Buttons>
         </>
       ) : null}

@@ -10,11 +10,13 @@ import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
 import { Press } from "@/components/press";
 import { sampleQA } from "@/data/demo";
-import { features, has } from "@/data/plans";
+import { features, has, planName } from "@/data/plans";
 import { LockChip } from "@/components/journey";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Section, Row } from "@/components/grouped-list";
 import { siAgents } from "@/data/si-agents";
+import { AskWell, UsageMeter } from "@/components/usage";
+import { usage, useUsage } from "@/data/usage";
 
 function Bubble({ mine, text, source }: { mine?: boolean; text: string; source?: string }) {
   const c = useColors();
@@ -46,21 +48,25 @@ export function Ask() {
   const router = useRouter();
   // opened from "עזרה" on another screen: the name of that screen
   const { from } = useLocalSearchParams<{ from?: string }>();
+  const { over, guided } = useUsage();
+  const [how, setHow] = useState(false);
   const ask = (text: string) => {
+    if (over) return;
+    usage.count();
     const known = text === sampleQA.q || text === starters[0];
     setMsgs(m => [...m, { mine: true, text }, known
       ? { mine: false, text: sampleQA.a, source: sampleQA.source }
       : { mine: false, text: has("mentor")
         ? "על זה עוד אין לי חומר מהקורס, אז אני לא רוצה לנחש. העברתי את השאלה למנטור, והתשובה תגיע לכאן עם התראה (ראשון עד חמישי, 9:00 עד 19:00)."
-        : "על זה עוד אין לי חומר מהקורס, אז אני לא רוצה לנחש. אפשר לחפש ב״ללמוד״, ובחבילה המתקדמת אפשר לשאול גם מנטור אנושי." }]);
+        : `על זה עוד אין לי חומר מהקורס, אז אני לא רוצה לנחש. אפשר לחפש ב״ללמוד״, ובחבילת ${planName(features.mentor.plan)} אפשר לשאול גם מנטור אנושי.` }]);
   };
-  const send = () => { if (draft.trim()) { ask(draft.trim()); setDraft(""); } };
+  const send = () => { if (draft.trim() && !over) { ask(draft.trim()); setDraft(""); } };
   return (
     <Screen tab title="לשאול" subtitle={from ? `השאלה היא על המסך ״${from}״` : "העוזר של Si עונה רק מהחומרים של שיריאל, ומראה מאיפה."}>
       <View style={{ backgroundColor: c.hero, marginHorizontal: 20, borderRadius: 20, borderCurve: "continuous", padding: 20, gap: 12 }}>
         <Text style={[type.footnote as any, { color: c.heroSub, fontFamily: font.bold }]}>העוזר של Si</Text>
         <Text style={{ fontFamily: font.display, fontSize: 24, lineHeight: 30, color: c.onHero }}>גם בוואטסאפ, בכל שעה</Text>
-        <Text style={[type.subhead as any, { color: c.heroSub }]}>מזכיר את הצעד הבא ועונה על שאלות מתוך החומרים. בכל החבילות.</Text>
+        <Text style={[type.subhead as any, { color: c.heroSub }]}>מזכיר את הצעד הבא ועונה על שאלות מתוך החומרים. בכל החבילות, עד המכסה החודשית.</Text>
         <Press label="לפתוח בוואטסאפ" onPress={() => setWa(true)} style={{ alignSelf: "flex-start", marginTop: 4 }}>
           <View style={{ backgroundColor: c.onHero, borderRadius: 12, paddingVertical: 12, paddingHorizontal: 22, flexDirection: "row", alignItems: "center", gap: 8 }}>
             <Icon sf="message" md="chat" size={17} color={c.hero} />
@@ -68,6 +74,7 @@ export function Ask() {
           </View>
         </Press>
       </View>
+      {guided ? null : <AskWell first />}
       {!msgs.length ? (
         <View style={{ paddingHorizontal: 20, gap: 10 }}>
           <Text style={[type.section as any, { color: c.label }]}>אפשר להתחיל מכאן</Text>
@@ -95,7 +102,14 @@ export function Ask() {
           <Icon sf="arrow.up" md="arrow_upward" size={18} color={c.onTint} weight="bold" />
         </Pressable>
       </View>
-      <Section header="סוכני Si" footer="העוזר והסוכנים כלולים בכל חבילה. לא צריך חשבון או מנוי בכלי אחר.">
+      <UsageMeter />
+      {guided ? (
+        <Press label="איך לשאול טוב" onPress={() => setHow(!how)} style={{ alignSelf: "flex-start", paddingHorizontal: 20 }}>
+          <Text style={[type.callout as any, { color: c.label, textDecorationLine: "underline", paddingVertical: 4 }]}>{how ? "לסגור את ההסבר" : "איך לשאול טוב, ולצרוך פחות"}</Text>
+        </Press>
+      ) : null}
+      {guided && how ? <AskWell /> : null}
+      <Section header="סוכני Si" footer="העוזר והסוכנים כלולים בכל חבילה, עד המכסה החודשית. לא צריך חשבון או מנוי בכלי אחר.">
         {siAgents.map(t => <Row key={t.id} title={t.title} subtitle={t.line} href={`/tool/${t.id}`} />)}
       </Section>
       <Section header="אנשים">

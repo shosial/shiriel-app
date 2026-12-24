@@ -130,7 +130,7 @@ function QuizFirst({ lesson, onStart }: { lesson: Lesson; onStart: () => void })
   const c = useColors();
   return (
     <View style={{ marginHorizontal: 20, gap: 14, backgroundColor: c.cell, borderRadius: 18, borderCurve: "continuous", borderWidth: 1, borderColor: c.separator, padding: 20 }}>
-      <Text style={[type.title3 as any, { color: c.label, writingDirection: "rtl" }]}>כבר יודעים את זה?</Text>
+      <Text style={[type.title3 as any, { color: c.label, writingDirection: "rtl" }]}>כבר מוכר לך?</Text>
       <Text style={[type.callout as any, { color: c.secondaryLabel, writingDirection: "rtl", lineHeight: 24 }]}>
         {`${lesson.quiz.length} שאלות קצרות. אם לפחות ${Math.ceil(lesson.quiz.length * PASS)} נכונות מהפעם הראשונה, השיעור מסומן כהושלם וממשיכים הלאה.`}
       </Text>

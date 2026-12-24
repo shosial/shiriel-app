@@ -28,8 +28,8 @@ export const stuckOptions: { key: Stuck; label: string; first: First; later?: Fi
 ];
 export const minuteOptions = [15, 30, 60, 120];
 export const goalExamples = [
-  "₪10,000 בחודש מניהול סושיאל",
-  "3 לקוחות קבועים עד הקיץ",
+  "₪10,000 בחודש מהעסק שלי",
+  "3 לקוחות קבועים",
   "לעזוב את העבודה ולעבוד מהבית",
 ];
 

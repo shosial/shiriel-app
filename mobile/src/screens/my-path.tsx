@@ -10,7 +10,7 @@ import { OwnBusiness } from "@/components/own-business";
 import { Icon } from "@/components/icon";
 import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
-import { perDayText, outOf, weeksText } from "@/data/format";
+import { meetingsText, perDayText, outOf, weeksText } from "@/data/format";
 import { startLabel, usePath, weeksAt } from "@/data/path";
 import { useJourney } from "@/data/mine";
 import { meetings } from "@/data/program";
@@ -27,7 +27,7 @@ function Goal() {
     <View style={{ marginHorizontal: 20, gap: 14, backgroundColor: c.cell, borderRadius: 18, borderCurve: "continuous", borderWidth: 1, borderColor: c.separator, padding: 18 }}>
       <Text style={[type.footnote as any, { color: c.secondaryLabel, fontFamily: font.bold }]}>היעד שלך, במילים שלך</Text>
       <Text style={{ fontFamily: font.display, fontSize: 24, lineHeight: 32, color: c.label, writingDirection: "rtl" }}>״{a.goal}״</Text>
-      <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{`${startLabel(a.start)} · ${perDayText(a.minutes)} ביום · בערך ${weeksText(weeksAt(a))}`}</Text>
+      <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{`${startLabel(a.start)} · ${perDayText(a.minutes)} ביום · זמן הלימוד: בערך ${weeksText(weeksAt(a))}`}</Text>
       <Press role="link" label="לערוך את מה שכתבתי" onPress={() => router.push("/path-setup")} style={{ alignSelf: "flex-start" }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
           <Icon sf="pencil" md="edit" size={15} color={c.label} />
@@ -35,7 +35,7 @@ function Goal() {
         </View>
       </Press>
       <View style={{ gap: 6 }}>
-        <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>{`${outOf(doneSteps, stepsTotal)} צעדים${inCore ? " עד הלקוח הראשון" : ""}`}</Text>
+        <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>{`${outOf(doneSteps, stepsTotal)} צעדים${inCore ? " במסלול הליבה" : ""}`}</Text>
         <Progress value={doneSteps / stepsTotal} color={c.accent} />
       </View>
     </View>
@@ -50,7 +50,7 @@ export function MyPath() {
     <Screen tab title="המסלול שלי">
       <Goal />
       <View style={{ gap: 16 }}>
-        <Text accessibilityRole="header" style={[type.section as any, { color: c.label, paddingHorizontal: 20 }]}>התחנות בדרך</Text>
+        <Text accessibilityRole="header" style={[type.section as any, { color: c.label, paddingHorizontal: 20 }]}>מסלול הליבה, תחנה אחרי תחנה</Text>
         <View style={{ paddingHorizontal: 20, paddingBottom: 6 }}><OwnBusiness /></View>
         <JourneyPath />
       </View>
@@ -61,7 +61,7 @@ export function MyPath() {
       </Section>
       <Streak />
       <Section header="תכנית הליווי">
-        <Row title={`${meetings.length} המפגשים`} subtitle="ולכל מפגש, השיעורים שלו" href="/program" />
+        <Row title={meetingsText(meetings.length)} subtitle="ולכל מפגש, השיעורים שלו" href="/program" />
         <Row title="אתגר סטורי של שבוע" subtitle="משימה אחת קטנה כל יום" href="/story-challenge" />
       </Section>
     </Screen>

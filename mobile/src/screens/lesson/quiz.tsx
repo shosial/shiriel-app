@@ -113,9 +113,9 @@ export function Quiz({ lesson, skip: before }: { lesson: Lesson; skip?: boolean 
       <Animated.View entering={FadeInDown.duration(380)} style={{ gap: 22 }}>
         <View style={{ paddingHorizontal: 20, gap: 6 }}>
           <Text style={{ fontFamily: font.numLight, fontSize: 44, lineHeight: 50, color: c.label }}>{outOf(score, n)}</Text>
-          <Text style={[type.title2 as any, { color: c.label }]}>{skip && passed ? "כבר יודעים את זה. השיעור סומן כהושלם" : score === n ? "הכול נכון מהפעם הראשונה!" : skip ? "כאן השיעור יכול לעזור" : "סיימתם את החידון!"}</Text>
+          <Text style={[type.title2 as any, { color: c.label }]}>{skip && passed ? "זה כבר מוכר לך. השיעור סומן כהושלם" : score === n ? "הכול נכון מהפעם הראשונה!" : skip ? "כאן השיעור יכול לעזור" : "סיימת את החידון!"}</Text>
           <Text style={[type.callout as any, { color: c.secondaryLabel }]}>
-            {missed.size ? `${missed.size === 1 ? "שאלה אחת הייתה צריכה" : `${missed.size} שאלות היו צריכות`} עוד ניסיון, ובסוף עניתם נכון על כולן. ככה לומדים.` : "השיעור הזה אצלכם ביד."}
+            {missed.size ? `${missed.size === 1 ? "שאלה אחת הייתה צריכה" : `${missed.size} שאלות היו צריכות`} עוד ניסיון, ובסוף ענית נכון על כולן. ככה לומדים.` : "השיעור הזה אצלך ביד."}
           </Text>
         </View>
         {skip && !passed ? <Buttons><Button flex title="לצפות בשיעור" onPress={() => { player.setForm("video"); player.play(); }} /></Buttons> : <><Streak extra={1} /><TaskCard lesson={lesson} /></>}

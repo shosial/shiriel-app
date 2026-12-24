@@ -36,9 +36,9 @@ function Choice({ text, line, on, onPress }: { text: string; line?: string; on: 
 
 const questions = [
   { title: "איפה העסק שלך היום?", line: "גם אם יש רק רצון, זו נקודת התחלה." },
-  { title: "מה הכי תקוע בו עכשיו?", line: "עם זה נתחיל." },
+  { title: "מה הכי תקוע אצלך עכשיו?", line: "עם זה נתחיל." },
   { title: "כמה זמן ביום יש לך לבנות אותו?", line: "גם מעט זמן מספיק. אפשר לשנות בכל רגע." },
-  { title: "לאן העסק שלך צריך להגיע?", line: "במילים שלך: כמה, עד מתי, ומה זה ישנה." },
+  { title: "לאן העסק שלך צריך להגיע?", line: "היעד שלך, במילים שלך. ממנו נבנה המסלול, והוא לא הבטחה." },
 ];
 
 // the ten stages appear one by one, and it all ends in one thing: today's first task (24.12.2026)
@@ -52,7 +52,7 @@ function Built({ a, name, onDone, edit }: { a: PathAnswers; name: string; onDone
     <View style={{ gap: 22 }}>
       <Animated.View entering={FadeIn.duration(300)} style={{ gap: 6 }}>
         <Text accessibilityRole="header" style={[type.largeTitle as any, { color: c.label }]}>{name ? `${name}, ככה בונים את העסק שלך` : "ככה בונים את העסק שלך"}</Text>
-        <Text style={[type.body as any, { color: c.secondaryLabel, lineHeight: 26 }]}>{`״${a.goal}״. ${perDayText(a.minutes)} ביום, בערך ${weeksText(weeksAt(a))}.`}</Text>
+        <Text style={[type.body as any, { color: c.secondaryLabel, lineHeight: 26 }]}>{`היעד שכתבת: ״${a.goal}״. ב-${perDayText(a.minutes)} ביום, הלימוד והמשימות לוקחים בערך ${weeksText(weeksAt(a))}.`}</Text>
       </Animated.View>
       <Animated.View entering={FadeInDown.delay(1700).duration(420)} style={{ ...heroFill(c), borderRadius: 22, borderCurve: "continuous", padding: 22, gap: 16 }}>
         <View style={{ gap: 6 }}>
@@ -149,7 +149,7 @@ export function Onboarding({ edit }: { edit?: boolean }) {
               : (
                 <>
                   <TextInput value={a.goal} onChangeText={goal => setA({ ...a, goal })} multiline accessibilityLabel="היעד שלי" maxLength={200}
-                    placeholder="למשל: ₪10,000 בחודש, ולעזוב את העבודה עד הקיץ" placeholderTextColor={c.tertiaryLabel} style={[input, { minHeight: 120, textAlignVertical: "top" }]} />
+                    placeholder="למשל: שלושה לקוחות קבועים, ולעבוד מהבית" placeholderTextColor={c.tertiaryLabel} style={[input, { minHeight: 120, textAlignVertical: "top" }]} />
                   <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>אפשר להתחיל מאחד מאלה:</Text>
                   {goalExamples.map(g => (
                     <Press key={g} label={g} onPress={() => setA({ ...a, goal: g })}>

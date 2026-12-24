@@ -1,5 +1,5 @@
 // "ללמוד": every lesson in the order of the ten stages, and the guides. On top, the one lesson to go on with. A stage opens to
-// its lessons; "במסלול" marks the ones on the core path, the others are for going deeper. Search looks through everything.
+// its core lessons ("במסלול"); the others are folded under them, for going deeper. Search looks through everything.
 import { useState } from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 import { Image } from "expo-image";
@@ -20,7 +20,7 @@ import { lessonsText, minutesText, outOf } from "@/data/format";
 import { audioLessons, findLesson, fmt, isRead } from "@/data/lessons";
 import { useItems } from "@/data/library";
 import { useJourney, useLessonsDone } from "@/data/mine";
-import { stageLessons, stageOf, training, type TrainingStage } from "@/data/training";
+import { isLesson, stageLessons, stageOf, training, type TrainingStage } from "@/data/training";
 import { stageCovers } from "@/data/stage-covers";
 import { player, position, total, usePlayer } from "./lesson/player";
 
@@ -46,7 +46,7 @@ function ContinueCard() {
       <Text style={[type.footnote as any, { color: c.heroSub, fontFamily: font.bold }]}>{started ? "ממשיכים מכאן" : "השיעור הבא שלך"}</Text>
       <View style={{ gap: 4 }}>
         <Text style={{ fontFamily: font.display, fontSize: 26, lineHeight: 32, color: c.onHero, writingDirection: "rtl" }}>{l.title}</Text>
-        <Text style={[type.subhead as any, { color: c.heroSub }]}>{stage ? `שלב ${stage.number}, ${stage.title}` : l.course}{at ? ` · עצרתם ב-${fmt(at)}` : ` · ${minutesText(Math.max(1, Math.round(total(l, "video") / 60)))}`}</Text>
+        <Text style={[type.subhead as any, { color: c.heroSub }]}>{stage ? `שלב ${stage.number}, ${stage.title}` : l.course}{at ? ` · עצרת ב-${fmt(at)}` : ` · ${minutesText(Math.max(1, Math.round(total(l, "video") / 60)))}`}</Text>
       </View>
       {at ? <Progress value={at / total(l, "video")} color={c.heroAccent} track={c.heroSub} /> : null}
       <View style={{ flexDirection: "row", borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.heroSub }}>
@@ -84,7 +84,9 @@ function LessonRow({ id, core, done, first }: { id: string; core?: boolean; done
 function StageCard({ stage, number, here, done }: { stage: TrainingStage; number: number; here: boolean; done: string[] }) {
   const c = useColors();
   const [open, setOpen] = useState(here);
-  const ids = stageLessons(stage);
+  const [more, setMore] = useState(false);
+  const ids = stage.core.filter(isLesson);
+  const extra = stage.more;
   const finished = ids.filter(id => done.includes(id)).length;
   return (
     <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 20, borderCurve: "continuous", borderWidth: 1, borderColor: c.separator, ...lift(c) }}>
@@ -94,14 +96,23 @@ function StageCard({ stage, number, here, done }: { stage: TrainingStage; number
           <View style={{ flex: 1, gap: 2 }}>
             <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{`שלב ${number}`}{here ? " · כאן עכשיו" : ""}</Text>
             <Text style={[type.title3 as any, { color: c.label, writingDirection: "rtl" }]}>{stage.title}</Text>
-            <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{finished ? `${outOf(finished, ids.length)} שיעורים` : lessonsText(ids.length)}</Text>
+            <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{finished ? `${outOf(finished, ids.length)} שיעורי ליבה` : lessonsText(ids.length)}</Text>
           </View>
           <Icon sf={open ? "chevron.up" : "chevron.down"} md={open ? "expand_less" : "expand_more"} size={22} color={c.secondaryLabel} />
         </View>
       </Press>
       {open ? (
         <Animated.View entering={FadeIn.duration(220)} style={{ paddingHorizontal: 16, paddingBottom: 6 }}>
-          {ids.map((id, i) => <LessonRow key={id} id={id} core={stage.core.includes(id)} done={done.includes(id)} first={!i} />)}
+          {ids.map((id, i) => <LessonRow key={id} id={id} core done={done.includes(id)} first={!i} />)}
+          {extra.length ? (
+            <Press onPress={() => setMore(!more)} label={more ? "לסגור את שיעורי ההעמקה" : `להעמקה: ${lessonsText(extra.length)}`}>
+              <View style={{ flexDirection: "row", alignItems: "center", minHeight: 52, borderTopWidth: ids.length ? StyleSheet.hairlineWidth : 0, borderTopColor: c.separator }}>
+                <Text style={[type.callout as any, { flex: 1, color: c.secondaryLabel }]}>{`להעמקה, לא חובה: ${lessonsText(extra.length)}`}</Text>
+                <Icon sf={more ? "chevron.up" : "chevron.down"} md={more ? "expand_less" : "expand_more"} size={20} color={c.secondaryLabel} />
+              </View>
+            </Press>
+          ) : null}
+          {more ? extra.map(id => <LessonRow key={id} id={id} done={done.includes(id)} />) : null}
         </Animated.View>
       ) : null}
     </View>
@@ -130,7 +141,7 @@ export function Learn() {
     <Screen tab title="ללמוד">
       <View style={{ marginHorizontal: 20, minHeight: 50, flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: c.cell, borderRadius: 14, borderWidth: 1, borderColor: c.separator, paddingHorizontal: 14 }}>
         <Icon sf="magnifyingglass" md="search" size={20} color={c.secondaryLabel} />
-        <TextInput value={q} onChangeText={setQ} placeholder="מה רוצים ללמוד?" placeholderTextColor={c.secondaryLabel} accessibilityLabel="חיפוש שיעור או מדריך"
+        <TextInput value={q} onChangeText={setQ} placeholder="מה ללמוד היום?" placeholderTextColor={c.secondaryLabel} accessibilityLabel="חיפוש שיעור או מדריך"
           style={{ flex: 1, minWidth: 0, fontSize: 17, fontFamily: font.regular, color: c.label, textAlign: "right", writingDirection: "rtl", paddingVertical: 12 }} />
       </View>
       {word ? (
@@ -143,7 +154,7 @@ export function Learn() {
       ) : (
         <>
           <ContinueCard />
-          <Segmented<Show> value={show} onChange={setShow} options={[{ key: "stages", label: "לפי הדרך" }, { key: "guides", label: "מדריכים" }, { key: "saved", label: "שמורים" }]} />
+          <Segmented<Show> value={show} onChange={setShow} options={[{ key: "stages", label: "מסלול הליבה" }, { key: "guides", label: "מדריכים" }, { key: "saved", label: "שמורים" }]} />
           {show === "stages" ? (
             <View style={{ gap: 14 }}>
               {training.map((s, i) => <StageCard key={s.id} stage={s} number={i + 1} here={i === current} done={done} />)}

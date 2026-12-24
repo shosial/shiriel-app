@@ -8,8 +8,8 @@ import { courseLessons } from "@/content";
 export type Meeting = { number: number; title: string; goal: string; format: string; note?: string; lessonIds: string[]; extra?: { title: string; subtitle: string; href: "/story-challenge" } };
 
 export const meetings: Meeting[] = [
-  { number: 1, title: "אפיון העסק שלכם", format: "מפגש",
-    goal: "להבין את החוזקות והחולשות שלכם, להתאים את העסק אליכם, ולבנות מפת דרך ראשונה של צעדים.",
+  { number: 1, title: "אפיון העסק שלך", format: "מפגש",
+    goal: "להבין את החוזקות והחולשות שלך, להתאים את העסק אליך, ולבנות מפת דרך ראשונה של צעדים.",
     lessonIds: ["strategy-6", "claude-tools-1", "strategy-1", "strategy-3"] },
   { number: 2, title: "אפיון עסק ומחקר מתחרים עם AI", format: "מפגש",
     goal: "לדעת איך עושים אפיון לעסק של לקוח, ואיך עושים מחקר מתחרים בעזרת AI.",
@@ -32,7 +32,7 @@ export const meetings: Meeting[] = [
     lessonIds: ["organic-5", "paid-6", "organic-4", "organic-3"],
     extra: { title: "אתגר סטורי של שבוע", subtitle: "שבעה ימים, משימה אחת כל יום, ובסוף בודקים מה עבד", href: "/story-challenge" } },
   { number: 8, title: "מכירות, חוזים ותמחור", format: "מפגש",
-    goal: "לנהל שיחת מכירה, לסגור עם הסכם מסודר, ולקבוע את המחיר שלכם.",
+    goal: "לנהל שיחת מכירה, לסגור עם הסכם מסודר, ולקבוע את המחיר שלך.",
     lessonIds: ["sales-1", "sales-3", "sales-4", "packages-3", "management-1"] },
 ];
 
