@@ -11,7 +11,7 @@ import { execFileSync } from "node:child_process";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const src = path.join(root, "media-src");
-const { voice, batches } = JSON.parse(fs.readFileSync(path.join(src, "voice-batches.json"), "utf8"));
+const { voice, batches, retakes = [] } = JSON.parse(fs.readFileSync(path.join(src, "voice-batches.json"), "utf8"));
 const only = new Set(process.argv.slice(2));
 
 for (const [n, batch] of batches.entries()) {
@@ -37,6 +37,13 @@ for (const [n, batch] of batches.entries()) {
         lines.push({ file: `line${i}.mp3`, duration: Math.round(duration * 1000) / 1000 });
       }
       at += duration;
+    }
+    // a line that was recorded again on its own replaces the one from the batch
+    for (const r of lines.length ? retakes.filter(r => r.id === id) : []) {
+      const res = await fetch(r.url);
+      if (!res.ok) throw new Error(`retake ${id} line ${r.line}: HTTP ${res.status}`);
+      fs.writeFileSync(path.join(dir, `line${r.line}.mp3`), Buffer.from(await res.arrayBuffer()));
+      lines[r.line].duration = Math.round(r.duration * 1000) / 1000;
     }
     if (lines.length) {
       fs.writeFileSync(path.join(dir, "voice.json"), JSON.stringify({ voice, lines }, null, 2) + "\n");
