@@ -748,5 +748,13 @@
     5.955918
    ]
   }
+ ],
+ "retakes": [
+  {
+   "id": "claude-tools-1",
+   "line": 1,
+   "url": "https://assets.vidiq.com/voiceovers/037d1d4e-7de6-46aa-b468-0d0c644376bf/a6284c5d-2eea-4253-bf46-ffd7968140ff.mp3",
+   "duration": 41.325714
+  }
  ]
 }

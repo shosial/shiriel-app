@@ -88,3 +88,9 @@ strategy-6/7, content-writing-4, filming-1/2, editing-3, paid-4..10, organic-4..
 claude-tools-1..4: voice batches 7-9 (168 + 154 + 168 = 490 credits), all produced. None is visual-only.
 80 lessons in all, about 215 MB in `mobile/assets/lessons` (moving to storage before a store build is now urgent).
 Course voice total so far: 700 + 196 + 490 = 1,386 credits.
+
+## 24.12.2026: one line recorded again
+claude-tools-1, chapter 2: the last sentence now sends to the "לשאול" screen in the app instead of "בעוזר", so nobody takes Claude (a tool the
+lesson teaches) for the Si assistant. A line recorded again on its own goes in `retakes` in `media-src/voice-batches.json`
+(lesson, line, url, duration), and `fetch-voice.mjs` puts it over the line from the batch. Then render the lesson again. 14 credits.
+Shiriel's rule: naming Claude as a tool in a lesson is fine; never present the Si assistant or agents as Claude.
