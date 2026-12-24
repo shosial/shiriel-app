@@ -82,6 +82,7 @@ export function Money() {
         </>
       ) : empty ? null : <Buttons><Button flex outline title="להוסיף הכנסה" sf="plus" md="add" onPress={() => setAdding(true)} /></Buttons>}
       <Section header="עוד">
+        <Row title="מנהל פיננסי" subtitle="קובץ לכל הכסף: העסק, הבית, ומה נשאר לך" sf="tablecells" md="table_chart" href="/business-file" />
         <Row title="בדיקת קמפיין" subtitle="האם הפרסום מחזיר את עצמו" sf="chart.bar" md="bar_chart" href="/tool/campaign-check" />
         <Row title="חשבוניות" sf="doc.text" md="receipt_long" href="/invoices" />
         <Row title="כל הלקוחות" sf="person.2" md="group" href="/leads" />
