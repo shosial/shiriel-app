@@ -23,7 +23,7 @@ export const plans: Plan[] = [
       "כל הקורסים, גם קמפיינים ממומנים וגם סושיאל",
       "שיעורים בסרטון ובשמע, חידונים ותרגילי החלטה",
       "לידים, שיחות, תוכן וכלים לניהול לקוחות",
-      "העוזר והסוכנים של Si, עד המכסה החודשית",
+      "העוזר והסוכנים של Si, עם מכסה נדיבה שנפתחת מחדש כל יום",
     ],
     without: ["קהילה בוואטסאפ", "לייבים שבועיים", "מענה ממנטור אנושי"],
     when: "מתחילים כאן, ואפשר לשדרג בכל שלב",
@@ -57,15 +57,18 @@ export const free = [
   { title: "המדריכים החינמיים", line: "כל מדריך פותר דבר אחד קטן" },
 ];
 export const paid = "במנוי נמצא כל השאר: המסלול המלא, משימה לכל יום, מעקב, כלים וסוכנים. בחבילת מלווה יש גם קהילה ומנטור.";
+// ten places and no end date (Shiriel, 24.12.2026). The counting itself belongs to the server, when joining opens
+export const foundersPlaces = 10;
 export const foundersTerms = [
-  { title: "למי", line: "למצטרפים הראשונים. מספר המקומות והתאריך יפורסמו בפתיחה" },
+  { title: "למי", line: `ל-${foundersPlaces} המצטרפים הראשונים, בכל החבילות יחד` },
   { title: "מה קורה כשזה נגמר", line: "עוברים למחיר הרגיל שכתוב בכל חבילה" },
   { title: "בלי הפתעות", line: "חודש לפני שהמחיר עולה מגיעה תזכורת" },
+  { title: "מע״מ", line: "המחירים בעמוד הם הסכום הסופי לתשלום. לא מתווסף מע״מ" },
 ];
 export const foundersTotal = (p: Plan) => p.founders * p.foundersMonths;
 
 // what the price covers and what one pays for elsewhere, the same in every package
-export const covered = ["כל השיעורים, התרגילים והתבניות", "העוזר והסוכנים של Si, עד המכסה החודשית, בלי מנוי לכלי AI אחר", "כל מה שיתווסף למסלול בהמשך"];
+export const covered = ["כל השיעורים, התרגילים והתבניות", "העוזר והסוכנים של Si, עד המכסה, בלי מנוי לכלי AI אחר", "כל מה שיתווסף למסלול בהמשך"];
 export const notCovered = ["תקציב הפרסום של הלקוח. הוא משלם אותו ישר לפלטפורמה", "כלים שבוחרים להוסיף, למשל תוכנת עריכה בתשלום", "הוצאות של העסק שלך, כמו רואה חשבון"];
 // real results and words of students, only with their permission. Empty = the section is not shown.
 export const proofs: { text: string; who: string }[] = [];

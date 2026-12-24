@@ -66,7 +66,7 @@ export function Ask() {
       <View style={{ backgroundColor: c.hero, marginHorizontal: 20, borderRadius: 20, borderCurve: "continuous", padding: 20, gap: 12 }}>
         <Text style={[type.footnote as any, { color: c.heroSub, fontFamily: font.bold }]}>העוזר של Si</Text>
         <Text style={{ fontFamily: font.display, fontSize: 24, lineHeight: 30, color: c.onHero }}>גם בוואטסאפ, בכל שעה</Text>
-        <Text style={[type.subhead as any, { color: c.heroSub }]}>מזכיר את הצעד הבא ועונה על שאלות מתוך החומרים. בכל החבילות, עד המכסה החודשית.</Text>
+        <Text style={[type.subhead as any, { color: c.heroSub }]}>מזכיר את הצעד הבא ועונה על שאלות מתוך החומרים. בכל החבילות, עד המכסה שמופיעה למטה.</Text>
         <Press label="לפתוח בוואטסאפ" onPress={() => setWa(true)} style={{ alignSelf: "flex-start", marginTop: 4 }}>
           <View style={{ backgroundColor: c.onHero, borderRadius: 12, paddingVertical: 12, paddingHorizontal: 22, flexDirection: "row", alignItems: "center", gap: 8 }}>
             <Icon sf="message" md="chat" size={17} color={c.hero} />
@@ -109,7 +109,7 @@ export function Ask() {
         </Press>
       ) : null}
       {guided && how ? <AskWell /> : null}
-      <Section header="סוכני Si" footer="העוזר והסוכנים כלולים בכל חבילה, עד המכסה החודשית. לא צריך חשבון או מנוי בכלי אחר.">
+      <Section header="סוכני Si" footer="העוזר והסוכנים כלולים בכל חבילה, עד המכסה. לא צריך חשבון או מנוי בכלי אחר.">
         {siAgents.map(t => <Row key={t.id} title={t.title} subtitle={t.line} href={`/tool/${t.id}`} />)}
       </Section>
       <Section header="אנשים">

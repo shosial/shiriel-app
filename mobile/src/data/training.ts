@@ -27,7 +27,7 @@ export const training: TrainingStage[] = [
     more: ["content-writing-1", "copywriting-2", "strategy-3"] },
   { id: "j5", title: "תוכן וסושיאל", promise: "נוכחות שמביאה פניות, לא רק צפיות",
     own: "פותחים עמוד לעסק שלך, מעלים שלושה תכנים, ופונים לעסק אחד עם מה שכבר בנית.",
-    core: ["organic-6", "basics-2", "organic-3", "strategy-4", "t:להעלות 3 תכנים בעמוד של העסק שלך", "t:לפנות לעסק אחד מהרשימה, עם מה שכבר בנית", "a:strategy", "m:העמוד באוויר"],
+    core: ["strategy-9", "organic-6", "basics-2", "organic-3", "strategy-4", "t:להעלות 3 תכנים בעמוד של העסק שלך", "t:לפנות לעסק אחד מהרשימה, עם מה שכבר בנית", "a:strategy", "m:העמוד באוויר"],
     more: ["organic-1", "organic-2", "organic-4", "organic-5", "content-writing-2", "content-writing-3", "content-writing-4", "basics-1", "basics-3", "ai-marketing-1", "claude-tools-4"] },
   { id: "j6", title: "צילום ועריכה", promise: "הידיים, אחרי שהראש יודע מה לצלם ולמה",
     own: "מצלמים, עורכים ומעלים רילס אחד על העסק שלך.",
@@ -36,11 +36,11 @@ export const training: TrainingStage[] = [
   { id: "j7", title: "קמפיינים ומספרים", promise: "לקרוא נתונים, ולהחליט מה עושים מחר",
     own: "בודקים איזה תוכן שלך הביא פניות, ומה עושים איתו הלאה.",
     core: ["paid-1", "paid-8", "t:לבדוק כמה אנשים פנו אליך השבוע, ומאיזה תוכן", "p:campaign", "a:campaign", "m:יודעים לקרוא קמפיין"],
-    more: ["paid-2", "paid-3", "paid-4", "paid-5", "paid-6", "paid-7", "paid-9", "paid-10", "basics-4", "basics-5", "basics-6"] },
+    more: ["paid-2", "paid-3", "paid-4", "paid-5", "paid-6", "paid-7", "paid-9", "paid-10", "strategy-10", "basics-4", "basics-5", "basics-6"] },
   { id: "j8", title: "מכירה ותמחור", promise: "פנייה, שיחה, מחיר, ומה עונים ל״יקר לי״",
     own: "פונים ליותר עסקים, כשכבר יש לך עמוד, הצעה ועבודות להראות.",
-    core: ["acquisition-2", "t:לשלוח 5 הודעות ראשונות", "sales-1", "sales-psychology-3", "p:value", "a:script", "t:לקיים שיחת היכרות אחת", "sales-5", "a:offer", "p:refusal", "m:הלקוח הראשון"],
-    more: ["sales-2", "sales-3", "sales-4", "sales-psychology-1", "sales-psychology-2", "client-psychology-1", "management-1", "packages-3", "management-3"] },
+    core: ["acquisition-2", "t:לשלוח 5 הודעות ראשונות", "sales-1", "sales-psychology-3", "p:value", "packages-5", "a:script", "t:לקיים שיחת היכרות אחת", "sales-5", "a:offer", "p:refusal", "m:הלקוח הראשון"],
+    more: ["sales-2", "sales-3", "sales-4", "sales-psychology-1", "sales-psychology-2", "sales-psychology-4", "client-psychology-1", "client-psychology-3", "management-1", "packages-3", "packages-4", "management-3"] },
   { id: "j9", title: "ניהול לקוח ושימור", promise: "תוצאות, גבולות, חידוש, ולקוח שממליץ",
     own: "מעלים לעמוד שלך תוצאה והמלצה, אחרי שהלקוח אישר.",
     core: ["client-work-1", "client-work-2", "a:results", "client-work-5", "p:renew", "a:recommendation", "m:3 לקוחות קבועים"],
@@ -48,7 +48,7 @@ export const training: TrainingStage[] = [
   { id: "j10", title: "בניית העסק שלך", promise: "חבילות, הכנסה קבועה, ומתי להביא עזרה",
     own: "קובעים את החבילות והמחירים שלך, וכמה לקוחות צריך.",
     core: ["packages-2", "a:packages", "management-2", "management-4", "m:היעד החודשי שלך"],
-    more: ["client-work-4", "setup-1", "setup-2", "setup-3", "finance-1", "finance-2", "ai-marketing-2", "ai-marketing-3", "ai-marketing-4", "ai-marketing-5"] },
+    more: ["client-work-4", "setup-1", "setup-2", "setup-3", "setup-4", "setup-5", "setup-6", "finance-1", "finance-2", "finance-5", "finance-6", "ai-marketing-2", "ai-marketing-3", "ai-marketing-4", "ai-marketing-5"] },
 ];
 
 // the core path: stages 1 to 8, from who I am to the first client

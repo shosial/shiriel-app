@@ -30,7 +30,7 @@ export function SiAgentScreen({ id }: { id: string }) {
         <Text style={[type.callout as any, { color: c.onSoft, writingDirection: "rtl" }]}>{sent ? `זו גרסת היכרות, ולכן עוד אין תשובה. כשהסוכן יחובר, כאן יופיע: ${agent.output}.` : `${agent.output}.`}</Text>
       </View>
       {lesson ? (
-        <Section header="השיעור שמלמד את זה" footer="הסוכנים כלולים בכל חבילה, עד המכסה החודשית. מה שהסוכן כותב כדאי לבדוק, וההחלטה תמיד שלך.">
+        <Section header="השיעור שמלמד את זה" footer="הסוכנים כלולים בכל חבילה, עד המכסה. מה שהסוכן כותב כדאי לבדוק, וההחלטה תמיד שלך.">
           <Row title={lesson.title} subtitle={lesson.course} onPress={() => { player.setForm("video"); router.push(`/lesson/${lesson.id}`); }} />
         </Section>
       ) : null}

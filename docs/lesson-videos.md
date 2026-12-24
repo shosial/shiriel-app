@@ -94,3 +94,15 @@ claude-tools-1, chapter 2: the last sentence now sends to the "לשאול" scree
 lesson teaches) for the Si assistant. A line recorded again on its own goes in `retakes` in `media-src/voice-batches.json`
 (lesson, line, url, duration), and `fetch-voice.mjs` puts it over the line from the batch. Then render the lesson again. 14 credits.
 Shiriel's rule: naming Claude as a tool in a lesson is fine; never present the Si assistant or agents as Claude.
+
+## 24.12.2026: the 7 new core lessons
+finance-3, finance-4, mindset-3, sales-psychology-3, strategy-8, management-4, client-work-5: one voice batch (112 credits), all produced.
+87 lessons have a video. 11 more are text only until Shiriel approves voicing them: strategy-9/10, sales-psychology-4, client-psychology-3,
+packages-4/5, setup-4/5/6, finance-5/6 (the say text of the last five: 5,889 characters).
+Numbers that change every January (ceilings, rates) stay out of the recorded text of setup-4/5/6 and live in the dated summary points.
+The older recorded business-setup lessons do carry 2026 numbers: check them in January 2027.
+
+## 24.12.2026: exposure is part of the method
+Shiriel: one has to show up on camera to build a stable business, so the content must not teach that it can be done without it. The texts of
+8 recorded lessons were corrected: mindset-1, organic-1, organic-5, filming-2, paid-7, strategy-2, strategy-3, strategy-6 (one chapter in each,
+10 lines, 56 credits). Each line goes in `retakes`, then `fetch-voice` and `lesson-video` for these lessons.

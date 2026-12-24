@@ -17,6 +17,7 @@ import { findLesson, fmt, isRead, type Lesson } from "@/data/lessons";
 import { stageOf } from "@/data/training";
 import { isHeard, isQuizzed, player, position, total, usePlayer, type Form } from "./player";
 import { Chapters, TaskCard, TimeLine } from "./parts";
+import { Facts } from "./facts";
 import { PASS, Quiz } from "./quiz";
 import { minutesText } from "@/data/format";
 import { AudioCue, LessonMedia, trackFor } from "./media";
@@ -220,6 +221,7 @@ export function LessonScreen({ id }: { id?: string }) {
           )}
         </>
       )}
+      {lesson.facts && form !== "quiz" ? <Facts facts={lesson.facts} /> : null}
     </Screen>
   );
 }

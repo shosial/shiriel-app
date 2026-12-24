@@ -11,7 +11,7 @@ import { Section, Row } from "@/components/grouped-list";
 import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
 import { shekel } from "@/data/demo";
-import { covered, foundersTerms, foundersTotal, free, myPlan, notCovered, paid, plans, proofs, type Plan } from "@/data/plans";
+import { covered, foundersPlaces, foundersTerms, foundersTotal, free, myPlan, notCovered, paid, plans, proofs, type Plan } from "@/data/plans";
 
 const period = (months: number) => (months === 12 ? "לשנה הראשונה" : months === 6 ? "לחצי השנה הראשונה" : `ל-${months} החודשים הראשונים`);
 
@@ -82,7 +82,7 @@ export function Plans() {
           </View>
         );
       })}
-      <Section header="מחיר מייסדים" footer="אפשר לשלם כל חודש, או לשנה מראש בהנחה. גובה ההנחה יפורסם כשההצטרפות תיפתח.">
+      <Section header={`מחיר מייסדים: ${foundersPlaces} מקומות`} footer="אפשר לשלם כל חודש, או לשנה מראש בהנחה. גובה ההנחה יפורסם כשההצטרפות תיפתח.">
         {foundersTerms.map(x => <Row key={x.title} title={x.title} subtitle={x.line} />)}
       </Section>
       <Section header="בחינם, לפני שמצטרפים" footer={paid}>

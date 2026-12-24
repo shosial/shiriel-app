@@ -53,3 +53,15 @@ test("the text colors are readable on their backgrounds (4.5:1), in every look",
     }
   }
 });
+
+test("lessons on opening a business show dated numbers and official pages", async () => {
+  const { default: fs } = await import("node:fs");
+  const area = JSON.parse(fs.readFileSync(new URL("../mobile/src/content/business-setup.json", import.meta.url), "utf8"));
+  for (const l of area.lessons) {
+    assert.match(l.facts?.checked ?? "", /^\d{4}-\d{2}-\d{2}$/, l.id);
+    assert.ok(l.facts.sources.length, l.id);
+    for (const s of l.facts.sources) assert.match(s.url, /^https:\/\/www\.(gov|btl\.gov|kolzchut\.org)\.il\//, l.id);
+  }
+  // the newer lessons keep yearly numbers out of the recorded words, so January does not need a new recording
+  for (const l of area.lessons.filter(x => x.number >= 4)) for (const ch of l.chapters) assert.doesNotMatch(ch.say, /122,833|1,775,000|7,703|82,614|6,885/, l.id);
+});

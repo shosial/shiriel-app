@@ -14,9 +14,12 @@ export type Question =
 // visualOnly: a lesson that shows actions on the screen (a tool, a site, an editor). It has no audio form and is not
 // part of drive mode, because it cannot be followed by ear (Shiriel, 14.12.2026). Audio is only for talk-style lessons.
 // The quiz comes after watching or listening; whoever knows the material already may take it first and skip (24.12.2026).
+// numbers that change every year, with the date they were checked and the official pages (shown under the lesson)
+export type LessonFacts = { checked: string; rows: { label: string; value: string }[]; sources: { title: string; url: string }[] };
+
 export type Lesson = {
   id: string; course: string; courseId: string; number: number; title: string; teaser: string; visualOnly?: boolean;
-  chapters: Chapter[]; quiz: Question[]; task: { text: string; why: string };
+  chapters: Chapter[]; quiz: Question[]; task: { text: string; why: string }; facts?: LessonFacts;
 };
 
 import { courseLessons } from "@/content";

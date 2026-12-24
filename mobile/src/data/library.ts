@@ -26,7 +26,7 @@ export const items: Item[] = [
     cover: require("../../assets/covers/price-quote.jpg"), lessonId: "l9", saved: true, updated: "02.12.26" },
   { id: "i3", kind: "guide", title: "מעקב בלי להציק", line: "יום 1, יום 3, יום 7: מתי כותבים שוב ומה", minutes: 6, level: "מתחילים", plan: "base",
     cover: require("../../assets/covers/follow-up.jpg"), lessonId: "l10", updated: "02.12.26" },
-  { id: "i4", kind: "workshop", title: "רילס מאחורי הקלעים, גם בלי להופיע", line: "צילום בטלפון, בלי פנים ובלי מצלמה מקצועית", minutes: 24, level: "כל הרמות", plan: "base",
+  { id: "i4", kind: "workshop", title: "רילס מאחורי הקלעים, עם הפנים שלך", line: "צילום בטלפון, בלי מצלמה מקצועית, גם אם זו הפעם הראשונה", minutes: 24, level: "כל הרמות", plan: "base",
     cover: require("../../assets/covers/reels.jpg"), saved: true, done: true, updated: "18.11.26" },
   { id: "i5", kind: "template", title: "לוח תוכן לחודש", line: "תבנית מוכנה: 12 פוסטים, 4 רילס, מה עולה מתי", minutes: 10, level: "כל הרמות", plan: "base",
     cover: require("../../assets/covers/content-calendar.jpg"), updated: "01.12.26" },

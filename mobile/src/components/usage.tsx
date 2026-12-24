@@ -1,4 +1,4 @@
-// The monthly quota of Si's assistant, always in the open, and the short guide shown before the first question.
+// The quota of Si's assistant (today and this month), always in the open, and the short guide shown before the first question.
 import { Text, View } from "react-native";
 import { Button } from "./form";
 import { Progress } from "./progress";
@@ -6,6 +6,8 @@ import { useColors } from "@/theme/colors";
 import { type } from "@/theme/type";
 import { askWell, usage, useUsage } from "@/data/usage";
 import { outOf, questionsText, ltr } from "@/data/format";
+
+const leftText = (n: number) => (n === 1 ? `נשארה ${questionsText(1)}` : `נשארו ${questionsText(n)}`);
 
 function useBox() {
   const c = useColors();
@@ -15,18 +17,25 @@ function useBox() {
 export function UsageMeter() {
   const c = useColors();
   const box = useBox();
-  const { used, all, left, near, over, renews } = useUsage();
-  const line = over ? `המכסה של החודש נגמרה. היא מתחדשת ב-${ltr(renews)}, והשיעורים והכלים פתוחים כרגיל.`
-    : near ? `נשארו ${questionsText(left)} עד ${ltr(renews)}. כדאי לשמור אותן למה שבאמת תקוע.`
-    : `המכסה מתחדשת ב-${ltr(renews)}. כשיישאר מעט, תופיע כאן התראה.`;
+  const { used, all, left, today, perDay, leftToday, near, nearToday, monthOver, over, renews } = useUsage();
+  const line = monthOver ? `המכסה של החודש נגמרה. היא מתחדשת ב-${ltr(renews)}, והשיעורים והכלים פתוחים כרגיל.`
+    : over ? "השאלות של היום נגמרו. מחר נפתחות חדשות, ובינתיים השיעורים והכלים פתוחים כרגיל."
+    : near ? `עד ${ltr(renews)} ${leftText(left)}. כדאי לשמור למה שבאמת תקוע.`
+    : nearToday ? `להיום ${leftText(leftToday)}. מחר נפתחות חדשות.`
+    : `כל יום נפתחות ${questionsText(perDay)}, והמכסה החודשית מתחדשת ב-${ltr(renews)}.`;
+  const alert = near || nearToday;
   return (
-    <View style={[box, { gap: 10, borderColor: near ? c.accent : c.separator }]}>
+    <View style={[box, { gap: 10, borderColor: alert ? c.accent : c.separator }]}>
       <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 10 }}>
-        <Text style={[type.headline as any, { color: c.label }]}>השאלות שלך החודש</Text>
-        <Text style={[type.headline as any, { color: c.label }]}>{outOf(used, all)}</Text>
+        <Text style={[type.headline as any, { color: c.label }]}>השאלות שלך היום</Text>
+        <Text style={[type.headline as any, { color: c.label }]}>{outOf(today, perDay)}</Text>
       </View>
-      <Progress value={used / all} color={c.accent} track={c.fill} />
-      <Text accessibilityLiveRegion={near ? "polite" : "none"} style={[type.subhead as any, { color: near ? c.label : c.secondaryLabel, writingDirection: "rtl" }]}>{line}</Text>
+      <Progress value={today / perDay} color={c.accent} track={c.fill} />
+      <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 10 }}>
+        <Text style={[type.callout as any, { color: c.secondaryLabel }]}>החודש</Text>
+        <Text style={[type.callout as any, { color: c.secondaryLabel }]}>{outOf(used, all)}</Text>
+      </View>
+      <Text accessibilityLiveRegion={alert ? "polite" : "none"} style={[type.subhead as any, { color: alert ? c.label : c.secondaryLabel, writingDirection: "rtl" }]}>{line}</Text>
     </View>
   );
 }
