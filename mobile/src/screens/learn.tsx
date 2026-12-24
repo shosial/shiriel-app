@@ -32,7 +32,8 @@ function ContinueCard() {
   const { sample } = useUser();
   const { stages, current } = useJourney();
   const started = s.touched || sample;
-  const nextId = stages.slice(current).flatMap(x => x.steps).find(x => x.lessonId && !x.done)?.lessonId;
+  const nextStep = stages.slice(current).flatMap(x => x.steps).find(x => x.lessonId && !x.done);
+  const nextId = nextStep?.lessonId;
   const l = findLesson(started ? s.lessonId : nextId ?? s.lessonId);
   const at = started ? position(l, "video", s) : 0;
   const stage = stageOf(l.id);
@@ -47,6 +48,7 @@ function ContinueCard() {
       <View style={{ gap: 4 }}>
         <Text style={{ fontFamily: font.display, fontSize: 26, lineHeight: 32, color: c.onHero, writingDirection: "rtl" }}>{l.title}</Text>
         <Text style={[type.subhead as any, { color: c.heroSub }]}>{stage ? `שלב ${stage.number}, ${stage.title}` : l.course}{at ? ` · עצרת ב-${fmt(at)}` : ` · ${minutesText(Math.max(1, Math.round(total(l, "video") / 60)))}`}</Text>
+        {!started && nextStep?.first ? <Text style={[type.subhead as any, { color: c.onHero, writingDirection: "rtl" }]}>{nextStep.first}</Text> : null}
       </View>
       {at ? <Progress value={at / total(l, "video")} color={c.heroAccent} track={c.heroSub} /> : null}
       <View style={{ flexDirection: "row", borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.heroSub }}>

@@ -52,13 +52,14 @@ export function Ask() {
   const [how, setHow] = useState(false);
   const ask = (text: string) => {
     if (over) return;
-    usage.count();
     const known = text === sampleQA.q || text === starters[0];
+    // only a real answer is counted: "no material" never takes a question from the quota (Shiriel, 24.12.2026)
+    if (known) usage.count();
     setMsgs(m => [...m, { mine: true, text }, known
       ? { mine: false, text: sampleQA.a, source: sampleQA.source }
       : { mine: false, text: has("mentor")
-        ? "על זה עוד אין לי חומר מהקורס, אז אני לא רוצה לנחש. העברתי את השאלה למנטור, והתשובה תגיע לכאן עם התראה (ראשון עד חמישי, 9:00 עד 19:00)."
-        : `על זה עוד אין לי חומר מהקורס, אז אני לא רוצה לנחש. אפשר לחפש ב״ללמוד״, ובחבילת ${planName(features.mentor.plan)} אפשר לשאול גם מנטור אנושי.` }]);
+        ? "על זה עוד אין לי חומר מהקורס, אז אני לא רוצה לנחש. העברתי את השאלה למנטור, והתשובה תגיע לכאן עם התראה (ראשון עד חמישי, 9:00 עד 19:00). השאלה הזאת לא ירדה מהמכסה."
+        : `על זה עוד אין לי חומר מהקורס, אז אני לא רוצה לנחש. אפשר לחפש ב״ללמוד״, ובחבילת ${planName(features.mentor.plan)} אפשר לשאול גם מנטור אנושי. השאלה הזאת לא ירדה מהמכסה.` }]);
   };
   const send = () => { if (draft.trim() && !over) { ask(draft.trim()); setDraft(""); } };
   return (

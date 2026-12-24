@@ -35,3 +35,10 @@ test("ten founders' places, the price shown is the final one, and no yearly disc
   assert.match(plans, /לא מתווסף מע״מ/);
   assert.match(read("screens/plans.tsx"), /גובה ההנחה יפורסם/);
 });
+
+test("only a real answer takes a question from the quota", () => {
+  const ask = read("screens/ask.tsx");
+  assert.match(ask, /if \(known\) usage\.count\(\);/);
+  assert.equal(ask.match(/usage\.count\(/g).length, 1);
+  assert.equal(ask.match(/השאלה הזאת לא ירדה מהמכסה/g).length, 2, "both forms of the no-material answer say so");
+});

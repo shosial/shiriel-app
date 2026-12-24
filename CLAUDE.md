@@ -49,7 +49,7 @@ Users get access after paying (Morning payment page → email added to the allow
   The streak stands under the greeting on home, in gold; one day off a week does not break it. Counted words go through `data/format.ts` ("יום אחד", never "1 ימים").
   The student builds their own business first and it is their first client (`components/own-business.tsx`, `own` in `data/training.ts`). Never promise income, clients or time to a result: what is promised is a path, tools and steps. Weeks are study time.
   The screen "איך זה עובד" before the questions is the method in five stations, from Shiriel's brief: do not change it without Shiriel. Home is mounted behind the questions, so nothing may be chosen there before `onboarded`.
-  "What is most stuck" picks the first task and says why (`data/path.ts`); after it the ten stages keep their order.
+  "What is most stuck" picks the first task and says why (`data/path.ts`), which stage it was brought from and where the path goes on; after it the ten stages keep their order.
   Daily loop (`screens/overview.tsx`, `data/mine.ts`): one task a day, a check that drops in, tomorrow's task waiting,
   what changed since yesterday, a celebration for a finished stage or a milestone.
   "עזרה" is always in the same corner (`components/help.tsx`) and knows the screen; every new screen gets a sentence in
@@ -62,7 +62,7 @@ Users get access after paying (Morning payment page → email added to the allow
   (hands, screen, voice) but never teach carousels or faceless content as a replacement for showing up. Tested in `test/agents.test.js`.
   Never invent testimonials, results or market prices; examples are marked as examples.
   Packages (`src/data/plans.ts`, `docs/packages.md`): prices from Shiriel (24.12.2026), always the founders' price WITH the regular price after it and the total. No free package: only the diagnosis and the guides are free. All content is open in every package; only the people features lock.
-  Si's assistant has a daily and a monthly quota (`data/usage.ts`), always shown, with a word at 80%.
+  Si's assistant has a daily and a monthly quota (`data/usage.ts`), always shown, with a word at 80%. Only a real answer is counted, never "אין לי חומר".
   "מסלול הליבה" = stages 1 to 8; in ללמוד the other lessons are folded under "להעמקה".
   Stores: `data/store.ts`, read with `x.useStore()` (a hook named just `use` is cached by the React compiler).
   The app opens with the logo animation (`src/components/intro.tsx`).

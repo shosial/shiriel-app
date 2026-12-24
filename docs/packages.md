@@ -26,7 +26,7 @@ The sentence "one client who pays 2,000 to 3,000 covers a year" is true for base
 
 ## The assistant's quota
 `mobile/src/data/usage.ts`: 300 / 600 / 1,200 questions a month and 15 / 30 / 60 a day are a **proposal**. The daily limit is there so that one can ask a lot, but not use
-up the month in one day (Shiriel, 24.12.2026); it opens again at midnight. Shown on "לשאול", a word at 80%, a stop at 100%, and a
+up the month in one day (Shiriel, 24.12.2026); it opens again at midnight. Only a real answer is counted: "אין לי חומר" does not take a question (Shiriel, 24.12.2026), on the server too. Shown on "לשאול", a word at 80%, a stop at 100%, and a
 short guide before the first question. Counted on the device only; the server must count. Extra credits: close to cost, a small margin,
 long expiry (not built). On the server: a cheap model for simple questions, a strong one for complex work.
 
