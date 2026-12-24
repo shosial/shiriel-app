@@ -26,7 +26,7 @@ export function Practice() {
         {drills.map(d => <Row key={d.id} title={d.title} subtitle={d.line} value={mark(d.id)} href={`/drill/${d.id}`} />)}
       </Section>
       <Section header="ואז על עסק אמיתי">
-        <Row title="לכתוב אבחון לתיק העבודות" subtitle="עסק שמכירים, חמש שורות" href="/asset/diagnosis" />
+        <Row title="לאבחן את העסק שלי" subtitle="שש שורות, ונכנס לתיק העבודות" href="/asset/diagnosis" />
       </Section>
     </Screen>
   );

@@ -8,7 +8,7 @@ export type Stuck = "begin" | "content" | "reach" | "price" | "camera" | "tools"
 export type PathAnswers = { goal: string; start: Start; stuck: Stuck; minutes: number };
 
 export const startOptions: { key: Start; label: string; line: string }[] = [
-  { key: "zero", label: "מתחילים מאפס", line: "עוד לא למדתי ועוד אין לקוחות" },
+  { key: "zero", label: "מתחילים מאפס", line: "העסק עוד לא קיים, ועוד אין לקוחות" },
   { key: "learned", label: "כבר למדתי", line: "יש ידע, ועוד אין לקוחות קבועים" },
   { key: "clients", label: "כבר יש לקוחות", line: "עובדים עם לקוח אחד לפחות, ורוצים לגדול" },
 ];

@@ -28,11 +28,12 @@ export const assets: Asset[] = [
     { key: "cost", label: "כמה עולה להביא לקוח", hint: "כל הוצאות השיווק חלקי הלקוחות החדשים", number: true },
     { key: "move", label: "המספר שצריך לזוז", hint: "מכמה לכמה, ועד מתי", number: true },
   ] },
-  { id: "diagnosis", title: "אבחון עסק", line: "איפה הכסף נתקע, ומה המספר שצריך לזוז", lessonId: "strategy-7", fields: [
-    { key: "business", label: "העסק", hint: "איזה עסק זה, ומה הכי משתלם לו למכור" },
-    { key: "customer", label: "הלקוח שלו", hint: "מי קונה, ומה קורה אצלו רגע לפני" },
-    { key: "stuck", label: "איפה הכסף נתקע", hint: "באיזה שלב אנשים הולכים לאיבוד, ואיך רואים את זה" },
-    { key: "number", label: "המספר שצריך לזוז", hint: "מכמה לכמה, ועד מתי", number: true },
+  { id: "diagnosis", title: "אבחון העסק שלי", line: "מה תקוע אצלך, ומה המספר שצריך לזוז", lessonId: "strategy-8", fields: [
+    { key: "business", label: "מה הכי משתלם לי למכור", hint: "שירות אחד, לא רשימה" },
+    { key: "customer", label: "הלקוח שלי", hint: "איזה עסק קונה, ומה קורה אצלו רגע לפני" },
+    { key: "stuck", label: "איפה זה נתקע אצלי", hint: "לא רואים אותי, רואים ולא פונים, או מדברים ולא סוגרים" },
+    { key: "number", label: "המספר שצריך לזוז", hint: "למשל: מ-0 פניות בשבוע ל-3, עד סוף החודש", number: true },
+    { key: "offer", label: "ההצעה שלי במשפט אחד", hint: "למי, מה משתנה אצלו, ואיך" },
     { key: "first", label: "הצעד הראשון", hint: "דבר אחד שעושים כבר השבוע" },
   ] },
   { id: "message", title: "דף מסר", line: "קודם לעסק שלך: למי מדברים, ומה גורם להם לעצור", lessonId: "copywriting-1", fields: [

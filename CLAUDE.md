@@ -48,6 +48,7 @@ Users get access after paying (Morning payment page → email added to the allow
   on its main screen. Home holds THREE things only: today's one task, the step after it, one number that moves.
   The streak stands under the greeting on home, in gold; one day off a week does not break it. Counted words go through `data/format.ts` ("יום אחד", never "1 ימים").
   The student builds their own business first and it is their first client (`components/own-business.tsx`, `own` in `data/training.ts`). Never promise results.
+  The screen "איך זה עובד" before the questions is in Shiriel's exact words: do not reword it. Home is mounted behind the questions, so nothing may be chosen there before `onboarded`.
   "What is most stuck" picks the first task and says why (`data/path.ts`); after it the ten stages keep their order.
   Daily loop (`screens/overview.tsx`, `data/mine.ts`): one task a day, a check that drops in, tomorrow's task waiting,
   what changed since yesterday, a celebration for a finished stage or a milestone.

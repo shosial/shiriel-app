@@ -64,6 +64,8 @@ export const mine = {
     if (!user.get().sample && !store.get().lessons.includes(lessonId)) store.set({ lessons: [...store.get().lessons, lessonId], ...won(`שיעור: ${findLesson(lessonId).title}`) });
   },
   setFocus(stepId: string) { store.set({ focus: { date: isoDay(), id: stepId } }); },
+  // the answers changed, so today's task is chosen again from them, unless today is already done
+  repick() { if (!store.get().days.includes(isoDay())) store.set({ focus: undefined }); },
   // the first look of the day keeps where the last one started, for "מה השתנה מאז אתמול"
   opened(stepsDone: number) {
     const { visit } = store.get();
@@ -218,7 +220,7 @@ export function useJourney() {
     const reached = (ok: boolean) => (ok ? "הושג" : undefined);
     const best = Math.max(...money.months.map(x => x.total));
     return ({
-      m1: step("j8-לשלוח 5 הודעות ראשונות"), m2: step("j8-לקיים שיחת היכרות אחת"), m3: step("j8-m"), m4: reached(best >= 1000), m5: reached(streak.days >= 7),
+      m1: step("j5-לפנות לעסק אחד מהרשימה, עם מה שכבר בנית") || step("j8-לשלוח 5 הודעות ראשונות"), m2: step("j8-לקיים שיחת היכרות אחת"), m3: step("j8-m"), m4: reached(best >= 1000), m5: reached(streak.days >= 7),
       m6: step("j9-m"), m7: reached(streak.days >= 30), m8: reached(best >= 5000), m9: step("j10-m") || reached(best >= 10000),
     } as Record<string, string | undefined>)[mId] || undefined;
   };

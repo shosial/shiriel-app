@@ -25,7 +25,7 @@ type Step = { id: string; text: string; why?: string; first?: string; lessonId?:
 
 // today's one task, the step after it, and whether today's was already done: the sample student's day, or the user's own path
 function useDay() {
-  const { sample } = useUser();
+  const { sample, onboarded } = useUser();
   const j = useJourney();
   const focus = useFocus();
   const [closed, setClosed] = useState<string[]>([]);
@@ -37,8 +37,9 @@ function useDay() {
   const all = j.stages.flatMap(s => s.steps);
   const kept = all.find(s => s.id === focus);
   const first = own[0]?.id;
+  // home is already mounted behind the welcome questions, so nothing is chosen before they are answered.
   // chosen once a day; chosen again only when the path was changed and the task is no longer on it
-  useEffect(() => { if (!sample && first && !kept) mine.setFocus(first); }, [sample, first, !!kept]);
+  useEffect(() => { if (onboarded && !sample && first && !kept) mine.setFocus(first); }, [onboarded, sample, first, !!kept]);
   if (sample) {
     const open: Step[] = today.steps.filter(s => !s.done && !closed.includes(s.id)).map(s => ({ id: s.id, text: s.text, why: s.why }));
     return { task: rest ? undefined : open[0], next: open[rest ? 0 : 1], finish: (id: string) => { setClosed([...closed, id]); setRest(true); }, more: () => setRest(false) };
