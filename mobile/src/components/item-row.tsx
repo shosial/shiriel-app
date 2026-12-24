@@ -17,7 +17,7 @@ export function ItemRow({ item, first }: { item: Item; first?: boolean }) {
   const router = useRouter();
   const [saved, setSaved] = useState(!!item.saved);
   const allowed = opens(item.plan);
-  const open = () => router.push(!allowed ? "/plans" : item.lessonId ? `/lesson/${item.lessonId}` : "/library");
+  const open = () => router.push(!allowed ? "/plans" : item.guideId ? `/guide/${item.guideId}` : item.lessonId ? `/lesson/${item.lessonId}` : "/library");
   return (
     <View style={{ flexDirection: "row", gap: 14, paddingVertical: 16, borderTopWidth: first ? 0 : StyleSheet.hairlineWidth, borderTopColor: c.separator }}>
       <Press role="link" label={item.title} onPress={open} style={{ flex: 1, flexDirection: "row", gap: 14 }}>
