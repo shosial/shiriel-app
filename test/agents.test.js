@@ -135,3 +135,14 @@ test("every guide belongs to a known area, is well formed, and reaches that area
     assert.ok(material([g.domain]).includes(`מדריך: ${g.title}`), `${g.id}: in the ${g.domain} material`);
   }
 });
+
+test("showing up on camera is part of the method: nothing teaches a business without it", () => {
+  // Shiriel, 24.12.2026. Starting small is fine, staying without a face is not.
+  const without = /לא חייבים להופיע|לא צריך להופיע|גם בלי להופיע|בלי להופיע מול|לא רוצים להופיע|לא רוצים פנים|לא דורש להופיע|להופיע מדי פעם/;
+  const all = JSON.stringify([domains, [...loadGuides().values()]]);
+  assert.doesNotMatch(all, without);
+  for (const a of agents) {
+    assert.doesNotMatch(a.role, without, a.id);
+    assert.ok(systemPrompt(a.id).includes("חשיפה היא חלק מהשיטה"), a.id);
+  }
+});

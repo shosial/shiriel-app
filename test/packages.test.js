@@ -15,9 +15,11 @@ test("three paid packages, each with the founders' price and the regular price a
   for (const part of ["p.founders)", "foundersTotal(p)", "shekel(p.price)", "p.price * p.foundersMonths"]) assert.ok(screen.includes(part), part);
 });
 
-test("every package has a monthly quota, and the warning comes at 80%", () => {
+test("every package has a monthly quota that cannot be used up in a few days, and the warning comes at 80%", () => {
   const usage = read("data/usage.ts");
-  for (const id of ["base", "advanced", "personal"]) assert.match(usage, new RegExp(`${id}: \\d+`));
+  const limits = name => Object.fromEntries([...usage.match(new RegExp(`const ${name}: [^{]*\\{([^}]+)\\}`))[1].matchAll(/(\w+): (\d+)/g)].map(m => [m[1], Number(m[2])]));
+  const [month, day] = [limits("quota"), limits("daily")];
+  for (const id of ["base", "advanced", "personal"]) assert.ok(day[id] > 0 && month[id] / day[id] >= 14, `${id}: at least two weeks at full use`);
   assert.match(usage, /WARN = 0\.8/);
 });
 
@@ -26,4 +28,10 @@ test("the screens speak to one person", () => {
   for (const f of [...files, "components/own-business.tsx", "components/usage.tsx", "data/plans.ts", "data/usage.ts", "data/screens.ts", "data/training.ts", "data/portfolio.ts", "data/program.ts"])
     for (const line of read(f).split("\n").filter(l => !l.trim().startsWith("//")))
       assert.doesNotMatch(line, /(אתם|שלכם|עצמכם|אצלכם|סיימתם|עניתם)(?![א-ת])/, f);
+});
+
+test("ten founders' places, the price shown is the final one, and no yearly discount is invented", () => {
+  assert.match(plans, /foundersPlaces = 10;/);
+  assert.match(plans, /לא מתווסף מע״מ/);
+  assert.match(read("screens/plans.tsx"), /גובה ההנחה יפורסם/);
 });

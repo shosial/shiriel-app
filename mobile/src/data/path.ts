@@ -23,7 +23,7 @@ export const stuckOptions: { key: Stuck; label: string; first: First; later?: Fi
   { key: "reach", label: "לפנות לעסקים ולהביא לקוחות", first: { lessonId: "strategy-2", why: "קל יותר לפנות כשיש משפט אחד שמסביר מה מציעים." },
     later: { lessonId: "acquisition-2", why: "מתחילים מהודעה אחת שאפשר לשלוח כבר היום." } },
   { key: "price", label: "לדבר על מחיר", first: { lessonId: "sales-psychology-3", why: "קל יותר לומר מחיר כשיודעים כמה זה שווה לעסק." } },
-  { key: "camera", label: "להופיע מול מצלמה", stage: 5, first: { lessonId: "mindset-1", why: "לא מחכים לביטחון. מתחילים מסטורי אחד קטן." } },
+  { key: "camera", label: "להופיע מול מצלמה", stage: 5, first: { lessonId: "mindset-1", why: "בלי חשיפה קשה לבנות עסק יציב, אז לא מחכים לביטחון. מתחילים מסטורי אחד קטן." } },
   { key: "tools", label: "הטכנולוגיה והכלים", first: { lessonId: "ai-marketing-3", why: "קודם רואים מה הכלים באמת יודעים לעשות, ומה לא." } },
 ];
 export const minuteOptions = [15, 30, 60, 120];

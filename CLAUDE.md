@@ -58,9 +58,11 @@ Users get access after paying (Morning payment page → email added to the allow
   The training is ten stages, from the head to the hands (`data/training.ts`, `docs/training.md`): every lesson in exactly
   one stage, every stage ends in an asset for the portfolio. Add a lesson = place it there (tested).
   The brand facing the user is Si only ("העוזר של Si", "סוכני Si"): never name the model or its maker on a screen.
+  Exposure is part of the method (Shiriel, 24.12.2026): a stable business needs a face people know. Content and agents may start small
+  (hands, screen, voice) but never teach carousels or faceless content as a replacement for showing up. Tested in `test/agents.test.js`.
   Never invent testimonials, results or market prices; examples are marked as examples.
   Packages (`src/data/plans.ts`, `docs/packages.md`): prices from Shiriel (24.12.2026), always the founders' price WITH the regular price after it and the total. No free package: only the diagnosis and the guides are free. All content is open in every package; only the people features lock.
-  Si's assistant has a monthly quota (`data/usage.ts`), always shown, with a word at 80%.
+  Si's assistant has a daily and a monthly quota (`data/usage.ts`), always shown, with a word at 80%.
   "מסלול הליבה" = stages 1 to 8; in ללמוד the other lessons are folded under "להעמקה".
   Stores: `data/store.ts`, read with `x.useStore()` (a hook named just `use` is cached by the React compiler).
   The app opens with the logo animation (`src/components/intro.tsx`).
