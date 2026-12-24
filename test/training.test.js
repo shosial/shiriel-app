@@ -8,12 +8,14 @@ import { loadDomains } from "../src/agents/knowledge.js";
 const read = f => readFileSync(new URL(`../mobile/src/${f}`, import.meta.url), "utf8");
 const lessons = [...loadDomains().values()].flatMap(d => d.lessons.map(l => l.id));
 const source = read("data/training.ts");
-const stages = [...source.matchAll(/\{ id: "(j\d+)", title: "([^"]+)"[\s\S]*?core: \[([^\]]*)\],\s*more: \[([^\]]*)\]/g)]
+const stages = [...source.matchAll(/\{ id: "(j\d+)", title: "([^"]+)"[\s\S]*?own: "[^"]+"[\s\S]*?core: \[([^\]]*)\],\s*more: \[([^\]]*)\]/g)]
   .map(([, id, title, core, more]) => ({ id, title, core: [...core.matchAll(/"([^"]+)"/g)].map(m => m[1]), more: [...more.matchAll(/"([^"]+)"/g)].map(m => m[1]) }));
 const isLesson = x => x[1] !== ":";
 
 test("ten stages, and every lesson of the course is in exactly one", () => {
   assert.equal(stages.length, 10);
+  // from the head to the hands: business, offer and message come before content, filming and campaigns; selling and keeping clients after
+  assert.deepEqual(stages.map(x => x.title), ["זהות ומיינדסט", "הבנת עסק וכסף", "אבחון והצעה", "קהל ומסר", "תוכן וסושיאל", "צילום ועריכה", "קמפיינים ומספרים", "מכירה ותמחור", "ניהול לקוח ושימור", "בניית העסק שלך"]);
   const placed = stages.flatMap(s => [...s.core.filter(isLesson), ...s.more]);
   assert.deepEqual([...placed].sort(), [...lessons].sort());
 });

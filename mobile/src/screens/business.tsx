@@ -12,6 +12,7 @@ import { calls, content, shekel } from "@/data/demo";
 import { useLeads, useMoney } from "@/data/mine";
 import { useUser } from "@/data/user";
 import { Tools } from "./tools";
+import { clientsText } from "@/data/format";
 
 function Big({ value, label }: { value: string; label: string }) {
   const c = useColors();
@@ -33,7 +34,7 @@ export function Business() {
   const fresh = !leads.length && !now.total;
   const open = leads.filter(l => !["closed", "lost"].includes(l.status)).length;
   const areas = [
-    { title: "לידים ולקוחות", line: leads.length ? `${open} בתהליך · ${clients} לקוחות` : "מתחילים מעסק אחד", href: "/leads" as const },
+    { title: "לידים ולקוחות", line: leads.length ? `${open} בתהליך · ${clientsText(clients)}` : "מתחילים מעסק אחד", href: "/leads" as const },
     { title: "שיחות מכירה", line: sample ? `שיחה אחת מחכה לניתוח מתוך ${calls.length}` : "מעלים הקלטה, מקבלים ניתוח", href: "/calls" as const },
     { title: "התוכן שלי", line: sample ? `${content.filter(x => x.stage !== "live").length} בעבודה · סטודיו תוכן` : "מרעיון אחד לפוסט, סטורי ותסריט", href: "/content" as const },
     { title: "הכסף שלי", line: now.total ? (goal ? `${shekel(now.total)} מתוך ${shekel(goal)}` : shekel(now.total)) : "כאן תופיע ההכנסה הראשונה", href: "/money" as const },

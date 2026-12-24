@@ -6,8 +6,9 @@ import type { PlanId } from "./plans";
 // practice: a decision exercise or the simulation (data/practice.ts). asset: a part of the portfolio (data/portfolio.ts)
 export type StepKind = "lesson" | "task" | "milestone" | "practice" | "asset";
 export const stepKind: Record<StepKind, string> = { lesson: "שיעור", task: "משימה", milestone: "ציון דרך", practice: "תרגול", asset: "לתיק" };
-export type JourneyStep = { id: string; kind: StepKind; title: string; done?: boolean; lessonId?: string; minutes?: number; href?: Href };
-export type Stage = { id: string; title: string; promise: string; plan: PlanId; optional?: boolean; steps: JourneyStep[] };
+// first: why this is the first task of the path, from what the user said is stuck
+export type JourneyStep = { id: string; kind: StepKind; title: string; done?: boolean; first?: string; lessonId?: string; minutes?: number; href?: Href };
+export type Stage = { id: string; title: string; promise: string; own: string; plan: PlanId; optional?: boolean; steps: JourneyStep[] };
 
 export const stageProgress = (s: Stage) => (s.steps.length ? s.steps.filter(x => x.done).length / s.steps.length : 0);
 

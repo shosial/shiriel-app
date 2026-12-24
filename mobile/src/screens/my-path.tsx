@@ -6,6 +6,7 @@ import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";
 import { Progress } from "@/components/progress";
 import { Press } from "@/components/press";
+import { OwnBusiness } from "@/components/own-business";
 import { Icon } from "@/components/icon";
 import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
@@ -26,7 +27,7 @@ function Goal() {
     <View style={{ marginHorizontal: 20, gap: 14, backgroundColor: c.cell, borderRadius: 18, borderCurve: "continuous", borderWidth: 1, borderColor: c.separator, padding: 18 }}>
       <Text style={[type.footnote as any, { color: c.secondaryLabel, fontFamily: font.bold }]}>היעד שלך, במילים שלך</Text>
       <Text style={{ fontFamily: font.display, fontSize: 24, lineHeight: 32, color: c.label, writingDirection: "rtl" }}>״{a.goal}״</Text>
-      <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{`${startLabel(a.start)} · ${perDayText(a.minutes)} ביום · בערך ${weeksText(weeksAt(a.minutes, a.start))}`}</Text>
+      <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{`${startLabel(a.start)} · ${perDayText(a.minutes)} ביום · בערך ${weeksText(weeksAt(a))}`}</Text>
       <Press role="link" label="לערוך את מה שכתבתי" onPress={() => router.push("/path-setup")} style={{ alignSelf: "flex-start" }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
           <Icon sf="pencil" md="edit" size={15} color={c.label} />
@@ -50,6 +51,7 @@ export function MyPath() {
       <Goal />
       <View style={{ gap: 16 }}>
         <Text accessibilityRole="header" style={[type.section as any, { color: c.label, paddingHorizontal: 20 }]}>התחנות בדרך</Text>
+        <View style={{ paddingHorizontal: 20, paddingBottom: 6 }}><OwnBusiness /></View>
         <JourneyPath />
       </View>
       <Section header="מה שנשאר ביד">

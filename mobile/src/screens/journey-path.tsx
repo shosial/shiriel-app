@@ -101,6 +101,7 @@ export function JourneyPath() {
               {isOpen ? (
                 <>
                   <Text style={[type.callout as any, { color: c.secondaryLabel, writingDirection: "rtl" }]}>{s.promise}</Text>
+                  <Text style={[type.callout as any, { color: c.label, writingDirection: "rtl", marginTop: 6 }]}><Text style={{ fontFamily: font.bold }}>בעסק שלך: </Text>{s.own}</Text>
                   <Steps steps={s.steps} />
                 </>
               ) : asset ? <Text style={[type.subhead as any, { color: c.secondaryLabel, writingDirection: "rtl" }]}>{`יוצאים עם: ${asset}`}</Text> : null}

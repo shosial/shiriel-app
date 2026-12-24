@@ -4,7 +4,7 @@ import { createStore } from "./store";
 import { useUser } from "./user";
 
 export type Start = "zero" | "learned" | "clients";
-export type Stuck = "begin" | "reach" | "price" | "camera" | "tools";
+export type Stuck = "begin" | "content" | "reach" | "price" | "camera" | "tools";
 export type PathAnswers = { goal: string; start: Start; stuck: Stuck; minutes: number };
 
 export const startOptions: { key: Start; label: string; line: string }[] = [
@@ -12,13 +12,19 @@ export const startOptions: { key: Start; label: string; line: string }[] = [
   { key: "learned", label: "כבר למדתי", line: "יש ידע, ועוד אין לקוחות קבועים" },
   { key: "clients", label: "כבר יש לקוחות", line: "עובדים עם לקוח אחד לפחות, ורוצים לגדול" },
 ];
-// lessonId: the lesson that comes first in the path because of this answer
-export const stuckOptions: { key: Stuck; label: string; lessonId: string }[] = [
-  { key: "begin", label: "לא ברור מאיפה מתחילים", lessonId: "mindset-3" },
-  { key: "reach", label: "לפנות לעסקים ולהביא לקוחות", lessonId: "acquisition-2" },
-  { key: "price", label: "לדבר על מחיר", lessonId: "sales-psychology-3" },
-  { key: "camera", label: "להופיע מול מצלמה", lessonId: "mindset-1" },
-  { key: "tools", label: "הטכנולוגיה והכלים", lessonId: "ai-marketing-3" },
+// What is most stuck decides the first task, and why it is the first (24.12.2026). The answer goes to the root of what is
+// stuck and not to its technique: content that is stuck starts with whom it talks to. After it the ten stages go on in order.
+// later: the same answer from someone who already learned or works with clients. stage: from 0, never optional for them.
+type First = { lessonId: string; why: string };
+export const stuckOptions: { key: Stuck; label: string; first: First; later?: First; stage?: number }[] = [
+  { key: "begin", label: "לא ברור מאיפה מתחילים", first: { lessonId: "mindset-3", why: "קודם מבינים מה התפקיד שלך מול בעל עסק. משם כל השאר מסתדר." } },
+  { key: "content", label: "התוכן שלי לא מביא פניות", stage: 4, first: { lessonId: "strategy-1", why: "תוכן נתקע לרוב כי לא ברור למי מדברים. מתחילים משם." },
+    later: { lessonId: "organic-6", why: "לפני שמצלמים עוד, מוצאים באיזה שלב אנשים הולכים לאיבוד." } },
+  { key: "reach", label: "לפנות לעסקים ולהביא לקוחות", first: { lessonId: "strategy-2", why: "קל יותר לפנות כשיש משפט אחד שמסביר מה מציעים." },
+    later: { lessonId: "acquisition-2", why: "מתחילים מהודעה אחת שאפשר לשלוח כבר היום." } },
+  { key: "price", label: "לדבר על מחיר", first: { lessonId: "sales-psychology-3", why: "קל יותר לומר מחיר כשיודעים כמה זה שווה לעסק." } },
+  { key: "camera", label: "להופיע מול מצלמה", stage: 5, first: { lessonId: "mindset-1", why: "לא מחכים לביטחון. מתחילים מסטורי אחד קטן." } },
+  { key: "tools", label: "הטכנולוגיה והכלים", first: { lessonId: "ai-marketing-3", why: "קודם רואים מה הכלים באמת יודעים לעשות, ומה לא." } },
 ];
 export const minuteOptions = [15, 30, 60, 120];
 export const goalExamples = [
@@ -42,13 +48,15 @@ export function usePath(): PathAnswers {
 
 export const startLabel = (k: Start) => startOptions.find(o => o.key === k)!.label;
 export const stuckOption = (k: Stuck) => stuckOptions.find(o => o.key === k)!;
+export const firstTask = (a: PathAnswers): First => { const o = stuckOption(a.stuck); return (a.start !== "zero" && o.later) || o.first; };
 // stages (from 0) that are optional for a later start: the hands are known already, the head is not (24.12.2026)
-export const optionalStages: Record<Start, number[]> = { zero: [], learned: [4, 5], clients: [0, 4, 5, 6] };
+const knownStages: Record<Start, number[]> = { zero: [], learned: [4, 5], clients: [0, 4, 5, 6] };
+export const optionalStages = (a: PathAnswers) => knownStages[a.start].filter(i => i !== stuckOption(a.stuck).stage);
 export const firstStage: Record<Start, number> = { zero: 0, learned: 0, clients: 1 };
 
 // a rough estimate only: about 60 hours of work in the whole path, five days a week, less for a later start
-export const weeksAt = (minutes: number, start: Start) =>
-  Math.max(4, Math.round((60 * (1 - optionalStages[start].length / 10)) / ((minutes * 5) / 60)));
+export const weeksAt = (a: PathAnswers) =>
+  Math.max(4, Math.round((60 * (1 - optionalStages(a).length / 10)) / ((a.minutes * 5) / 60)));
 
 // the monthly sum inside the goal, when one was written ("₪10,000 בחודש")
 export const goalSum = (goal: string) => {

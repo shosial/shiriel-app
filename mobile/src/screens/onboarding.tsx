@@ -9,9 +9,10 @@ import { useRouter } from "expo-router";
 import Animated, { FadeIn, FadeInDown } from "react-native-reanimated";
 import { Press, tap } from "@/components/press";
 import { Button } from "@/components/form";
+import { OwnBusiness } from "@/components/own-business";
 import { useColors, heroFill } from "@/theme/colors";
 import { font, type } from "@/theme/type";
-import { goalExamples, minuteOptions, path, startOptions, stuckOption, stuckOptions, weeksAt, type PathAnswers } from "@/data/path";
+import { goalExamples, minuteOptions, path, startOptions, stuckOptions, weeksAt, type PathAnswers } from "@/data/path";
 import { stepKind } from "@/data/journey";
 import { buildStages } from "@/data/mine";
 import { user, useUser } from "@/data/user";
@@ -50,13 +51,14 @@ function Built({ a, name, onDone, edit }: { a: PathAnswers; name: string; onDone
     <View style={{ gap: 22 }}>
       <Animated.View entering={FadeIn.duration(300)} style={{ gap: 6 }}>
         <Text accessibilityRole="header" style={[type.largeTitle as any, { color: c.label }]}>{name ? `${name}, זה המסלול שלך` : "זה המסלול שלך"}</Text>
-        <Text style={[type.body as any, { color: c.secondaryLabel, lineHeight: 26 }]}>{`״${a.goal}״. ${perDayText(a.minutes)} ביום, בערך ${weeksText(weeksAt(a.minutes, a.start))}.`}</Text>
+        <Text style={[type.body as any, { color: c.secondaryLabel, lineHeight: 26 }]}>{`״${a.goal}״. ${perDayText(a.minutes)} ביום, בערך ${weeksText(weeksAt(a))}.`}</Text>
       </Animated.View>
       <Animated.View entering={FadeInDown.delay(1700).duration(420)} style={{ ...heroFill(c), borderRadius: 22, borderCurve: "continuous", padding: 22, gap: 16 }}>
         <View style={{ gap: 6 }}>
           <Text style={[type.subhead as any, { color: c.heroSub, fontFamily: font.bold }]}>והמשימה הראשונה שלך היום היא זו</Text>
           <Text style={{ fontFamily: font.display, fontSize: 26, lineHeight: 32, color: c.onHero, writingDirection: "rtl" }}>{step.title}</Text>
-          <Text style={[type.callout as any, { color: c.heroSub }]}>{`${stepKind[step.kind]}${step.minutes ? ` · ${minutesText(step.minutes)}` : ""}, כי זה מה שהכי תקוע: ${stuckOption(a.stuck).label}`}</Text>
+          <Text style={[type.callout as any, { color: c.heroSub }]}>{`${stepKind[step.kind]}${step.minutes ? ` · ${minutesText(step.minutes)}` : ""}`}</Text>
+          {step.first ? <Text style={[type.callout as any, { color: c.onHero, writingDirection: "rtl" }]}>{step.first}</Text> : null}
         </View>
         <Press onPress={onDone} label={edit ? "חזרה למסלול" : "מתחילים"}>
           <View style={{ backgroundColor: c.cta, borderRadius: 14, paddingVertical: 15, alignItems: "center" }}>
@@ -64,6 +66,7 @@ function Built({ a, name, onDone, edit }: { a: PathAnswers; name: string; onDone
           </View>
         </Press>
       </Animated.View>
+      <Animated.View entering={FadeIn.delay(2100).duration(420)}><OwnBusiness /></Animated.View>
       <View style={{ gap: 0 }}>
         {stages.map((s, i) => (
           <Animated.View key={s.id} entering={FadeInDown.delay(250 + i * 130).duration(300)} style={{ flexDirection: "row", gap: 14 }}>
