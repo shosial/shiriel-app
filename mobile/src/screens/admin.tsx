@@ -5,7 +5,7 @@
 // Privacy (as in the academy system): the team sees progress, calls and analyses, never the students' clients'
 // names, phones or private notes; clients show as numbers only.
 import { useEffect, useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Pressable, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";
@@ -74,6 +74,7 @@ function Bar({ value, color }: { value: number; color: any }) {
 
 function Kpis({ go }: { go: (t: Tab) => void }) {
   const c = useColors();
+  const { width } = useWindowDimensions();
   return (
     <View style={{ marginHorizontal: 20, flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
       {kpis.map((k, i) => {
@@ -82,7 +83,7 @@ function Kpis({ go }: { go: (t: Tab) => void }) {
           <Press key={k.id} role="link" label={`${k.label}: ${k.value}`} onPress={() => go(k.href as Tab)}
             style={[{ flexGrow: 1, flexBasis: "45%", borderRadius: 20, borderCurve: "continuous", padding: 16, gap: 2 },
               hero ? heroFill(c) : { backgroundColor: c.cell, borderWidth: 1, borderColor: c.separator, ...lift(c) }]}>
-            <Text style={{ fontFamily: font.black, fontSize: 30, lineHeight: 36, color: hero ? c.onHero : c.label, writingDirection: "ltr", textAlign: "right" }}>{k.value}</Text>
+            <Text style={{ fontFamily: font.black, fontSize: width < 360 ? 25 : 30, lineHeight: 36, color: hero ? c.onHero : c.label, writingDirection: "ltr", textAlign: "right" }}>{k.value}</Text>
             <Text style={{ fontFamily: font.bold, fontSize: 15, color: hero ? c.onHero : c.label }}>{k.label}</Text>
             <Text style={[type.footnote as any, { color: hero ? c.heroSub : c.secondaryLabel }]}>{k.sub}</Text>
           </Press>

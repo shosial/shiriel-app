@@ -26,7 +26,7 @@ export function Booking() {
           <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 14, padding: 16, gap: 10 }}>
             <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>הקישור שלך</Text>
             <Text selectable style={{ fontFamily: font.num, fontSize: 15, color: c.label, writingDirection: "ltr", textAlign: "right" }}>{booking.link}</Text>
-            <View style={{ flexDirection: "row", gap: 10 }}>
+            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
               <Button title="העתקה" outline sf="doc.on.doc" md="content_copy" onPress={() => setDone("הקישור הועתק")} />
               <Button title="לביו באינסטגרם" outline onPress={() => setDone("הקישור הועתק. מדביקים אותו בביו")} />
             </View>

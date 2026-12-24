@@ -32,7 +32,7 @@ export function StoryChallenge() {
 
       {today ? <Today d={today} onDone={() => challenge.toggle(today.day)} onLesson={() => open(today.lessonId)} /> : (
         <Card bg={c.hero}>
-          <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>סיימת את השבוע</Text>
+          <Text style={[type.footnote as any, { color: c.heroAccent, fontFamily: font.bold }]}>סיימת את השבוע</Text>
           <Text style={{ fontFamily: font.display, fontSize: 24, lineHeight: 30, color: c.onHero }}>עכשיו בודקים מה עבד</Text>
           {weekReview.map((q, n) => (
             <Text key={n} style={[type.callout as any, { color: c.onHero }]}>{n + 1}. {q}</Text>
@@ -62,15 +62,15 @@ function Today({ d, onDone, onLesson }: { d: ChallengeDay; onDone: () => void; o
   const lesson = courseLessons.find(l => l.id === d.lessonId);
   return (
     <Card bg={c.hero}>
-      <Text style={[type.footnote as any, { color: c.secondaryLabel, fontFamily: font.bold }]}>המשימה של היום · יום {d.day}</Text>
+      <Text style={[type.footnote as any, { color: c.heroSub, fontFamily: font.bold }]}>המשימה של היום · יום {d.day}</Text>
       <Text style={{ fontFamily: font.display, fontSize: 24, lineHeight: 30, color: c.onHero, writingDirection: "rtl" }}>{d.title}</Text>
       <Text style={[type.callout as any, { color: c.onHero }]}>{d.task}</Text>
       <View style={{ gap: 4 }}>
         {d.steps.map((s, n) => <Text key={n} style={[type.subhead as any, { color: c.heroSub }]}>• {s}</Text>)}
       </View>
       <View style={{ backgroundColor: c.cell, borderRadius: 14, padding: 14, gap: 4 }}>
-        <Text style={[type.caption as any, { color: c.heroSub, fontFamily: font.bold }]}>אפשר להגיד בערך כך</Text>
-        <Text style={[type.callout as any, { color: c.onHero }]}>{d.sample}</Text>
+        <Text style={[type.caption as any, { color: c.secondaryLabel, fontFamily: font.bold }]}>אפשר להגיד בערך כך</Text>
+        <Text style={[type.callout as any, { color: c.label }]}>{d.sample}</Text>
       </View>
       {d.sticker ? <Text style={[type.subhead as any, { color: c.onHero }]}>מדבקה: {d.sticker}</Text> : null}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 18, flexWrap: "wrap" }}>
