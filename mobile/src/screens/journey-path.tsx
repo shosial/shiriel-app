@@ -48,9 +48,10 @@ function Steps({ steps }: { steps: JourneyStep[] }) {
             {s.minutes ? <Text style={{ fontFamily: font.num, fontSize: 14, color: c.secondaryLabel }}>{minutesText(s.minutes)}</Text> : null}
           </View>
         );
+        const why = isNext && s.first ? <Text style={[type.subhead as any, { color: c.secondaryLabel, marginStart: 72, paddingBottom: 8, writingDirection: "rtl" }]}>{s.first}</Text> : null;
         const href = s.lessonId ? `/lesson/${s.lessonId}` as Href : s.href;
         return href ? (
-          <Press key={s.id} role="link" label={s.title} onPress={() => router.push(href)}>{row}</Press>
+          <Press key={s.id} role="link" label={s.title} onPress={() => router.push(href)}>{row}{why}</Press>
         ) : (
           <View key={s.id}>
             {row}

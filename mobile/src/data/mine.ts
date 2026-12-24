@@ -8,7 +8,7 @@ import * as demo from "./demo";
 import * as sample from "./journey";
 import type { JourneyStep, Milestone, Stage } from "./journey";
 import { findLesson, streak as sampleStreak } from "./lessons";
-import { coreStages, training } from "./training";
+import { coreStages, stageOf, training } from "./training";
 import { findDrill } from "./practice";
 import { assets, findAsset, isReady, portfolio } from "./portfolio";
 
@@ -174,6 +174,10 @@ export function buildStages(a: PathAnswers, done: Record<string, string> = {}, l
   const start = firstTask(a);
   const stuck = start.lessonId;
   const optional = optionalStages(a);
+  // when the first task was brought forward from a later stage, it says so, and where the path goes on after it: otherwise the
+  // task of today and the path seem to contradict each other (Shiriel, 24.12.2026)
+  const from = stageOf(stuck)?.number;
+  const why = from && from !== first + 1 ? `${start.why} זה שיעור משלב ${from}, שהקדמנו בשבילך. אחריו ממשיכים לפי הסדר, משלב ${first + 1}.` : start.why;
   return training.map((p, i) => {
     // what is most stuck comes first, and from there the stages go on in their order
     const order = i === first ? [stuck, ...p.core.filter(x => x !== stuck)] : p.core.filter(x => x !== stuck);
@@ -183,7 +187,7 @@ export function buildStages(a: PathAnswers, done: Record<string, string> = {}, l
       const stepId = `${p.id}-${rest}`;
       if (kind === "l") {
         const l = findLesson(rest);
-        steps.push({ id: stepId, kind: "lesson", title: l.title, lessonId: rest, minutes: Math.max(1, Math.round(l.chapters.reduce((s, ch) => s + ch.video, 0) / 60)), done: lessonsDone.includes(rest), first: rest === stuck ? start.why : undefined });
+        steps.push({ id: stepId, kind: "lesson", title: l.title, lessonId: rest, minutes: Math.max(1, Math.round(l.chapters.reduce((s, ch) => s + ch.video, 0) / 60)), done: lessonsDone.includes(rest), first: rest === stuck ? why : undefined });
       } else if (kind === "p") {
         steps.push({ id: stepId, kind: "practice", title: rest === "talk" ? "סימולציה: שיחת אבחון עם בעל עסק" : `להחליט: ${findDrill(rest)!.title}`, href: rest === "talk" ? "/simulation" : `/drill/${rest}`, minutes: 4, done: !!done[`p-${rest}`] });
       } else if (kind === "a") {

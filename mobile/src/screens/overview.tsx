@@ -15,13 +15,17 @@ import { useColors, lift, heroFill } from "@/theme/colors";
 import { font, type } from "@/theme/type";
 import { shekel, today } from "@/data/demo";
 import { stepKind } from "@/data/journey";
+import { stageOf } from "@/data/training";
 import { comeback, identityLine } from "@/data/identity";
 import { dateLabel, greeting, isoDay, mine, useJourney, useMoney, useFocus, useQuiet, useReached, useSince, useStreak } from "@/data/mine";
 import { useName, useUser } from "@/data/user";
 import { talk } from "@/data/together";
 import { streakText, minutesText, outOf, stepsText } from "@/data/format";
 
-type Step = { id: string; text: string; why?: string; first?: string; lessonId?: string; href?: Href; milestone?: boolean };
+type Step = { id: string; text: string; stage?: string; why?: string; first?: string; lessonId?: string; href?: Href; milestone?: boolean };
+
+// every task says which stage of the path it is from
+const withStage = (s: Step) => (s.stage ? `${s.stage} · ${s.why}` : s.why);
 
 // today's one task, the step after it, and whether today's was already done: the sample student's day, or the user's own path
 function useDay() {
@@ -30,9 +34,9 @@ function useDay() {
   const focus = useFocus();
   const [closed, setClosed] = useState<string[]>([]);
   const [rest, setRest] = useState(false);
-  const own: Step[] = j.stages.slice(j.current).flatMap(s => s.steps.filter(x => !x.done).map(x => ({
+  const own: Step[] = j.stages.slice(j.current).flatMap(s => s.steps.filter(x => !x.done).map(x => ({ stage: `שלב ${(x.lessonId && x.first && stageOf(x.lessonId)?.number) || j.stages.indexOf(s) + 1}`,
     id: x.id, text: x.title, first: x.first, lessonId: x.lessonId, href: x.lessonId ? `/lesson/${x.lessonId}` as Href : x.href, milestone: x.kind === "milestone",
-    why: x.kind === "lesson" ? `שיעור · ${minutesText(x.minutes ?? 5)}` : x.minutes ? `${stepKind[x.kind]} · ${minutesText(x.minutes)}` : x.kind === "asset" ? "נכנס לתיק העבודות שלך" : `${stepKind[x.kind]} · ${s.title}`,
+    why: x.kind === "lesson" ? `שיעור · ${minutesText(x.minutes ?? 5)}` : x.minutes ? `${stepKind[x.kind]} · ${minutesText(x.minutes)}` : x.kind === "asset" ? "נכנס לתיק העבודות שלך" : stepKind[x.kind],
   })));
   const all = j.stages.flatMap(s => s.steps);
   const kept = all.find(s => s.id === focus);
@@ -74,7 +78,7 @@ function TodayCard({ step, more, onDone }: { step?: Step; more?: () => void; onD
         <Animated.View key={step.id} entering={FadeIn.duration(320)} style={{ gap: 8 }}>
           <Text style={[type.subhead as any, { color: c.heroSub, fontFamily: font.bold }]}>המשימה של היום</Text>
           <Text style={{ fontFamily: font.display, fontSize: 28, lineHeight: 35, color: c.onHero, writingDirection: "rtl" }}>{step.text}</Text>
-          {step.why ? <Text style={[type.callout as any, { color: c.heroSub }]}>{step.why}</Text> : null}
+          {step.why ? <Text style={[type.callout as any, { color: c.heroSub }]}>{withStage(step)}</Text> : null}
           {step.first ? <Text style={[type.callout as any, { color: c.onHero, writingDirection: "rtl" }]}>{step.first}</Text> : null}
         </Animated.View>
       ) : (
@@ -152,7 +156,7 @@ function NextStep({ step, tomorrow }: { step?: Step; tomorrow: boolean }) {
       <View style={{ flex: 1, gap: 3 }}>
         <Text style={[type.footnote as any, { color: c.secondaryLabel, fontFamily: font.bold }]}>{tomorrow ? "המשימה של מחר כבר מחכה" : "הצעד הבא"}</Text>
         <Text style={[type.headline as any, { color: c.label, fontSize: 19, lineHeight: 25, writingDirection: "rtl" }]}>{step.text}</Text>
-        {step.why ? <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{step.why}</Text> : null}
+        {step.why ? <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{withStage(step)}</Text> : null}
       </View>
       <Icon sf="chevron.forward" md="chevron_left" size={16} color={c.tertiaryLabel} weight="semibold" />
     </Press>
