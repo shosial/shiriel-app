@@ -12,6 +12,7 @@ import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
 import { challenge, challengeDays, todayIndex, useChallenge, weekReview, type ChallengeDay } from "@/data/story-challenge";
 import { courseLessons } from "@/content";
+import { outOf } from "@/data/format";
 import { player } from "./lesson/player";
 
 export function StoryChallenge() {
@@ -25,13 +26,13 @@ export function StoryChallenge() {
   return (
     <Screen back title="אתגר סטורי של שבוע" subtitle="שבעה ימים, משימה אחת קטנה כל יום. מתרגלים את מה שלמדנו על סטורי, ובסוף בודקים מה עבד.">
       <View style={{ paddingHorizontal: 20, gap: 8 }}>
-        <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>{done.size} מתוך {challengeDays.length} ימים</Text>
+        <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>{outOf(done.size, challengeDays.length)} ימים</Text>
         <Progress value={done.size / challengeDays.length} />
       </View>
 
       {today ? <Today d={today} onDone={() => challenge.toggle(today.day)} onLesson={() => open(today.lessonId)} /> : (
         <Card bg={c.hero}>
-          <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>סיימתם את השבוע</Text>
+          <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>סיימת את השבוע</Text>
           <Text style={{ fontFamily: font.display, fontSize: 24, lineHeight: 30, color: c.onHero }}>עכשיו בודקים מה עבד</Text>
           {weekReview.map((q, n) => (
             <Text key={n} style={[type.callout as any, { color: c.onHero }]}>{n + 1}. {q}</Text>

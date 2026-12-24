@@ -45,7 +45,7 @@ export function TemplateDetail({ id }: { id: string }) {
           style={{ fontFamily: font.regular, fontSize: 17, lineHeight: 26, color: c.label, textAlign: "right", writingDirection: "rtl", minHeight: 160 }} />
       </View>
       {asksHours ? (
-        <Fields header="שעות המענה שלך" footer="בוחרים שעות שמתאימות לחיים שלכם, והן נכנסות להודעה.">
+        <Fields header="שעות המענה שלך" footer="בוחרים שעות שמתאימות לחיים שלך, והן נכנסות להודעה.">
           <Field label="שעות" value={hours} onChange={setHours} placeholder="למשל ראשון עד חמישי, 18:00-21:00" last />
         </Fields>
       ) : null}

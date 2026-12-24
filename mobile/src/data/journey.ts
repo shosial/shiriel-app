@@ -19,11 +19,11 @@ export const milestones: Milestone[] = [
   { id: "m2", title: "שיחת המכירה הראשונה", mark: "02", date: "06.11", hint: "דיברת עם לקוח ראשון" },
   { id: "m3", title: "הלקוח הראשון", mark: "03", date: "09.11", hint: "מישהו אמר כן" },
   { id: "m4", title: "₪1,000 הראשונים", mark: "1K", date: "12.11", hint: "הכסף הראשון מהעסק שלך" },
-  { id: "m5", title: "7 ימים ברצף", mark: "7", date: "15.11", hint: "שבוע שלם בלי לוותר" },
+  { id: "m5", title: "שבוע ברצף", mark: "7", date: "15.11", hint: "שבוע שלם בלי לוותר" },
   { id: "m6", title: "3 לקוחות קבועים", mark: "3", hint: "עוד לקוח אחד" },
   { id: "m7", title: "30 ימים ברצף", mark: "30", hint: "חודש של צעדים קטנים" },
   { id: "m8", title: "₪5,000 בחודש", mark: "5K", hint: "חצי מהיעד" },
-  { id: "m9", title: "₪10,000 בחודש", mark: "10K", hint: "היעד הגדול" },
+  { id: "m9", title: "₪10,000 בחודש", mark: "10K", hint: "ציון דרך להכנסה חודשית, לפי מה שנרשם בכסף שלי" },
 ];
 
 // the goal the user set when joining, and money by month (paid = marked as paid by the client)

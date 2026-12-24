@@ -9,7 +9,7 @@
 export type TrainingStage = { id: string; title: string; promise: string; own: string; core: string[]; more: string[] };
 
 export const training: TrainingStage[] = [
-  { id: "j1", title: "זהות ומיינדסט", promise: "מי אתם מול בעל עסק, ומה עושים כשמפחיד",
+  { id: "j1", title: "זהות ומיינדסט", promise: "מה התפקיד שלך מול בעל עסק, ומה עושים כשמפחיד",
     own: "ממלאים על העסק שלך את שאלון האפיון שאחר כך נותנים ללקוח.",
     core: ["mindset-3", "mindset-1", "p:fear", "strategy-6", "a:business", "a:identity", "m:יש לי כיוון"],
     more: ["mindset-2"] },
@@ -37,7 +37,7 @@ export const training: TrainingStage[] = [
     own: "בודקים איזה תוכן שלך הביא פניות, ומה עושים איתו הלאה.",
     core: ["paid-1", "paid-8", "t:לבדוק כמה אנשים פנו אליך השבוע, ומאיזה תוכן", "p:campaign", "a:campaign", "m:יודעים לקרוא קמפיין"],
     more: ["paid-2", "paid-3", "paid-4", "paid-5", "paid-6", "paid-7", "paid-9", "paid-10", "basics-4", "basics-5", "basics-6"] },
-  { id: "j8", title: "מכירה ותמחור", promise: "פנייה, שיחה, מחיר, ולקוח ראשון שמשלם",
+  { id: "j8", title: "מכירה ותמחור", promise: "פנייה, שיחה, מחיר, ומה עונים ל״יקר לי״",
     own: "פונים ליותר עסקים, כשכבר יש לך עמוד, הצעה ועבודות להראות.",
     core: ["acquisition-2", "t:לשלוח 5 הודעות ראשונות", "sales-1", "sales-psychology-3", "p:value", "a:script", "t:לקיים שיחת היכרות אחת", "sales-5", "a:offer", "p:refusal", "m:הלקוח הראשון"],
     more: ["sales-2", "sales-3", "sales-4", "sales-psychology-1", "sales-psychology-2", "client-psychology-1", "management-1", "packages-3", "management-3"] },
@@ -47,11 +47,11 @@ export const training: TrainingStage[] = [
     more: ["client-work-3", "client-psychology-2", "ai-marketing-6"] },
   { id: "j10", title: "בניית העסק שלך", promise: "חבילות, הכנסה קבועה, ומתי להביא עזרה",
     own: "קובעים את החבילות והמחירים שלך, וכמה לקוחות צריך.",
-    core: ["packages-2", "a:packages", "management-2", "management-4", "m:₪10,000 בחודש"],
+    core: ["packages-2", "a:packages", "management-2", "management-4", "m:היעד החודשי שלך"],
     more: ["client-work-4", "setup-1", "setup-2", "setup-3", "finance-1", "finance-2", "ai-marketing-2", "ai-marketing-3", "ai-marketing-4", "ai-marketing-5"] },
 ];
 
-// the first paying client closes stage 8
+// the core path: stages 1 to 8, from who I am to the first client
 export const coreStages = 8;
 
 export const isLesson = (entry: string) => entry[1] !== ":";

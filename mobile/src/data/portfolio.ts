@@ -15,7 +15,7 @@ export const assets: Asset[] = [
     { key: "goal", label: "לאן רוצים להגיע, ועד מתי", hint: "למשל: 3 לקוחות קבועים עד הקיץ", number: true },
     { key: "step", label: "הצעד של השבוע", hint: "דבר אחד קטן" },
   ] },
-  { id: "identity", title: "המשפט שלי", line: "מי אתם מול בעל עסק, בארבע שורות", lessonId: "mindset-3", fields: [
+  { id: "identity", title: "המשפט שלי", line: "מה התפקיד שלך מול בעל עסק, בארבע שורות", lessonId: "mindset-3", fields: [
     { key: "who", label: "למי אני עוזר/ת", hint: "איזה עסקים, ולמה דווקא הם" },
     { key: "change", label: "מה משתנה אצלם", hint: "התוצאה, לא הפעולות" },
     { key: "start", label: "ממה אני מתחיל/ה", hint: "למשל: קודם מבינים איפה הכסף נתקע" },
@@ -45,14 +45,14 @@ export const assets: Asset[] = [
   { id: "strategy", title: "אסטרטגיה לדוגמה", line: "עמוד אחד. קודם לעסק שלך, ואז לעסק אמיתי שמכירים", lessonId: "strategy-7", fields: [
     { key: "who", label: "הלקוח האידיאלי והבעיה שלו", hint: "במילים שלו" },
     { key: "goal", label: "היעד, במספר", hint: "למשל: מ-2 קבוצות בחודש ל-6", number: true },
-    { key: "rivals", label: "מה המתחרים עושים", hint: "שלוש שורות, ממה שבדקתם בעצמכם" },
+    { key: "rivals", label: "מה המתחרים עושים", hint: "שלוש שורות, ממה שבדקת בעצמך" },
     { key: "different", label: "במה העסק שונה", hint: "משפט אחד" },
     { key: "content", label: "שלושה כיווני תוכן", hint: "כל אחד מחובר ליעד" },
   ] },
   { id: "works", title: "שלוש עבודות לדוגמה", line: "גם לפני לקוח ראשון", lessonId: "acquisition-1", fields: [
-    { key: "one", label: "עבודה ראשונה", hint: "מה הבעיה הייתה, מה עשיתם, וקישור" },
-    { key: "two", label: "עבודה שנייה", hint: "מה הבעיה הייתה, מה עשיתם, וקישור" },
-    { key: "three", label: "עבודה שלישית", hint: "מה הבעיה הייתה, מה עשיתם, וקישור" },
+    { key: "one", label: "עבודה ראשונה", hint: "מה הבעיה הייתה, מה עשית, וקישור" },
+    { key: "two", label: "עבודה שנייה", hint: "מה הבעיה הייתה, מה עשית, וקישור" },
+    { key: "three", label: "עבודה שלישית", hint: "מה הבעיה הייתה, מה עשית, וקישור" },
   ] },
   { id: "campaign", title: "דוח קמפיין והחלטה", line: "מה המספרים אומרים, ומה עושים מחר", lessonId: "paid-8", fields: [
     { key: "worth", label: "כמה שווה פנייה לעסק", hint: "לפי מה שלקוח משאיר, וכמה פניות נסגרות", number: true },
@@ -60,7 +60,7 @@ export const assets: Asset[] = [
     { key: "learned", label: "מה הבנו", hint: "משפט אחד" },
     { key: "tomorrow", label: "מה עושים מחר בבוקר", hint: "מה מגדילים, מה עוצרים, מה משנים" },
   ] },
-  { id: "script", title: "תסריט שיחה", line: "השיחה שלכם, במילים שלכם", lessonId: "sales-1", fields: [
+  { id: "script", title: "תסריט שיחה", line: "השיחה שלך, במילים שלך", lessonId: "sales-1", fields: [
     { key: "open", label: "פתיחה", hint: "מה יקרה בשיחה, במשפט" },
     { key: "ask", label: "שלוש שאלות", hint: "מה המצב, מה מפריע, לאן רוצים להגיע" },
     { key: "mirror", label: "סיכום במילים של הלקוח", hint: "״אם הבנתי נכון...״" },
@@ -72,12 +72,12 @@ export const assets: Asset[] = [
     { key: "goal", label: "המטרה של הלקוח", hint: "במילים שלו, עם מספר", number: true },
     { key: "in", label: "מה כלול", hint: "במספרים: כמה, מה, וכל כמה זמן" },
     { key: "out", label: "מה לא כלול", hint: "למשל תקציב מודעות" },
-    { key: "price", label: "המחיר", hint: "מספר אחד ברור, לפי המחירון שלכם", number: true },
+    { key: "price", label: "המחיר", hint: "מספר אחד ברור, לפי המחירון שלך", number: true },
     { key: "next", label: "הצעד הבא", hint: "עד מתי ההצעה בתוקף, ומתי מתחילים" },
   ] },
-  { id: "results", title: "תוצאה מתועדת", line: "לפני, אחרי, ומה עשיתם באמצע", lessonId: "client-work-2", fields: [
+  { id: "results", title: "תוצאה מתועדת", line: "לפני, אחרי, ומה עשית באמצע", lessonId: "client-work-2", fields: [
     { key: "before", label: "לפני", hint: "המספר ביום שהתחלתם", number: true },
-    { key: "did", label: "מה עשיתם", hint: "שתיים או שלוש פעולות" },
+    { key: "did", label: "מה עשית", hint: "שתיים או שלוש פעולות" },
     { key: "after", label: "אחרי", hint: "המספר עכשיו, ותוך כמה זמן", number: true },
   ] },
   { id: "recommendation", title: "המלצה", line: "במילים של הלקוח, עם אישור להציג", lessonId: "acquisition-1", fields: [

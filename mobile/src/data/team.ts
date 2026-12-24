@@ -25,7 +25,7 @@ export const kpis = [
   { id: "active", label: "תלמידים פעילים", value: "31", sub: "מתוך 38", href: "students" },
   { id: "new", label: "הצטרפו השבוע", value: "4", sub: "2 מקמפיין, 2 מהמלצה", href: "students" },
   { id: "waiting", label: "מחכים לתשובה", value: "5", sub: "3 שאלות, 2 ניתוחים", href: "requests" },
-  { id: "income", label: "הכנסות בדצמבר", value: "₪18,460", sub: "יעד ₪25,000", href: "payments" },
+  { id: "income", label: "הכנסות בדצמבר", value: "₪13,036", sub: "יעד ₪15,000", href: "payments" },
 ] as const;
 
 // how many students are on each stage of the path (where they stop)
@@ -40,10 +40,10 @@ export const requests = [
 ];
 
 export const payments = [
-  { id: "p1", who: "שיר ד.", plan: "advanced" as PlanId, amount: 590, date: "16.12", state: "שולם" },
-  { id: "p2", who: "תומר ג.", plan: "base" as PlanId, amount: 290, date: "15.12", state: "שולם" },
-  { id: "p3", who: "ליה ב.", plan: "advanced" as PlanId, amount: 590, date: "14.12", state: "נכשל, נשלחה תזכורת" },
-  { id: "p4", who: "רון ש.", plan: "personal" as PlanId, amount: 1900, date: "10.12", state: "שולם" },
+  { id: "p1", who: "שיר ד.", plan: "advanced" as PlanId, amount: 327, date: "16.12", state: "שולם" },
+  { id: "p2", who: "תומר ג.", plan: "base" as PlanId, amount: 127, date: "15.12", state: "שולם" },
+  { id: "p3", who: "ליה ב.", plan: "advanced" as PlanId, amount: 327, date: "14.12", state: "נכשל, נשלחה תזכורת" },
+  { id: "p4", who: "רון ש.", plan: "personal" as PlanId, amount: 1997, date: "10.12", state: "שולם" },
 ];
 
 export const team = [

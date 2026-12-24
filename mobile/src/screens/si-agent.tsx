@@ -21,7 +21,7 @@ export function SiAgentScreen({ id }: { id: string }) {
   const lesson = courseLessons.find(l => l.id === agent.lessonId);
   return (
     <Screen back title={agent.title} subtitle={agent.line}>
-      <Fields header="מה הסוכן צריך ממך" footer="אפשר למלא רק חלק. הסוכן ישאל על מה שחסר.">
+      <Fields header="מה הסוכן צריך ממך" footer="אפשר למלא רק חלק, והסוכן ישאל על מה שחסר. ככל שהפרטים מדויקים יותר, צריך פחות סבבים.">
         {agent.bring.map((b, i) => <Field key={b} label={b} placeholder="לכתוב או להדביק כאן" multiline last={i === agent.bring.length - 1} />)}
       </Fields>
       <Buttons><Button flex title="לתת לסוכן לעבוד" onPress={() => setSent(true)} /></Buttons>
@@ -30,7 +30,7 @@ export function SiAgentScreen({ id }: { id: string }) {
         <Text style={[type.callout as any, { color: c.onSoft, writingDirection: "rtl" }]}>{sent ? `זו גרסת היכרות, ולכן עוד אין תשובה. כשהסוכן יחובר, כאן יופיע: ${agent.output}.` : `${agent.output}.`}</Text>
       </View>
       {lesson ? (
-        <Section header="השיעור שמלמד את זה" footer="הסוכנים כלולים בכל חבילה, ולא דורשים חשבון או מנוי אחר. מה שהסוכן כותב בודקים, ואת ההחלטה מקבלים אתם.">
+        <Section header="השיעור שמלמד את זה" footer="הסוכנים כלולים בכל חבילה, עד המכסה החודשית. מה שהסוכן כותב כדאי לבדוק, וההחלטה תמיד שלך.">
           <Row title={lesson.title} subtitle={lesson.course} onPress={() => { player.setForm("video"); router.push(`/lesson/${lesson.id}`); }} />
         </Section>
       ) : null}

@@ -5,7 +5,7 @@ built on the "recruitment app" of the academy (shosial/recruitment-app, which st
 Users get access after paying (Morning payment page → email added to the allowed list), then log in with email + one-time code.
 
 ## Must keep
-- Hebrew, RTL, Israel time (Asia/Jerusalem), week = Sunday to Saturday. UI text uses general language for women and men (since 28.11.2026: infinitive or plural, not feminine only), simple and conversational.
+- Hebrew, RTL, Israel time (Asia/Jerusalem), week = Sunday to Saturday. UI text speaks to ONE person, in words that fit women and men (since 24.12.2026: "שלך", "לך", infinitive; never "אתם/שלכם", never masculine or feminine only), simple and conversational. The recorded lessons still speak in the plural.
 - Split by area from day one: one routes file per area in `src/routes/`, one schema file per area in `src/db/schema/`
   (`999-lockdown.sql` stays last), one front-end module per area in `public/js/`. Never grow one giant file.
 - Security from day one: `/api` closed by default (`src/http/security.js`), cross-site writes get 403,
@@ -47,8 +47,8 @@ Users get access after paying (Morning payment page → email added to the allow
   screen is shared by all tabs (`src/app/(home,path,learn,talk,work)`) and opens in the current one; one tap on a tab lands
   on its main screen. Home holds THREE things only: today's one task, the step after it, one number that moves.
   The streak stands under the greeting on home, in gold; one day off a week does not break it. Counted words go through `data/format.ts` ("יום אחד", never "1 ימים").
-  The student builds their own business first and it is their first client (`components/own-business.tsx`, `own` in `data/training.ts`). Never promise results.
-  The screen "איך זה עובד" before the questions is in Shiriel's exact words: do not reword it. Home is mounted behind the questions, so nothing may be chosen there before `onboarded`.
+  The student builds their own business first and it is their first client (`components/own-business.tsx`, `own` in `data/training.ts`). Never promise income, clients or time to a result: what is promised is a path, tools and steps. Weeks are study time.
+  The screen "איך זה עובד" before the questions is the method in five stations, from Shiriel's brief: do not change it without Shiriel. Home is mounted behind the questions, so nothing may be chosen there before `onboarded`.
   "What is most stuck" picks the first task and says why (`data/path.ts`); after it the ten stages keep their order.
   Daily loop (`screens/overview.tsx`, `data/mine.ts`): one task a day, a check that drops in, tomorrow's task waiting,
   what changed since yesterday, a celebration for a finished stage or a milestone.
@@ -59,7 +59,9 @@ Users get access after paying (Morning payment page → email added to the allow
   one stage, every stage ends in an asset for the portfolio. Add a lesson = place it there (tested).
   The brand facing the user is Si only ("העוזר של Si", "סוכני Si"): never name the model or its maker on a screen.
   Never invent testimonials, results or market prices; examples are marked as examples.
-  Packages (`src/data/plans.ts`, `docs/packages.md`): all content is open in every package; only the people features lock.
+  Packages (`src/data/plans.ts`, `docs/packages.md`): prices from Shiriel (24.12.2026), always the founders' price WITH the regular price after it and the total. No free package: only the diagnosis and the guides are free. All content is open in every package; only the people features lock.
+  Si's assistant has a monthly quota (`data/usage.ts`), always shown, with a word at 80%.
+  "מסלול הליבה" = stages 1 to 8; in ללמוד the other lessons are folded under "להעמקה".
   Stores: `data/store.ts`, read with `x.useStore()` (a hook named just `use` is cached by the React compiler).
   The app opens with the logo animation (`src/components/intro.tsx`).
   Team dashboard "ניהול המערכת" (`screens/admin.tsx`, `data/team.ts`): a team member switches between the team view and
