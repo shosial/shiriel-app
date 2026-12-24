@@ -10,8 +10,6 @@ on:
       ios:
         description: iPhone testers (comma-separated, or none)
         default: "maya"
-  push: # TEMPORARY: checks that both builds work, without testers. Removed before the merge.
-    branches: [claude/project-thread-rod6tt]
 permissions:
   contents: read
 env:
@@ -30,7 +28,6 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: { path: app-src, persist-credentials: false }
       - name: The Claude secret is there
-        if: github.event_name == 'workflow_dispatch'
         env: { HAS: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}" }
         run: '[ "$HAS" = true ] || { echo "::error::The CLAUDE_CODE_OAUTH_TOKEN secret is missing"; exit 1; }'
       - id: m
@@ -86,7 +83,6 @@ jobs:
 
   android:
     needs: [plan, build-android]
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -141,7 +137,6 @@ jobs:
 
   ios:
     needs: [plan, build-ios]
-    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-15
     timeout-minutes: 90
     strategy:
