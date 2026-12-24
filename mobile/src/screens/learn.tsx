@@ -16,7 +16,7 @@ import { Empty } from "@/components/empty";
 import { useColors, heroFill, lift } from "@/theme/colors";
 import { font, type } from "@/theme/type";
 import { useUser } from "@/data/user";
-import { minutesText, outOf } from "@/data/format";
+import { lessonsText, minutesText, outOf } from "@/data/format";
 import { audioLessons, findLesson, fmt, isRead } from "@/data/lessons";
 import { useItems } from "@/data/library";
 import { useJourney, useLessonsDone } from "@/data/mine";
@@ -94,7 +94,7 @@ function StageCard({ stage, number, here, done }: { stage: TrainingStage; number
           <View style={{ flex: 1, gap: 2 }}>
             <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{`שלב ${number}`}{here ? " · כאן עכשיו" : ""}</Text>
             <Text style={[type.title3 as any, { color: c.label, writingDirection: "rtl" }]}>{stage.title}</Text>
-            <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{finished ? `${outOf(finished, ids.length)} שיעורים` : `${ids.length} שיעורים`}</Text>
+            <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{finished ? `${outOf(finished, ids.length)} שיעורים` : lessonsText(ids.length)}</Text>
           </View>
           <Icon sf={open ? "chevron.up" : "chevron.down"} md={open ? "expand_less" : "expand_more"} size={22} color={c.secondaryLabel} />
         </View>

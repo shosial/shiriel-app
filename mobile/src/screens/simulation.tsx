@@ -69,7 +69,7 @@ export function Simulation() {
             <Text style={[type.callout as any, { color: c.secondaryLabel, lineHeight: 24 }]}>{found.has("stuck") ? "גיל ביקש פוסטים. מה שהוא צריך קודם הוא תשובה מהירה למי שכבר פונה. את זה רואה רק מי ששואל." : "נשאר לגלות איפה הכסף נתקע. שווה לנסות שוב, ולשאול מה קורה אחרי שמישהי פונה."}</Text>
           </View>
           <Buttons>
-            <Button flex title="לכתוב אבחון לעסק אמיתי" onPress={() => router.push("/asset/diagnosis")} />
+            <Button flex title="לאבחן את העסק שלי" onPress={() => router.push("/asset/diagnosis")} />
             <Button outline title="עוד פעם" onPress={() => setPicks([])} />
           </Buttons>
         </Animated.View>

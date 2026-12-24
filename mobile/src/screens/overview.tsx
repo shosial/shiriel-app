@@ -1,7 +1,7 @@
 // "היום שלי": the home screen, three things only (24.12.2026): today's one task on the black card, the step that comes
 // after it, and the number that is moving. Everything else is behind the other tabs.
 // The daily loop: one task a day. Finishing it drops in a check, moves the number, and tomorrow's task is already waiting.
-// Reaching the end of a stage or a milestone opens a short celebration. The number also says what changed since yesterday.
+// The days in a row stand under the greeting. Reaching the end of a stage or a milestone opens a short celebration. The number also says what changed since yesterday.
 import { useEffect, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import Animated, { FadeIn, FadeInDown, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming, ZoomIn } from "react-native-reanimated";
@@ -19,26 +19,27 @@ import { comeback, identityLine } from "@/data/identity";
 import { dateLabel, greeting, isoDay, mine, useJourney, useMoney, useFocus, useQuiet, useReached, useSince, useStreak } from "@/data/mine";
 import { useName, useUser } from "@/data/user";
 import { talk } from "@/data/together";
-import { daysText, minutesText, outOf, stepsText } from "@/data/format";
+import { streakText, minutesText, outOf, stepsText } from "@/data/format";
 
-type Step = { id: string; text: string; why?: string; lessonId?: string; href?: Href; milestone?: boolean };
+type Step = { id: string; text: string; why?: string; first?: string; lessonId?: string; href?: Href; milestone?: boolean };
 
 // today's one task, the step after it, and whether today's was already done: the sample student's day, or the user's own path
 function useDay() {
-  const { sample } = useUser();
+  const { sample, onboarded } = useUser();
   const j = useJourney();
   const focus = useFocus();
   const [closed, setClosed] = useState<string[]>([]);
   const [rest, setRest] = useState(false);
   const own: Step[] = j.stages.slice(j.current).flatMap(s => s.steps.filter(x => !x.done).map(x => ({
-    id: x.id, text: x.title, lessonId: x.lessonId, href: x.lessonId ? `/lesson/${x.lessonId}` as Href : x.href, milestone: x.kind === "milestone",
+    id: x.id, text: x.title, first: x.first, lessonId: x.lessonId, href: x.lessonId ? `/lesson/${x.lessonId}` as Href : x.href, milestone: x.kind === "milestone",
     why: x.kind === "lesson" ? `שיעור · ${minutesText(x.minutes ?? 5)}` : x.minutes ? `${stepKind[x.kind]} · ${minutesText(x.minutes)}` : x.kind === "asset" ? "נכנס לתיק העבודות שלך" : `${stepKind[x.kind]} · ${s.title}`,
   })));
   const all = j.stages.flatMap(s => s.steps);
   const kept = all.find(s => s.id === focus);
   const first = own[0]?.id;
+  // home is already mounted behind the welcome questions, so nothing is chosen before they are answered.
   // chosen once a day; chosen again only when the path was changed and the task is no longer on it
-  useEffect(() => { if (!sample && first && !kept) mine.setFocus(first); }, [sample, first, !!kept]);
+  useEffect(() => { if (onboarded && !sample && first && !kept) mine.setFocus(first); }, [onboarded, sample, first, !!kept]);
   if (sample) {
     const open: Step[] = today.steps.filter(s => !s.done && !closed.includes(s.id)).map(s => ({ id: s.id, text: s.text, why: s.why }));
     return { task: rest ? undefined : open[0], next: open[rest ? 0 : 1], finish: (id: string) => { setClosed([...closed, id]); setRest(true); }, more: () => setRest(false) };
@@ -74,13 +75,14 @@ function TodayCard({ step, more, onDone }: { step?: Step; more?: () => void; onD
           <Text style={[type.subhead as any, { color: c.heroSub, fontFamily: font.bold }]}>המשימה של היום</Text>
           <Text style={{ fontFamily: font.display, fontSize: 28, lineHeight: 35, color: c.onHero, writingDirection: "rtl" }}>{step.text}</Text>
           {step.why ? <Text style={[type.callout as any, { color: c.heroSub }]}>{step.why}</Text> : null}
+          {step.first ? <Text style={[type.callout as any, { color: c.onHero, writingDirection: "rtl" }]}>{step.first}</Text> : null}
         </Animated.View>
       ) : (
         <View key="done" style={{ gap: 14 }}>
           <DoneMark />
           <View style={{ gap: 4 }}>
             <Text style={{ fontFamily: font.display, fontSize: 28, lineHeight: 35, color: c.onHero, writingDirection: "rtl" }}>עשית את של היום</Text>
-            <Text style={[type.callout as any, { color: c.heroSub }]}>{streak.days > 1 ? `${daysText(streak.days)} ברצף. אפשר לסגור את הטלפון.` : "היום הראשון נספר. מחר ממשיכים מכאן."}</Text>
+            <Text style={[type.callout as any, { color: c.heroSub }]}>{streak.days > 1 ? `${streakText(streak.days)}. אפשר לסגור את הטלפון.` : "היום הראשון נספר. מחר ממשיכים מכאן."}</Text>
           </View>
           {/* a word from the community: an example until the real one is connected, and marked so */}
           <Press role="link" label="הודעה לדוגמה מהקהילה" onPress={() => router.push("/together")}>
@@ -104,6 +106,33 @@ function TodayCard({ step, more, onDone }: { step?: Step; more?: () => void; onD
         </Press>
       ) : null}
     </Animated.View>
+  );
+}
+
+// the days in a row, right under the greeting: the reason to come back tomorrow (Shiriel, 24.12.2026). Gold, because it is
+// something achieved; today's ring stays open until today's task is done.
+function StreakLine() {
+  const c = useColors();
+  const router = useRouter();
+  const { days, week, todayIndex } = useStreak();
+  const now = week[todayIndex];
+  const line = now ? "היום כבר נספר. מחר ממשיכים את הרצף." : days ? "משימה אחת היום, והרצף ממשיך." : "המשימה של היום פותחת רצף חדש.";
+  const letters = ["א", "ב", "ג", "ד", "ה", "ו", "ש"];
+  return (
+    <Press role="link" label={`${days ? `${streakText(days)}. ` : ""}${line}`} onPress={() => router.push("/milestones")} style={{ marginHorizontal: 20, gap: 12 }}>
+      <View style={{ gap: 1 }}>
+        <Text style={{ fontFamily: font.display, fontSize: 24, lineHeight: 30, color: days ? c.accent : c.label, writingDirection: "rtl" }}>{days ? streakText(days) : "הרצף מתחיל היום"}</Text>
+        <Text style={[type.callout as any, { color: c.secondaryLabel, writingDirection: "rtl" }]}>{line}</Text>
+      </View>
+      <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+        {letters.map((d, i) => (
+          <View key={d} style={{ width: 34, height: 34, borderRadius: 17, alignItems: "center", justifyContent: "center", backgroundColor: week[i] ? c.accent : "transparent", borderWidth: week[i] ? 0 : i === todayIndex ? 2.5 : 1, borderColor: i === todayIndex ? c.accent : c.separator }}>
+            {week[i] ? <Icon sf="checkmark" md="check" size={17} color={c.cell} weight="bold" />
+              : <Text style={{ fontFamily: i === todayIndex ? font.bold : font.regular, fontSize: 15, color: i === todayIndex ? c.label : c.secondaryLabel }}>{d}</Text>}
+          </View>
+        ))}
+      </View>
+    </Press>
   );
 }
 
@@ -146,7 +175,6 @@ function Moving() {
   const box = useBox();
   const money = useMoney();
   const j = useJourney();
-  const streak = useStreak();
   const now = money.now.total;
   const before = money.months[money.months.length - 2]?.total ?? 0;
   const paid = now > 0;
@@ -167,7 +195,7 @@ function Moving() {
           <Grow part={Math.min(1, part)} />
         </View>
       ) : null}
-      <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{line}{streak.days > 1 ? ` ${paid ? "·" : ""} ${daysText(streak.days)} ברצף` : ""}</Text>
+      <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{line}</Text>
     </Press>
   );
 }
@@ -194,6 +222,7 @@ export function Overview() {
           <Text accessibilityRole="header" style={[type.largeTitle as any, { color: c.label }]}>{name ? `${hello}, ${name}` : hello}</Text>
           <Text style={[type.callout as any, { color: c.secondaryLabel }]}>{quiet && !sample ? comeback : identityLine(isoDay())}</Text>
         </View>
+        <StreakLine />
         <TodayCard step={task} more={next && more} onDone={onDone} />
         <NextStep step={next} tomorrow={!task} />
         <Moving />

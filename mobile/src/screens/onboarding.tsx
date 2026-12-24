@@ -1,5 +1,6 @@
 // The short welcome for a new user (24.12.2026), and the same questions again from "לערוך את מה שכתבתי".
-// Four questions, one per screen: where they start, what is most stuck now, how much time a day, and the goal in their
+// First how it works: the student builds a business of their own (Shiriel's words). Then the first step in building it:
+// four questions, one per screen: where they start, what is most stuck now, how much time a day, and the goal in their
 // own words. Then the path is built in front of them, stage by stage, from the answers, down to today's first task.
 // The name is optional and stays on the device. "לראות דוגמה מלאה" opens the app with the sample student's data.
 import { useState } from "react";
@@ -9,11 +10,12 @@ import { useRouter } from "expo-router";
 import Animated, { FadeIn, FadeInDown } from "react-native-reanimated";
 import { Press, tap } from "@/components/press";
 import { Button } from "@/components/form";
+import { HowItWorks } from "@/components/own-business";
 import { useColors, heroFill } from "@/theme/colors";
 import { font, type } from "@/theme/type";
-import { goalExamples, minuteOptions, path, startOptions, stuckOption, stuckOptions, weeksAt, type PathAnswers } from "@/data/path";
+import { goalExamples, minuteOptions, path, startOptions, stuckOptions, weeksAt, type PathAnswers } from "@/data/path";
 import { stepKind } from "@/data/journey";
-import { buildStages } from "@/data/mine";
+import { buildStages, mine } from "@/data/mine";
 import { user, useUser } from "@/data/user";
 import { minutesText, perDayText, weeksText } from "@/data/format";
 
@@ -33,10 +35,10 @@ function Choice({ text, line, on, onPress }: { text: string; line?: string; on: 
 }
 
 const questions = [
-  { title: "מאיפה מתחילים?", line: "כדי שהמסלול יתחיל במקום הנכון." },
-  { title: "מה הכי תקוע עכשיו?", line: "עם זה נתחיל." },
-  { title: "כמה זמן יש ביום?", line: "גם מעט זמן מספיק. אפשר לשנות בכל רגע." },
-  { title: "מה היעד שלך?", line: "במילים שלך: כמה, עד מתי, ומה זה ישנה." },
+  { title: "איפה העסק שלך היום?", line: "גם אם יש רק רצון, זו נקודת התחלה." },
+  { title: "מה הכי תקוע בו עכשיו?", line: "עם זה נתחיל." },
+  { title: "כמה זמן ביום יש לך לבנות אותו?", line: "גם מעט זמן מספיק. אפשר לשנות בכל רגע." },
+  { title: "לאן העסק שלך צריך להגיע?", line: "במילים שלך: כמה, עד מתי, ומה זה ישנה." },
 ];
 
 // the ten stages appear one by one, and it all ends in one thing: today's first task (24.12.2026)
@@ -49,14 +51,15 @@ function Built({ a, name, onDone, edit }: { a: PathAnswers; name: string; onDone
   return (
     <View style={{ gap: 22 }}>
       <Animated.View entering={FadeIn.duration(300)} style={{ gap: 6 }}>
-        <Text accessibilityRole="header" style={[type.largeTitle as any, { color: c.label }]}>{name ? `${name}, זה המסלול שלך` : "זה המסלול שלך"}</Text>
-        <Text style={[type.body as any, { color: c.secondaryLabel, lineHeight: 26 }]}>{`״${a.goal}״. ${perDayText(a.minutes)} ביום, בערך ${weeksText(weeksAt(a.minutes, a.start))}.`}</Text>
+        <Text accessibilityRole="header" style={[type.largeTitle as any, { color: c.label }]}>{name ? `${name}, ככה בונים את העסק שלך` : "ככה בונים את העסק שלך"}</Text>
+        <Text style={[type.body as any, { color: c.secondaryLabel, lineHeight: 26 }]}>{`״${a.goal}״. ${perDayText(a.minutes)} ביום, בערך ${weeksText(weeksAt(a))}.`}</Text>
       </Animated.View>
       <Animated.View entering={FadeInDown.delay(1700).duration(420)} style={{ ...heroFill(c), borderRadius: 22, borderCurve: "continuous", padding: 22, gap: 16 }}>
         <View style={{ gap: 6 }}>
           <Text style={[type.subhead as any, { color: c.heroSub, fontFamily: font.bold }]}>והמשימה הראשונה שלך היום היא זו</Text>
           <Text style={{ fontFamily: font.display, fontSize: 26, lineHeight: 32, color: c.onHero, writingDirection: "rtl" }}>{step.title}</Text>
-          <Text style={[type.callout as any, { color: c.heroSub }]}>{`${stepKind[step.kind]}${step.minutes ? ` · ${minutesText(step.minutes)}` : ""}, כי זה מה שהכי תקוע: ${stuckOption(a.stuck).label}`}</Text>
+          <Text style={[type.callout as any, { color: c.heroSub }]}>{`${stepKind[step.kind]}${step.minutes ? ` · ${minutesText(step.minutes)}` : ""}`}</Text>
+          {step.first ? <Text style={[type.callout as any, { color: c.onHero, writingDirection: "rtl" }]}>{step.first}</Text> : null}
         </View>
         <Press onPress={onDone} label={edit ? "חזרה למסלול" : "מתחילים"}>
           <View style={{ backgroundColor: c.cta, borderRadius: 14, paddingVertical: 15, alignItems: "center" }}>
@@ -90,8 +93,8 @@ export function Onboarding({ edit }: { edit?: boolean }) {
   const who = useUser();
   const [a, setA] = useState<PathAnswers>(saved);
   const [name, setName] = useState(who.name);
-  // -1: the welcome; 0-3: the questions; 4: the path is built
-  const [step, setStep] = useState(edit ? 0 : -1);
+  // -2: how it works; -1: the name; 0-3: the questions; 4: the path is built
+  const [step, setStep] = useState(edit ? 0 : -2);
   // nothing is chosen for a new user until they tap
   const [picked, setPicked] = useState<Record<number, boolean>>(edit ? { 0: true, 1: true, 2: true } : {});
   const pick = (patch: Partial<PathAnswers>) => { setA({ ...a, ...patch }); setPicked({ ...picked, [step]: true }); };
@@ -100,7 +103,7 @@ export function Onboarding({ edit }: { edit?: boolean }) {
   const next = () => {
     if (!ready) return;
     tap();
-    if (step === 3) { const clean = { ...a, goal: a.goal.trim() }; setA(clean); path.set(clean); }
+    if (step === 3) { const clean = { ...a, goal: a.goal.trim() }; setA(clean); path.set(clean); mine.repick(); }
     setStep(step + 1);
   };
   const finish = () => {
@@ -122,11 +125,11 @@ export function Onboarding({ edit }: { edit?: boolean }) {
         </View>
       ) : null}
 
-      {step < 0 ? (
+      {step === -2 ? <Animated.View entering={FadeIn.duration(300)} style={{ flex: 1, justifyContent: "center" }}><HowItWorks /></Animated.View> : step < 0 ? (
         <Animated.View entering={FadeIn.duration(300)} style={{ flex: 1, justifyContent: "center", gap: 22 }}>
           <View style={{ gap: 10 }}>
-            <Text accessibilityRole="header" style={[type.largeTitle as any, { color: c.label }]}>ברוכים הבאים</Text>
-            <Text style={[type.body as any, { color: c.secondaryLabel, lineHeight: 26 }]}>ארבע שאלות קצרות, פחות מדקה, ובסוף מחכה מסלול אישי עם הצעד הראשון להיום.</Text>
+            <Text accessibilityRole="header" style={[type.largeTitle as any, { color: c.label }]}>הצעד הראשון בעסק שלך</Text>
+            <Text style={[type.body as any, { color: c.secondaryLabel, lineHeight: 26 }]}>ארבע שאלות קצרות על העסק שלך, פחות מדקה. מהתשובות נבנית הדרך, ובסוף מחכה המשימה הראשונה.</Text>
           </View>
           <View style={{ gap: 8 }}>
             <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>איך לקרוא לך? (לא חובה)</Text>
@@ -162,10 +165,10 @@ export function Onboarding({ edit }: { edit?: boolean }) {
       {step < 4 ? (
         <View style={{ gap: 14 }}>
           <View style={{ flexDirection: "row", gap: 10 }}>
-            {step > 0 || (edit && step === 0) ? <Button outline title={step === 0 ? "ביטול" : "הקודם"} onPress={back} /> : null}
-            <View style={{ flex: 1, opacity: ready ? 1 : 0.45 }}><Button title={step < 0 ? "מתחילים" : step === 3 ? "לבנות את המסלול" : "הבא"} onPress={next} /></View>
+            {step >= -1 && !(edit && step < 0) ? <Button outline title={edit && step === 0 ? "ביטול" : "הקודם"} onPress={back} /> : null}
+            <View style={{ flex: 1, opacity: ready ? 1 : 0.45 }}><Button title={step === -2 ? "מתחילים לבנות" : step === -1 ? "לשאלה הראשונה" : step === 3 ? "לבנות את המסלול" : "הבא"} onPress={next} /></View>
           </View>
-          {step < 0 ? (
+          {step === -2 ? (
             <Press label="לראות דוגמה מלאה" onPress={() => user.set({ onboarded: true, sample: true })} style={{ alignSelf: "center", padding: 8 }}>
               <Text style={[type.callout as any, { color: c.label, textDecorationLine: "underline" }]}>לראות קודם דוגמה מלאה</Text>
             </Press>

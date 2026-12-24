@@ -65,6 +65,7 @@ export function Streak({ extra = 0 }: { extra?: number }) {
   const c = useColors();
   const streak = useStreak();
   const days = ["א", "ב", "ג", "ד", "ה", "ו", "ש"];
+  const free = streak.freezes ? " יום חופש אחד בשבוע לא שובר אותו." : "";
   // a finished lesson counts today, unless today is already counted
   const add = extra > 0 && !streak.week[streak.todayIndex] ? 1 : 0;
   const week = streak.week.map((d, i) => d || (extra > 0 && i === streak.todayIndex));
@@ -73,9 +74,9 @@ export function Streak({ extra = 0 }: { extra?: number }) {
       <View style={{ flexDirection: "row", alignItems: "baseline", gap: 10 }}>
         <Text style={{ fontFamily: font.numLight, fontSize: 40, lineHeight: 44, color: c.label }}>{streak.days + add}</Text>
         <View style={{ flex: 1 }}>
-          <Text style={[type.headline as any, { color: c.label }]}>ימים ברצף</Text>
+          <Text style={[type.headline as any, { color: c.label }]}>{streak.days + add === 1 ? "יום ברצף" : "ימים ברצף"}</Text>
           <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>
-            {extra ? "היום נספר." : streak.week[streak.todayIndex] ? `היום כבר נספר. יש לכם ${streak.freezes} יום חופש השבוע, למקרה שצריך.` : `צעד אחד היום שומר על הרצף. יש לכם ${streak.freezes} יום חופש השבוע.`}
+            {extra ? "היום נספר." : streak.week[streak.todayIndex] ? `היום כבר נספר.${free}` : `צעד אחד היום שומר על הרצף.${free}`}
           </Text>
         </View>
       </View>

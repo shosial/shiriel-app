@@ -7,6 +7,10 @@ const count = (n: number, one: string, two: string, many: string) =>
 export const hoursText = (n: number) => count(n, `שעה${NB}אחת`, "שעתיים", "שעות");
 export const weeksText = (n: number) => count(n, `שבוע${NB}אחד`, "שבועיים", "שבועות");
 export const daysText = (n: number) => count(n, `יום${NB}אחד`, "יומיים", "ימים");
+export const streakText = (n: number) => `${daysText(n)}${NB}ברצף`;
+export const lessonsText = (n: number) => count(n, `שיעור${NB}אחד`, `שני${NB}שיעורים`, "שיעורים");
+export const clientsText = (n: number) => count(n, `לקוח${NB}אחד`, `שני${NB}לקוחות`, "לקוחות");
+export const callsText = (n: number) => count(n, `שיחה${NB}אחת`, `שתי${NB}שיחות`, "שיחות");
 export const stepsText = (n: number) => count(n, `צעד${NB}אחד`, `שני${NB}צעדים`, "צעדים");
 export const minutesText = (n: number) => `${n}${NB}דק׳`;
 export const perDayText = (minutes: number) => (minutes < 60 ? `${minutes}${NB}דקות` : hoursText(minutes / 60));

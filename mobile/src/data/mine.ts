@@ -3,7 +3,7 @@
 // Kept on this device only until the server exists (data/store.ts).
 import { createStore } from "./store";
 import { user, useUser } from "./user";
-import { firstStage, goalSum, optionalStages, usePath, stuckOption, type PathAnswers } from "./path";
+import { firstStage, firstTask, goalSum, optionalStages, usePath, type PathAnswers } from "./path";
 import * as demo from "./demo";
 import * as sample from "./journey";
 import type { JourneyStep, Milestone, Stage } from "./journey";
@@ -64,6 +64,8 @@ export const mine = {
     if (!user.get().sample && !store.get().lessons.includes(lessonId)) store.set({ lessons: [...store.get().lessons, lessonId], ...won(`שיעור: ${findLesson(lessonId).title}`) });
   },
   setFocus(stepId: string) { store.set({ focus: { date: isoDay(), id: stepId } }); },
+  // the answers changed, so today's task is chosen again from them, unless today is already done
+  repick() { if (!store.get().days.includes(isoDay())) store.set({ focus: undefined }); },
   // the first look of the day keeps where the last one started, for "מה השתנה מאז אתמול"
   opened(stepsDone: number) {
     const { visit } = store.get();
@@ -103,11 +105,18 @@ export function useStreak() {
   if (useUser().sample) return sampleStreak;
   const now = isoDay();
   const has = new Set(m.days);
+  const sunday = (iso: string) => shift(iso, -at(iso).getUTCDay());
   let day = has.has(now) ? now : shift(now, -1);
   let days = 0;
-  while (has.has(day)) { days += 1; day = shift(day, -1); }
+  // one day off in a week does not break the streak (and is not counted in it)
+  const off = new Set<string>();
+  for (; ; day = shift(day, -1)) {
+    if (has.has(day)) days += 1;
+    else if (!off.has(sunday(day)) && has.has(shift(day, -1))) off.add(sunday(day));
+    else break;
+  }
   const todayIndex = at(now).getUTCDay();
-  return { days, todayIndex, freezes: 1, week: Array.from({ length: 7 }, (_, i) => has.has(shift(now, i - todayIndex))) };
+  return { days, todayIndex, freezes: off.has(sunday(now)) ? 0 : 1, week: Array.from({ length: 7 }, (_, i) => has.has(shift(now, i - todayIndex))) };
 }
 
 export function useMoney() {
@@ -160,9 +169,11 @@ export function useReached(): Reached | undefined {
 // The ten stages come from data/training.ts; the answers decide which are optional and what comes first.
 export function buildStages(a: PathAnswers, done: Record<string, string> = {}, lessonsDone: string[] = [], filled: ReturnType<typeof portfolio.get>["filled"] = {}): Stage[] {
   const first = firstStage[a.start];
-  const stuck = stuckOption(a.stuck).lessonId;
+  const start = firstTask(a);
+  const stuck = start.lessonId;
+  const optional = optionalStages(a);
   return training.map((p, i) => {
-    // what is most stuck comes first
+    // what is most stuck comes first, and from there the stages go on in their order
     const order = i === first ? [stuck, ...p.core.filter(x => x !== stuck)] : p.core.filter(x => x !== stuck);
     const steps: JourneyStep[] = [];
     for (const entry of order) {
@@ -170,7 +181,7 @@ export function buildStages(a: PathAnswers, done: Record<string, string> = {}, l
       const stepId = `${p.id}-${rest}`;
       if (kind === "l") {
         const l = findLesson(rest);
-        steps.push({ id: stepId, kind: "lesson", title: l.title, lessonId: rest, minutes: Math.max(1, Math.round(l.chapters.reduce((s, ch) => s + ch.video, 0) / 60)), done: lessonsDone.includes(rest) });
+        steps.push({ id: stepId, kind: "lesson", title: l.title, lessonId: rest, minutes: Math.max(1, Math.round(l.chapters.reduce((s, ch) => s + ch.video, 0) / 60)), done: lessonsDone.includes(rest), first: rest === stuck ? start.why : undefined });
       } else if (kind === "p") {
         steps.push({ id: stepId, kind: "practice", title: rest === "talk" ? "סימולציה: שיחת אבחון עם בעל עסק" : `להחליט: ${findDrill(rest)!.title}`, href: rest === "talk" ? "/simulation" : `/drill/${rest}`, minutes: 4, done: !!done[`p-${rest}`] });
       } else if (kind === "a") {
@@ -182,7 +193,7 @@ export function buildStages(a: PathAnswers, done: Record<string, string> = {}, l
         steps.push({ id: `${p.id}-m`, kind: "milestone", title: rest, done: !!done[`${p.id}-m`] || (i < coreStages - 1 && steps.every(s => s.done)) });
       }
     }
-    return { id: p.id, title: p.title, promise: p.promise, plan: "base", optional: optionalStages[a.start].includes(i), steps };
+    return { id: p.id, title: p.title, promise: p.promise, own: p.own, plan: "base", optional: optional.includes(i), steps };
   });
 }
 
@@ -209,7 +220,7 @@ export function useJourney() {
     const reached = (ok: boolean) => (ok ? "הושג" : undefined);
     const best = Math.max(...money.months.map(x => x.total));
     return ({
-      m1: step("j8-לשלוח 5 הודעות ראשונות"), m2: step("j8-לקיים שיחת היכרות אחת"), m3: step("j8-m"), m4: reached(best >= 1000), m5: reached(streak.days >= 7),
+      m1: step("j5-לפנות לעסק אחד מהרשימה, עם מה שכבר בנית") || step("j8-לשלוח 5 הודעות ראשונות"), m2: step("j8-לקיים שיחת היכרות אחת"), m3: step("j8-m"), m4: reached(best >= 1000), m5: reached(streak.days >= 7),
       m6: step("j9-m"), m7: reached(streak.days >= 30), m8: reached(best >= 5000), m9: step("j10-m") || reached(best >= 10000),
     } as Record<string, string | undefined>)[mId] || undefined;
   };

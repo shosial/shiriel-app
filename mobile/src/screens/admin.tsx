@@ -19,6 +19,7 @@ import { setViewAs } from "@/theme/look";
 import { training as stages } from "@/data/training";
 import { planName } from "@/data/plans";
 import { kpis, payments, requests, stageCounts, stateLabel, team, teamStudents, type StudentRow } from "@/data/team";
+import { callsText, clientsText, streakText } from "@/data/format";
 
 type Tab = "overview" | "students" | "requests" | "payments" | "more";
 
@@ -165,7 +166,7 @@ function Students() {
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={[type.headline as any, { color: c.label }]}>{s.name}</Text>
-                <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>חבילת {planName(s.plan)} · נכנס {s.lastActive}{s.streak ? ` · ${s.streak} ימים ברצף` : ""}</Text>
+                <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>חבילת {planName(s.plan)} · נכנס {s.lastActive}{s.streak ? ` · ${streakText(s.streak)}` : ""}</Text>
               </View>
               {stateChip(c, s.state)}
             </View>
@@ -173,7 +174,7 @@ function Students() {
               <Text style={[type.footnote as any, { color: c.label }]}>שלב {s.stage}: {stages[s.stage - 1]?.title} · {Math.round(s.stageProgress * 100)}%</Text>
               <Bar value={(s.stage - 1 + s.stageProgress) / stages.length} color={c.tint} />
             </View>
-            <Text style={[type.footnote as any, { color: c.tertiaryLabel }]}>{s.clients} לקוחות · {s.calls} שיחות</Text>
+            <Text style={[type.footnote as any, { color: c.tertiaryLabel }]}>{clientsText(s.clients)} · {callsText(s.calls)}</Text>
           </View>
         ))}
       </View>

@@ -3,10 +3,18 @@
 // Each asset is a short form with the parts taught in its lesson; it is kept on this device and can be sent as text.
 import { createStore } from "./store";
 
-export type AssetId = "identity" | "numbers" | "diagnosis" | "message" | "strategy" | "works" | "campaign" | "script" | "offer" | "results" | "recommendation" | "packages";
+export type AssetId = "business" | "identity" | "numbers" | "diagnosis" | "message" | "strategy" | "works" | "campaign" | "script" | "offer" | "results" | "recommendation" | "packages";
 export type Asset = { id: AssetId; title: string; line: string; lessonId: string; fields: { key: string; label: string; hint: string; number?: boolean }[] };
 
 export const assets: Asset[] = [
+  { id: "business", title: "אפיון העסק שלי", line: "השאלון שנותנים ללקוח, והפעם עליך", lessonId: "strategy-6", fields: [
+    { key: "offer", label: "מה העסק שלי נותן", hint: "במשפט אחד, גם אם עוד לא מדויק" },
+    { key: "who", label: "למי", hint: "איזה עסקים, ומה הכי מפריע להם" },
+    { key: "strong", label: "במה אני טוב/ה, ומה קשה לי", hint: "החוזקה אומרת מה להציע, הקושי אומר מה לבנות" },
+    { key: "now", label: "איפה העסק היום", hint: "כמה לקוחות, כמה פניות בחודש. גם 0 הוא מספר", number: true },
+    { key: "goal", label: "לאן רוצים להגיע, ועד מתי", hint: "למשל: 3 לקוחות קבועים עד הקיץ", number: true },
+    { key: "step", label: "הצעד של השבוע", hint: "דבר אחד קטן" },
+  ] },
   { id: "identity", title: "המשפט שלי", line: "מי אתם מול בעל עסק, בארבע שורות", lessonId: "mindset-3", fields: [
     { key: "who", label: "למי אני עוזר/ת", hint: "איזה עסקים, ולמה דווקא הם" },
     { key: "change", label: "מה משתנה אצלם", hint: "התוצאה, לא הפעולות" },
@@ -14,26 +22,27 @@ export const assets: Asset[] = [
     { key: "no", label: "מה אני אומר/ת לעצמי אחרי סירוב", hint: "משפט אחד, והפעולה שבאה אחריו" },
   ] },
   { id: "numbers", title: "דף המספרים", line: "איך עסק אחד מרוויח, ומה צריך לזוז", lessonId: "finance-4", fields: [
-    { key: "business", label: "העסק, ומה הכי משתלם לו למכור", hint: "עסק שמכירים, או דוגמה" },
+    { key: "business", label: "העסק, ומה הכי משתלם לו למכור", hint: "העסק שלך. אם עוד אין לך מחיר, עסק שמכירים" },
     { key: "left", label: "כמה נשאר ממכירה אחת", hint: "מחיר פחות עלות", number: true },
     { key: "even", label: "כמה מכירות מכסות את החודש", hint: "הוצאות קבועות חלקי מה שנשאר ממכירה", number: true },
     { key: "cost", label: "כמה עולה להביא לקוח", hint: "כל הוצאות השיווק חלקי הלקוחות החדשים", number: true },
     { key: "move", label: "המספר שצריך לזוז", hint: "מכמה לכמה, ועד מתי", number: true },
   ] },
-  { id: "diagnosis", title: "אבחון עסק", line: "איפה הכסף נתקע, ומה המספר שצריך לזוז", lessonId: "strategy-7", fields: [
-    { key: "business", label: "העסק", hint: "איזה עסק זה, ומה הכי משתלם לו למכור" },
-    { key: "customer", label: "הלקוח שלו", hint: "מי קונה, ומה קורה אצלו רגע לפני" },
-    { key: "stuck", label: "איפה הכסף נתקע", hint: "באיזה שלב אנשים הולכים לאיבוד, ואיך רואים את זה" },
-    { key: "number", label: "המספר שצריך לזוז", hint: "מכמה לכמה, ועד מתי", number: true },
+  { id: "diagnosis", title: "אבחון העסק שלי", line: "מה תקוע אצלך, ומה המספר שצריך לזוז", lessonId: "strategy-8", fields: [
+    { key: "business", label: "מה הכי משתלם לי למכור", hint: "שירות אחד, לא רשימה" },
+    { key: "customer", label: "הלקוח שלי", hint: "איזה עסק קונה, ומה קורה אצלו רגע לפני" },
+    { key: "stuck", label: "איפה זה נתקע אצלי", hint: "לא רואים אותי, רואים ולא פונים, או מדברים ולא סוגרים" },
+    { key: "number", label: "המספר שצריך לזוז", hint: "למשל: מ-0 פניות בשבוע ל-3, עד סוף החודש", number: true },
+    { key: "offer", label: "ההצעה שלי במשפט אחד", hint: "למי, מה משתנה אצלו, ואיך" },
     { key: "first", label: "הצעד הראשון", hint: "דבר אחד שעושים כבר השבוע" },
   ] },
-  { id: "message", title: "דף מסר", line: "למי מדברים, ומה גורם להם לעצור", lessonId: "copywriting-1", fields: [
+  { id: "message", title: "דף מסר", line: "קודם לעסק שלך: למי מדברים, ומה גורם להם לעצור", lessonId: "copywriting-1", fields: [
     { key: "who", label: "למי מדברים", hint: "איזה אדם, באיזה רגע ביום שלו" },
     { key: "pain", label: "מה כואב לו", hint: "במילים שהוא עצמו היה אומר" },
     { key: "hooks", label: "שלושה פתיחים", hint: "כל אחד בשורה, מתוך הכאב" },
     { key: "ask", label: "ההזמנה לפנות", hint: "פעולה אחת קלה" },
   ] },
-  { id: "strategy", title: "אסטרטגיה לדוגמה", line: "עמוד אחד, לעסק אמיתי שמכירים", lessonId: "strategy-7", fields: [
+  { id: "strategy", title: "אסטרטגיה לדוגמה", line: "עמוד אחד. קודם לעסק שלך, ואז לעסק אמיתי שמכירים", lessonId: "strategy-7", fields: [
     { key: "who", label: "הלקוח האידיאלי והבעיה שלו", hint: "במילים שלו" },
     { key: "goal", label: "היעד, במספר", hint: "למשל: מ-2 קבוצות בחודש ל-6", number: true },
     { key: "rivals", label: "מה המתחרים עושים", hint: "שלוש שורות, ממה שבדקתם בעצמכם" },
