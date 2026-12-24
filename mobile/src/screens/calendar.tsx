@@ -7,15 +7,33 @@ import { Section, Row } from "@/components/grouped-list";
 import { Field, Fields, Button, Buttons, Done, Note } from "@/components/form";
 import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
-import { meetings } from "@/data/demo";
+import * as Linking from "expo-linking";
+import { Empty } from "@/components/empty";
+import { isoDay, mine, useMeetings } from "@/data/mine";
+import { useUser } from "@/data/user";
+import { calendarUrl, parseWhen } from "@/data/links";
+import { Press } from "@/components/press";
 
 export function Calendar() {
   const c = useColors();
   const [adding, setAdding] = useState(false);
   const [done, setDone] = useState<string>();
+  const { sample } = useUser();
+  const meetings = useMeetings();
+  const [form, setForm] = useState({ who: "", date: "", time: "" });
+  const [error, setError] = useState<string>();
+  const save = () => {
+    const when = parseWhen(form.date, form.time, isoDay());
+    if (!form.who.trim()) return setError("חסר שם: עם מי השיחה?");
+    if (!when) return setError("צריך תאריך ושעה, למשל 28.12 ו-10:30");
+    const [date, time] = when.split("T");
+    mine.addMeeting({ title: `שיחה עם ${form.who.trim()}`, date, time });
+    setAdding(false); setError(undefined); setDone("נשמר. אפשר להוסיף גם ליומן גוגל, כדי לקבל תזכורת בטלפון.");
+  };
   const days = [...new Set(meetings.map(m => m.day))];
   return (
-    <Screen back title="יומן" subtitle="השיחות והפגישות שלך. תזכורת בוואטסאפ יום לפני וחצי שעה לפני.">
+    <Screen back title="יומן" subtitle={sample ? "השיחות והפגישות שלך. תזכורת בוואטסאפ יום לפני וחצי שעה לפני." : undefined}>
+      {!meetings.length && !adding ? <Empty sf="calendar" md="event" title="היומן פנוי" line="הצעד הראשון: לקבוע שיחה קצרה עם עסק אחד. רושמים אותה כאן, ובלחיצה היא נכנסת גם ליומן גוגל." action="לקבוע שיחה" onPress={() => { setAdding(true); setDone(undefined); }} lessonId="sales-1" /> : null}
       {days.map(d => (
         <View key={d} style={{ gap: 4 }}>
           <Text style={[type.headline as any, { color: c.label, fontFamily: font.display, fontSize: 21, paddingHorizontal: 20 }]}>{d}</Text>
@@ -25,9 +43,14 @@ export function Calendar() {
                 <Text style={{ fontFamily: font.num, fontSize: 15, lineHeight: 23, color: c.label, width: 46 }}>{m.time}</Text>
                 <View style={{ flex: 1 }}>
                   <Text style={[type.body as any, { color: c.label }]}>{m.title}</Text>
-                  <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{m.sub}</Text>
+                  {m.sub ? <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{m.sub}</Text> : null}
+                  {m.start ? (
+                    <Press label="להוסיף ליומן גוגל" onPress={() => Linking.openURL(calendarUrl(m.title, m.start!))} style={{ alignSelf: "flex-start", paddingVertical: 6 }}>
+                      <Text style={[type.callout as any, { color: c.label, fontFamily: font.medium, textDecorationLine: "underline" }]}>להוסיף ליומן גוגל</Text>
+                    </Press>
+                  ) : null}
                 </View>
-                {m.source === "booking" ? <Text style={{ fontFamily: font.regular, fontSize: 13, color: c.accent }}>נקבע בקישור</Text> : null}
+                {m.source === "booking" ? <Text style={{ fontFamily: font.regular, fontSize: 14, color: c.secondaryLabel }}>נקבע בקישור</Text> : null}
               </View>
             ))}
           </View>
@@ -37,20 +60,20 @@ export function Calendar() {
       {adding ? (
         <>
           <Fields header="שיחה חדשה">
-            <Field label="עם מי" placeholder="שם הליד או הלקוח" />
-            <Field label="תאריך" placeholder="למשל 20.11" />
-            <Field label="שעה" placeholder="למשל 10:30" />
-            <Field label="הערה" placeholder="על מה מדברים" last />
+            <Field label="עם מי" placeholder="שם הליד או הלקוח" onChange={who => setForm({ ...form, who })} />
+            <Field label="תאריך" placeholder="למשל 28.12" onChange={date => setForm({ ...form, date })} />
+            <Field label="שעה" placeholder="למשל 10:30" last onChange={time => setForm({ ...form, time })} />
           </Fields>
-          <Buttons><Button flex title="שמירה" onPress={() => { setAdding(false); setDone("נשמר. התזכורות בוואטסאפ מוגדרות"); }} /></Buttons>
+          <Buttons><Button flex title="שמירה" onPress={sample ? () => { setAdding(false); setDone("נשמר"); } : save} /></Buttons>
         </>
-      ) : <Buttons><Button flex title="שיחה חדשה" sf="plus" md="add" onPress={() => setAdding(true)} /></Buttons>}
+      ) : !meetings.length ? null : <Buttons><Button flex title="שיחה חדשה" sf="plus" md="add" onPress={() => setAdding(true)} /></Buttons>}
+      {error && adding ? <Text style={[type.callout as any, { color: c.red, paddingHorizontal: 20 }]}>{error}</Text> : null}
       <Done text={done} />
 
-      <Section header="היומן שלך בטלפון" footer="בלי לתת הרשאות לחשבון: מוסיפים פעם אחת את הקישור, וכל שיחה חדשה נכנסת לבד ליומן של גוגל או של אפל.">
+      {sample ? <Section header="היומן שלך בטלפון" footer="בלי לתת הרשאות לחשבון: מוסיפים פעם אחת את הקישור, וכל שיחה חדשה נכנסת לבד ליומן של גוגל או של אפל.">
         <Row title="הוספה ליומן גוגל" sf="calendar.badge.plus" md="event" onPress={() => setDone("הקישור הועתק. מדביקים אותו ביומן גוגל ← הוספת יומן ← מכתובת URL")} />
         <Row title="הוספה ליומן של אפל" sf="calendar.badge.plus" md="event" onPress={() => setDone("נפתח היומן של אפל עם המינוי")} />
-      </Section>
+      </Section> : null}
       <Section>
         <Row title="קישור לקביעת פגישות" subtitle="הלקוחות בוחרים שעה פנויה לבד" sf="link" md="link" href="/booking" />
       </Section>

@@ -22,7 +22,7 @@ function Big({ value, label, sub }: { value: string; label: string; sub?: string
   return (
     <View style={{ flexBasis: "45%", flexGrow: 1, paddingVertical: 10, gap: 2 }}>
       <Text selectable style={{ fontFamily: font.numLight, fontSize: 28, lineHeight: 34, color: c.label, writingDirection: "ltr", textAlign: "right" }}>{value}</Text>
-      <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>{label}{sub ? <Text style={{ color: sub.startsWith("-") ? c.green : c.accent }}>{`  ${sub}`}</Text> : null}</Text>
+      <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>{label}{sub ? <Text style={{ color: sub.startsWith("-") ? c.green : c.label }}>{`  ${sub}`}</Text> : null}</Text>
     </View>
   );
 }
@@ -48,7 +48,7 @@ function Boosts() {
   const c = useColors();
   const pct = boosts.spent / boosts.budget;
   return (
-    <Screen back title="בוסטים" subtitle={`${client.name} · נובמבר`}>
+    <Screen back example title="בוסטים" subtitle={`${client.name} · נובמבר`}>
       <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 14, padding: 16, gap: 10 }}>
         <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
           <Text style={[type.headline as any, { color: c.label }]}>תקציב חודשי</Text>
@@ -77,7 +77,7 @@ function Campaigns() {
   const c = useColors();
   const r = campaignReport;
   return (
-    <Screen back title="ניתוח קמפיינים" subtitle={`${client.name} · ${r.platform} · נובמבר`}>
+    <Screen back example title="ניתוח קמפיינים" subtitle={`${client.name} · ${r.platform} · נובמבר`}>
       <Note>{`מעלים פעם בחודש קובץ ייצוא (CSV או אקסל) ממנהל המודעות. הוא נקרא לבד, גם בעברית וגם באנגלית. לניתוח נשלחים רק המספרים, בלי שם הלקוח.`}</Note>
       <Section><Row title={r.file} subtitle="הועלה היום" sf="doc" md="description" value="נקרא" valueColor={c.green} /></Section>
       <Bigs>{r.metrics.map(m => <Big key={m.label} value={m.value} label={m.label} sub={m.change} />)}</Bigs>
@@ -98,7 +98,7 @@ function Leads() {
   const l = campaignLeads;
   const [done, setDone] = useState<string>();
   return (
-    <Screen back title="לידים מהקמפיינים" subtitle={`${client.name} · נובמבר`}>
+    <Screen back example title="לידים מהקמפיינים" subtitle={`${client.name} · נובמבר`}>
       <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 14, padding: 16, gap: 8 }}>
         <Text style={[type.headline as any, { color: c.label }]}>קישור קליטה</Text>
         <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>מחברים אותו לטופס של פייסבוק, גוגל, Zapier, Make, אלמנטור או לבוט בוואטסאפ, וכל ליד נכנס לכאן לבד.</Text>
@@ -124,7 +124,7 @@ function Leads() {
 function Report() {
   const c = useColors();
   return (
-    <Screen back title="דוח סיכום חודשי" subtitle={`${client.name} · נובמבר`}>
+    <Screen back example title="דוח סיכום חודשי" subtitle={`${client.name} · נובמבר`}>
       <Note>הדוח מתמלא לבד מהתוכן, הבוסטים והלידים של החודש. את מוסיפה רק כמה מילים משלך.</Note>
       <Bigs>
         <Big value="14" label="פריטים עלו" />
@@ -142,7 +142,7 @@ function Report() {
 
 function Reach() {
   return (
-    <Screen back title="מעקב חשיפה" subtitle={`${client.name} · ${reach.month}`}>
+    <Screen back example title="מעקב חשיפה" subtitle={`${client.name} · ${reach.month}`}>
       <Bigs>
         <Big value={reach.followers.toLocaleString("he-IL")} label="עוקבים" sub={reach.followersChange} />
         <Big value={reach.reach.toLocaleString("he-IL")} label="חשיפה בחודש" sub={reach.reachChange} />
@@ -157,7 +157,7 @@ function Money() {
   const c = useColors();
   const costs = money.costs.reduce((a, x) => a + x.sum, 0);
   return (
-    <Screen back title="הכנסות והוצאות" subtitle={`${client.name} · נובמבר`}>
+    <Screen back example title="הכנסות והוצאות" subtitle={`${client.name} · נובמבר`}>
       <Bigs>
         <Big value={shekel(money.income)} label="הכנסה מהלקוח" />
         <Big value={shekel(money.income - costs + money.refund)} label="נשאר לך (אחרי החזר)" />
@@ -172,10 +172,10 @@ function Fixes() {
   const c = useColors();
   const [list, setList] = useState(fixes);
   return (
-    <Screen back title="תיקוני סרטונים" subtitle={`${client.name} · הלקוח יכול להוסיף בקשות מהתיק שלו`}>
+    <Screen back example title="תיקוני סרטונים" subtitle={`${client.name} · הלקוח יכול להוסיף בקשות מהתיק שלו`}>
       <Section header="פתוחים">
         {list.filter(f => !f.done).map(f => (
-          <Row key={f.id} title={f.video} subtitle={`ביקש/ה: ${f.from}`} note={`"${f.text}"`} value="סיימתי" valueColor={c.accent}
+          <Row key={f.id} title={f.video} subtitle={`ביקש/ה: ${f.from}`} note={`"${f.text}"`} value="סיימתי" valueColor={c.label}
             onPress={() => setList(l => l.map(x => (x.id === f.id ? { ...x, done: true } : x)))} />
         ))}
       </Section>
@@ -189,9 +189,9 @@ function Hours() {
   const c = useColors();
   const [running, setRunning] = useState(false);
   return (
-    <Screen back title="שעות עבודה" subtitle={`${client.name} · רק את רואה את זה`}>
+    <Screen back example title="שעות עבודה" subtitle={`${client.name} · רק את רואה את זה`}>
       <View style={{ alignItems: "center", gap: 14, paddingVertical: 10 }}>
-        <Text style={{ fontFamily: font.numLight, fontSize: 56, color: running ? c.accent : c.label }}>{running ? "00:12" : "00:00"}</Text>
+        <Text style={{ fontFamily: font.numLight, fontSize: 56, color: running ? c.label : c.label }}>{running ? "00:12" : "00:00"}</Text>
         <Button title={running ? "עצירה" : "התחלת טיימר"} onPress={() => setRunning(r => !r)} />
       </View>
       <Bigs>
@@ -205,7 +205,7 @@ function Hours() {
 
 function Platforms() {
   return (
-    <Screen back title="פרטי פלטפורמות" subtitle={client.name}>
+    <Screen back example title="פרטי פלטפורמות" subtitle={client.name}>
       <Note>שומרים כאן שם משתמש וקישור. סיסמאות לא נשמרות באפליקציה אף פעם.</Note>
       <Section>{platforms.map(p => <Row key={p.id} title={p.name} subtitle={p.link} value={p.user} />)}</Section>
       <Buttons><Button flex outline title="הוספת פלטפורמה" /></Buttons>
@@ -223,7 +223,7 @@ function Portal() {
     { name: "דוח חודשי", perm: "צפייה" }, { name: "בוסטים", perm: "לא לשתף" }, { name: "חשבוניות", perm: "העלאה בלבד" },
   ];
   return (
-    <Screen back title="תיק הלקוח לבעל העסק" subtitle={`${client.name} · קישור פרטי, בלי סיסמה`}>
+    <Screen back example title="תיק הלקוח לבעל העסק" subtitle={`${client.name} · קישור פרטי, בלי סיסמה`}>
       <Segmented<"perm" | "client"> value={view} onChange={setView} options={[{ key: "perm", label: "מה משותף" }, { key: "client", label: "מה הוא רואה" }]} />
       {view === "perm" ? (
         <>

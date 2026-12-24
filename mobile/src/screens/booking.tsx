@@ -10,6 +10,7 @@ import { Press } from "@/components/press";
 import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
 import { booking } from "@/data/demo";
+import { ltr } from "@/data/format";
 
 export function Booking() {
   const c = useColors();
@@ -18,7 +19,7 @@ export function Booking() {
   const [booked, setBooked] = useState(false);
   const [done, setDone] = useState<string>();
   return (
-    <Screen back title="קביעת פגישות" subtitle="הלקוחות בוחרים שעה פנויה, ואת מקבלת הודעה.">
+    <Screen back example title="קביעת פגישות" subtitle="הלקוחות בוחרים שעה פנויה, ומגיעה הודעה.">
       <Segmented<"settings" | "client"> value={view} onChange={setView} options={[{ key: "settings", label: "ההגדרות שלי" }, { key: "client", label: "מה הלקוח רואה" }]} />
       {view === "settings" ? (
         <>
@@ -40,7 +41,7 @@ export function Booking() {
             <Row title="ימים קדימה" value={String(booking.daysAhead)} />
           </Section>
           <Section header="השעות שלי" footer="ימי חופש מסמנים ביומן, והם נחסמים לבד.">
-            {booking.hours.map(h => <Row key={h.day} title={h.day} value={`${h.from}–${h.to}`} />)}
+            {booking.hours.map(h => <Row key={h.day} title={h.day} value={ltr(`${h.from}–${h.to}`)} />)}
             <Row title="שישי ושבת" value="סגור" />
           </Section>
           <Section header="יומנים מחוברים" footer="רק זמני התחלה וסיום נשמרים, כדי לא לקבוע על פגישה קיימת. עד 5 יומנים.">

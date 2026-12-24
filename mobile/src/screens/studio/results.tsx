@@ -27,8 +27,8 @@ function PieceCard({ p, onPress }: { p: Piece; onPress: () => void }) {
     <Press onPress={onPress} label={p.title} style={{ marginHorizontal: 20 }}>
       <View style={{ backgroundColor: c.cell, borderRadius: 14, borderCurve: "continuous", padding: 18, gap: 10, boxShadow: c.shadow }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <Icon sf={sf} md={md} size={18} color={c.accent} />
-          <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold, flex: 1 }]}>{p.kind}</Text>
+          <Icon sf={sf} md={md} size={18} color={c.secondaryLabel} />
+          <Text style={[type.footnote as any, { color: c.secondaryLabel, fontFamily: font.bold, flex: 1 }]}>{p.kind}</Text>
           <Match value={p.match} small />
         </View>
         <Text style={{ fontFamily: font.bold, fontSize: 20, lineHeight: 27, color: c.label, writingDirection: "rtl" }}>"{p.hook}"</Text>
@@ -48,7 +48,7 @@ export function Results() {
   const [style, setStyle] = useState(styles[0].id);
   const [done, setDone] = useState<string>();
   return (
-    <Screen back title="התכנים מהשיחה" subtitle={`${talk.flow} · ${talk.date} · ${talk.duration} דקות`}>
+    <Screen back example title="התכנים מהשיחה" subtitle={`${talk.flow} · ${talk.date} · ${talk.duration} דקות`}>
       <View style={{ gap: 8 }}>
         <Text style={[type.footnote as any, { color: c.secondaryLabel, paddingHorizontal: 20 }]}>נכתב בסגנון של</Text>
         <Segmented value={style} onChange={v => { setStyle(v); setDone(v === "me" ? undefined : "הכל נכתב מחדש בסגנון של יואב, לעמוד של החנות"); }}

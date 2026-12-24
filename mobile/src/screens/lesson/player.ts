@@ -4,11 +4,12 @@
 // from the file's time; the others have no files yet, so a timer moves the place forward while "playing".
 // It keeps running when leaving the screen, like a podcast app.
 import { useSyncExternalStore } from "react";
-import { findLesson, lessons, nextAudioLesson, type Lesson } from "@/data/lessons";
+import { audioLessons, findLesson, lessons, nextAudioLesson, isRead, type Lesson } from "@/data/lessons";
+import { mine } from "@/data/mine";
 
 export type Form = "video" | "audio" | "quiz";
 // heard: lessons played to the end (video or audio). quizzed: lessons whose quiz was finished.
-// A lesson is complete only with both: the quiz is in addition to the lesson, not instead of it.
+// A lesson is complete with both, or when a user who already knows it passes the quiz first (`passed`).
 type State = { lessonId: string; chapter: number; part: number; playing: boolean; speed: number; form: Form; drive: boolean; touched: boolean; heard: string[]; quizzed: string[] };
 
 let state: State = { lessonId: "sales-1", chapter: 0, part: 0, playing: false, speed: 1, form: "video", drive: false, touched: false, heard: [], quizzed: [] };
@@ -71,21 +72,28 @@ export const player = {
   pause: stop,
   toggle() { state.playing ? stop() : player.play(); },
   setForm(form: Form) {
-    if (form === "audio" && findLesson(state.lessonId).visualOnly) return; // a visual lesson has no audio form
+    if (form === "audio" && (findLesson(state.lessonId).visualOnly || isRead(findLesson(state.lessonId)))) return; // no audio form
     set({ form }); if (form === "quiz") stop();
   },
   setDrive(drive: boolean) {
     if (!drive) { set({ drive, form: findLesson(state.lessonId).visualOnly ? "video" : state.form }); return; }
     // drive mode plays only lessons that can be heard: a visual lesson is skipped to the next one
     const l = findLesson(state.lessonId);
-    const to = l.visualOnly ? nextAudioLesson(l) : l;
+    const to = audioLessons.includes(l) ? l : nextAudioLesson(l) ?? audioLessons[0];
     set({ drive, form: "audio", ...(to && to.id !== l.id ? { lessonId: to.id, chapter: 0, part: 0 } : {}) });
   },
-  quizDone(lessonId: string) { if (!state.quizzed.includes(lessonId)) set({ quizzed: [...state.quizzed, lessonId] }); },
+  // a lesson without a recording is read to the end
+  read() { finish(); set({ touched: true }); },
+  // knew it already: a good result in the quiz completes the lesson without playing it (Shiriel, 24.12.2026)
+  passed(lessonId: string) { if (!state.heard.includes(lessonId)) set({ heard: [...state.heard, lessonId] }); player.quizDone(lessonId); },
+  quizDone(lessonId: string) {
+    mine.lessonDone(lessonId);
+    if (!state.quizzed.includes(lessonId)) set({ quizzed: [...state.quizzed, lessonId] });
+  },
   setSpeed(speed: number) { set({ speed }); },
   open(lessonId: string) {
     if (lessonId !== state.lessonId) { stop(); set({ lessonId, chapter: 0, part: 0 }); }
-    if (findLesson(lessonId).visualOnly && state.form === "audio") set({ form: "video" });
+    if ((findLesson(lessonId).visualOnly || isRead(findLesson(lessonId))) && state.form === "audio") set({ form: "video" });
   },
   jump(chapter: number) { set({ chapter, part: 0, touched: true }); },
   // seconds forward or back, inside the lesson

@@ -15,7 +15,7 @@ function Post({ title, kind, date, tone, caption }: { title: string; kind: strin
     <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 14, overflow: "hidden" }}>
       <View style={{ aspectRatio: 4 / 5, maxHeight: 360, backgroundColor: tone, padding: 14, justifyContent: "flex-end" }}>
         <Text style={{ color: "#fff", fontFamily: font.bold, fontSize: 18 }}>{title}</Text>
-        <Text style={{ color: "rgba(255,255,255,0.7)", fontFamily: font.num, fontSize: 12 }}>{kind} · {date}</Text>
+        <Text style={{ color: "rgba(255,255,255,0.7)", fontFamily: font.num, fontSize: 14 }}>{kind} · {date}</Text>
       </View>
       <View style={{ padding: 16, gap: 12 }}>
         {caption ? <Text style={[type.body as any, { color: c.label }]}>{caption}</Text> : null}

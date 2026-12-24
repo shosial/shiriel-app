@@ -31,7 +31,7 @@ function Lines({ lines, kind, onEdited }: { lines: string[]; kind: string; onEdi
     <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 14, borderCurve: "continuous", overflow: "hidden" }}>
       {lines.map((l, i) => (
         <View key={i} style={{ flexDirection: "row", gap: 12, paddingHorizontal: 16, paddingVertical: 12, borderTopWidth: i ? 1 : 0, borderTopColor: c.separator }}>
-          <Text style={{ fontFamily: font.numMedium, fontSize: 13, lineHeight: 23, color: c.tertiaryLabel, width: 44 }}>{slides ? `שקף ${i + 1}` : `0:${String(i * 6).padStart(2, "0")}`}</Text>
+          <Text style={{ fontFamily: font.numMedium, fontSize: 14, lineHeight: 23, color: c.tertiaryLabel, width: 44 }}>{slides ? `שקף ${i + 1}` : `0:${String(i * 6).padStart(2, "0")}`}</Text>
           <TextInput defaultValue={l} multiline onEndEditing={onEdited} accessibilityLabel={slides ? `שקף ${i + 1}` : `שורה ${i + 1}`}
             style={[type.body as any, { flex: 1, color: c.label, textAlign: "right", writingDirection: "rtl", padding: 0 }]} />
         </View>
@@ -70,7 +70,7 @@ export function PieceScreen({ id }: { id: string }) {
   };
 
   return (
-    <Screen back title={p.title} subtitle={`${p.kind} · מהשיחה על יואב`}>
+    <Screen back example title={p.title} subtitle={`${p.kind} · מהשיחה על יואב`}>
       <View style={{ paddingHorizontal: 20, flexDirection: "row", alignItems: "center", gap: 10 }}>
         <Match value={applied ? prof.match : 54} />
         <Text style={[type.footnote as any, { color: c.secondaryLabel, flex: 1 }]}>בסגנון של "{prof.name}"</Text>
@@ -88,7 +88,7 @@ export function PieceScreen({ id }: { id: string }) {
       {tab === "text" && (
         <>
           <View style={{ marginHorizontal: 20, backgroundColor: c.soft, borderRadius: 14, borderCurve: "continuous", padding: 18, gap: 6 }}>
-            <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>הוק · 3 השניות הראשונות</Text>
+            <Text style={[type.footnote as any, { color: c.secondaryLabel, fontFamily: font.bold }]}>הוק · 3 השניות הראשונות</Text>
             <TextInput value={hook} onChangeText={setHook} multiline accessibilityLabel="הוק" onEndEditing={() => setDone("למדנו מהתיקון: נשמר בסגנון שלך")}
               style={{ fontFamily: font.bold, fontSize: 21, lineHeight: 29, color: c.onSoft, textAlign: "right", writingDirection: "rtl", padding: 0 }} />
           </View>
@@ -131,7 +131,7 @@ export function PieceScreen({ id }: { id: string }) {
               <Text style={[type.body as any, { color: c.label, writingDirection: "rtl", textDecorationLine: applied ? "line-through" : "none" }]}>{plain}</Text>
             </View>
             <View style={{ backgroundColor: c.soft, borderRadius: 14, padding: 16, gap: 6 }}>
-              <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>אחרי, בסגנון של "{prof.name}"</Text>
+              <Text style={[type.footnote as any, { color: c.secondaryLabel, fontFamily: font.bold }]}>אחרי, בסגנון של "{prof.name}"</Text>
               <Text style={[type.body as any, { color: c.onSoft, writingDirection: "rtl", fontFamily: font.medium }]}>{profile === "me" ? hook : "אחי, 300 עוקבים ואף אחד לא נכנס לחנות. אז יצאנו לרכוב 🚲"}</Text>
             </View>
           </View>

@@ -39,7 +39,7 @@ export function Film({ id }: { id: string }) {
             <View style={{ width: last ? 28 : 56, height: last ? 28 : 56, borderRadius: last ? 6 : 28, backgroundColor: "#e07b55" }} />
           </View>
         </Press>
-        <Text style={{ fontFamily: font.regular, fontSize: 13, color: "rgba(243,236,227,0.6)" }}>טעית? זה בסדר. ממשיכים, ועורכים אחר כך.</Text>
+        <Text style={{ fontFamily: font.regular, fontSize: 14, color: "rgba(243,236,227,0.6)" }}>טעית? זה בסדר. ממשיכים, ועורכים אחר כך.</Text>
       </View>
     </View>
   );

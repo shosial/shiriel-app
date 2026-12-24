@@ -21,7 +21,7 @@ export function JourneyBar({ count, current, progress }: { count: number; curren
   );
 }
 
-// a round seal: earned = solid ink with a thin inner ring; next = accent ring; locked = dashed
+// a round seal: earned = solid ink with a thin gold ring inside; next = accent ring; locked = dashed
 export function Seal({ mark, state, size = 64, pop }: { mark: string; state: "earned" | "next" | "locked"; size?: number; pop?: boolean }) {
   const c = useColors();
   const earned = state === "earned";
@@ -32,7 +32,7 @@ export function Seal({ mark, state, size = 64, pop }: { mark: string; state: "ea
       borderWidth: earned ? 0 : state === "next" ? 1.5 : 1, borderStyle: state === "locked" ? "dashed" : "solid",
       borderColor: state === "next" ? c.accent : c.tertiaryLabel,
     }}>
-      {earned ? <View style={{ position: "absolute", top: 4, left: 4, right: 4, bottom: 4, borderRadius: size, borderWidth: 1, borderColor: c.onSeal, opacity: 0.35 }} /> : null}
+      {earned ? <View style={{ position: "absolute", top: 4, left: 4, right: 4, bottom: 4, borderRadius: size, borderWidth: 1.5, borderColor: c.heroAccent }} /> : null}
       <Text style={{ fontFamily: font.numLight, fontSize: size * (mark.length > 2 ? 0.32 : 0.4), color: earned ? c.onSeal : state === "next" ? c.accent : c.tertiaryLabel }}>{mark}</Text>
     </View>
   );
@@ -52,7 +52,7 @@ export function WeekDots({ week, today }: { week: boolean[]; today: number }) {
             backgroundColor: week[i] ? c.tint : "transparent",
             borderWidth: week[i] ? 0 : i === today ? 1.5 : 1, borderColor: i === today ? c.accent : c.tertiaryLabel,
           }} />
-          <Text style={{ fontFamily: font.regular, fontSize: 10, color: c.tertiaryLabel }}>{d}</Text>
+          <Text style={{ fontFamily: font.regular, fontSize: 14, color: c.tertiaryLabel }}>{d}</Text>
         </View>
       ))}
     </View>
@@ -65,7 +65,7 @@ export function LockChip({ plan }: { plan: PlanId }) {
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 4, borderWidth: 1, borderColor: c.tertiaryLabel, borderRadius: 14, paddingHorizontal: 9, paddingVertical: 2 }}>
       <Icon sf="lock" md="lock" size={11} color={c.secondaryLabel} />
-      <Text style={{ fontFamily: font.medium, fontSize: 12, color: c.secondaryLabel }}>{`ב${planName(plan)}`}</Text>
+      <Text style={{ fontFamily: font.medium, fontSize: 14, color: c.secondaryLabel }}>{`ב${planName(plan)}`}</Text>
     </View>
   );
 }

@@ -33,7 +33,7 @@ export function ContentItemScreen({ id }: { id: string }) {
       <View style={{ marginHorizontal: 20, flexDirection: "row", gap: 14, alignItems: "flex-end" }}>
         <View style={{ width: 120, aspectRatio: 4 / 5, backgroundColor: item.tone, borderRadius: 14, padding: 10, justifyContent: "space-between" }}>
           <Icon sf={item.kind === "ריל" ? "play.fill" : "square.on.square"} md={item.kind === "ריל" ? "play_arrow" : "filter_none"} size={16} color="#fff" />
-          <Text numberOfLines={4} style={{ color: "#fff", fontFamily: font.bold, fontSize: 12 }}>{item.title}</Text>
+          <Text numberOfLines={4} style={{ color: "#fff", fontFamily: font.bold, fontSize: 14 }}>{item.title}</Text>
         </View>
         <View style={{ flex: 1, gap: 10 }}>
           <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>הקאבר: תמונה מהגלריה, או פריים מהסרטון.</Text>

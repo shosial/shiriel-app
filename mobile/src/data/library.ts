@@ -4,6 +4,9 @@
 import type { PlanId } from "./plans";
 import { courseLessons, domains } from "@/content";
 import { guides } from "@/content/guides";
+import { createStore } from "./store";
+import { useUser } from "./user";
+import { useLessonsDone } from "./mine";
 
 export type Kind = "course" | "guide" | "workshop" | "template";
 export const kindLabel: Record<Kind, string> = { course: "קורס", guide: "מדריך", workshop: "סדנה", template: "תבנית" };
@@ -82,3 +85,18 @@ function courseItems(): Item[] {
 }
 
 export const libraryCount = 90;
+
+// what this user has started, saved and finished; the marks in the list above belong to the sample student
+export function useItems(): Item[] {
+  const { sample } = useUser();
+  const saved = marks.useStore().saved;
+  const done = useLessonsDone();
+  if (sample) return items;
+  // the sample courses at the top of the list have no real lesson behind them, so they stay in the sample only
+  return items.filter(i => i.guideId || i.id.startsWith("c-")).map(i => ({ ...i, progress: undefined, saved: saved.includes(i.id), done: !!i.lessonId && done.includes(i.lessonId) }));
+}
+const marks = createStore<{ saved: string[] }>("saved", { saved: [] });
+export const toggleSaved = (id: string) => {
+  const { saved } = marks.get();
+  marks.set({ saved: saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id] });
+};

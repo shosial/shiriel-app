@@ -12,9 +12,9 @@ import { Press } from "@/components/press";
 import { sampleQA } from "@/data/demo";
 import { features, has } from "@/data/plans";
 import { LockChip } from "@/components/journey";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { Section, Row } from "@/components/grouped-list";
-import { claudeTools } from "@/data/claude-tools";
+import { siAgents } from "@/data/si-agents";
 
 function Bubble({ mine, text, source }: { mine?: boolean; text: string; source?: string }) {
   const c = useColors();
@@ -23,8 +23,8 @@ function Bubble({ mine, text, source }: { mine?: boolean; text: string; source?:
       <Text selectable style={[type.body as any, { color: mine ? c.onTint : c.label, writingDirection: "rtl" }]}>{text}</Text>
       {source ? (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6, borderTopWidth: 1, borderTopColor: c.separator, paddingTop: 8 }}>
-          <Icon sf="book" md="menu_book" size={14} color={c.accent} />
-          <Text style={[type.footnote as any, { color: c.accent }]}>{source}</Text>
+          <Icon sf="book" md="menu_book" size={14} color={c.secondaryLabel} />
+          <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>{source}</Text>
         </View>
       ) : null}
     </View>
@@ -32,7 +32,7 @@ function Bubble({ mine, text, source }: { mine?: boolean; text: string; source?:
 }
 
 const starters = [
-  "לקוחה אמרה שהיא צריכה לחשוב על זה. מה עונים?",
+  "לקוח אמר שהוא צריך לחשוב על זה. מה עונים?",
   "לכתוב הודעה ראשונה לסטודיו פילאטיס",
   "כמה לגבות על 12 פוסטים בחודש?",
   "מה הצעד הבא שלי במסלול?",
@@ -44,19 +44,21 @@ export function Ask() {
   const [draft, setDraft] = useState("");
   const [wa, setWa] = useState(false);
   const router = useRouter();
+  // opened from "עזרה" on another screen: the name of that screen
+  const { from } = useLocalSearchParams<{ from?: string }>();
   const ask = (text: string) => {
     const known = text === sampleQA.q || text === starters[0];
     setMsgs(m => [...m, { mine: true, text }, known
       ? { mine: false, text: sampleQA.a, source: sampleQA.source }
       : { mine: false, text: has("mentor")
         ? "על זה עוד אין לי חומר מהקורס, אז אני לא רוצה לנחש. העברתי את השאלה למנטור, והתשובה תגיע לכאן עם התראה (ראשון עד חמישי, 9:00 עד 19:00)."
-        : "על זה עוד אין לי חומר מהקורס, אז אני לא רוצה לנחש. אפשר לחפש בספרייה, ובחבילה המתקדמת אפשר לשאול גם מנטור אנושי." }]);
+        : "על זה עוד אין לי חומר מהקורס, אז אני לא רוצה לנחש. אפשר לחפש ב״ללמוד״, ובחבילה המתקדמת אפשר לשאול גם מנטור אנושי." }]);
   };
   const send = () => { if (draft.trim()) { ask(draft.trim()); setDraft(""); } };
   return (
-    <Screen tab title="העוזר" subtitle="עונה רק מתוך החומרים של שיריאל, ומראה מאיפה.">
+    <Screen tab title="לשאול" subtitle={from ? `השאלה היא על המסך ״${from}״` : "העוזר של Si עונה רק מהחומרים של שיריאל, ומראה מאיפה."}>
       <View style={{ backgroundColor: c.hero, marginHorizontal: 20, borderRadius: 20, borderCurve: "continuous", padding: 20, gap: 12 }}>
-        <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>העוזר האישי שלך</Text>
+        <Text style={[type.footnote as any, { color: c.heroSub, fontFamily: font.bold }]}>העוזר של Si</Text>
         <Text style={{ fontFamily: font.display, fontSize: 24, lineHeight: 30, color: c.onHero }}>גם בוואטסאפ, בכל שעה</Text>
         <Text style={[type.subhead as any, { color: c.heroSub }]}>מזכיר את הצעד הבא ועונה על שאלות מתוך החומרים. בכל החבילות.</Text>
         <Press label="לפתוח בוואטסאפ" onPress={() => setWa(true)} style={{ alignSelf: "flex-start", marginTop: 4 }}>
@@ -93,11 +95,14 @@ export function Ask() {
           <Icon sf="arrow.up" md="arrow_upward" size={18} color={c.onTint} weight="bold" />
         </Pressable>
       </View>
-      <Section header="כלים עם Claude" footer="הנחיות מוכנות להעתקה ל-Claude, או להעלאה כסקיל. כל כלי עם השיעור שמלמד אותו.">
-        {claudeTools.map(t => <Row key={t.id} title={t.title} subtitle={t.line} href={`/tool/${t.id}`} />)}
+      <Section header="סוכני Si" footer="העוזר והסוכנים כלולים בכל חבילה. לא צריך חשבון או מנוי בכלי אחר.">
+        {siAgents.map(t => <Row key={t.id} title={t.title} subtitle={t.line} href={`/tool/${t.id}`} />)}
+      </Section>
+      <Section header="אנשים">
+        <Row title="קהילה ולייבים" subtitle="מי עוד בדרך, ומתי נפגשים" href="/together" />
       </Section>
       {/* a human mentor: advanced package and up. In base, a quiet locked row that opens the packages */}
-      <Press label={features.mentor.title} onPress={() => (has("mentor") ? setDraft("") : router.push("/plans"))}
+      <Press label={features.mentor.title} onPress={() => (has("mentor") ? setDraft("") : router.push("/together"))}
         style={{ marginHorizontal: 20, flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 14, paddingHorizontal: 16, borderRadius: 18, borderCurve: "continuous", borderWidth: 1, borderColor: c.separator }}>
         <Icon sf="person.2" md="group" size={20} color={c.label} />
         <View style={{ flex: 1, gap: 2 }}>

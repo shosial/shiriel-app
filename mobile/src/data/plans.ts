@@ -10,27 +10,27 @@
 export type PlanId = "base" | "advanced" | "personal";
 
 export type Plan = {
-  id: PlanId; name: string; line: string; price: string;
+  id: PlanId; name: string; line: string;
+  // the real monthly price in shekels and how one pays; undefined until Shiriel sets them, and never invented
+  price?: number; billing?: string;
   includes: string[]; without?: string[]; when: string;
 };
 
 export const plans: Plan[] = [
   {
     id: "base", name: "בסיס", line: "האפליקציה, עם כל התוכן",
-    price: "המחיר יעודכן",
     includes: [
-      "המסע המלא, מהיסודות ועד עסק שעובד בשבילך",
+      "כל המסלול: עשרה שלבים, ונכס לתיק העבודות מכל שלב",
       "כל הקורסים, גם קמפיינים ממומנים וגם סושיאל",
-      "כל השיעורים בסרטון, בשמע ובחידון",
+      "שיעורים בסרטון ובשמע, חידונים ותרגילי החלטה",
       "לידים, שיחות, תוכן וכלים לניהול לקוחות",
-      "העוזר וסוכני ה-AI, מתוך החומרים של שיריאל",
+      "העוזר והסוכנים של Si, מתוך החומרים של שיריאל",
     ],
     without: ["קהילה בוואטסאפ", "לייבים שבועיים", "מענה ממנטור אנושי"],
     when: "מתחילים כאן, ואפשר לשדרג בכל שלב",
   },
   {
     id: "advanced", name: "מתקדם", line: "הכול בבסיס, ועוד אנשים לצידך",
-    price: "המחיר יעודכן",
     includes: [
       "הכול מהבסיס",
       "הקהילה בוואטסאפ",
@@ -41,7 +41,6 @@ export const plans: Plan[] = [
   },
   {
     id: "personal", name: "ליווי אישי", line: "מתחילים יחד, אחד על אחד",
-    price: "המחיר יעודכן",
     includes: [
       "הכול מהמתקדם",
       "מפגשים אישיים אחד על אחד עם שיריאל",
@@ -51,6 +50,12 @@ export const plans: Plan[] = [
     when: "אפשר להתחיל בו מההתחלה, או להצטרף בהמשך הדרך",
   },
 ];
+
+// what the price covers and what one pays for elsewhere, the same in every package
+export const covered = ["כל השיעורים, התרגילים והתבניות", "העוזר והסוכנים של Si, בלי לפתוח מנוי לשום כלי AI", "כל מה שיתווסף למסלול בהמשך"];
+export const notCovered = ["תקציב הפרסום של הלקוח. הוא משלם אותו ישר לפלטפורמה", "כלים שבוחרים להוסיף, למשל תוכנת עריכה בתשלום", "הוצאות של העסק שלך, כמו רואה חשבון"];
+// real results and words of students, only with their permission. Empty = the section is not shown.
+export const proofs: { text: string; who: string }[] = [];
 
 // The parts that differ between packages. Content is never on this list.
 export type Feature = "community" | "lives" | "mentor" | "oneOnOne";

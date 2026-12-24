@@ -5,32 +5,38 @@
 // Every color has a light and a dark version; the app follows the phone setting.
 // 17.12.2026: a second look from a reference Shiriel sent (soft shadows, a dark hero card, a floating tab bar),
 // in the brand's black and cream ("ink", 18.12). It is the default; the warm look stays in Settings > המראה.
+// 24.12.2026: the greys used for text are darker, so every text color passes 4.5:1 (test/contrast.test.js).
+// 24.12.2026: one accent in the ink look, dark gold (Shiriel's ask, which she approved), and only for progress, something
+// achieved and the one important button (cta). Never for plain text, links or decoration. heroAccent is the same accent on
+// the hero card.
 import { useColorScheme } from "react-native";
 import { useLook } from "./look";
 
 const light = {
   label: "#2a241f",
-  secondaryLabel: "rgba(42,36,31,0.6)",
-  tertiaryLabel: "rgba(42,36,31,0.32)",
-  separator: "rgba(42,36,31,0.09)",
+  secondaryLabel: "rgba(42,36,31,0.78)",
+  tertiaryLabel: "rgba(42,36,31,0.66)",
+  separator: "rgba(42,36,31,0.13)",
   groupedBackground: "#faf7f2",
   cell: "#ffffff",
   fill: "rgba(29,24,20,0.06)",
   tint: "#2a241f",
   onTint: "#fffdfa",
-  accent: "#b9532e",
+  accent: "#a8471f",
   onAccent: "#fffdfa",
-  green: "#4c7a55",
-  orange: "#c0822a",
+  heroAccent: "#a8471f",
+  cta: "#2a241f", onCta: "#fffdfa",
+  green: "#3f6b48",
+  orange: "#8a5a12",
   red: "#b3412f",
   blue: "#3d6a88",
   bar: "rgba(250,247,242,0.94)",
   shadow: "none",
   blush: "#f4e4d8", blushInk: "#8a3a1d",
-  sage: "#e3e9df", sageInk: "#4c7a52",
+  sage: "#e3e9df", sageInk: "#3c6642",
   lavender: "#e3e7ea", lavenderInk: "#4f6577",
   sand: "#f1e6d3", sandInk: "#8a672a",
-  hero: "#f1e3d6", onHero: "#2a241f", heroSub: "rgba(42,36,31,0.62)",
+  hero: "#f1e3d6", onHero: "#2a241f", heroSub: "rgba(42,36,31,0.78)",
   // a soft terracotta surface for quieter highlights (the studio's cards and bubbles)
   soft: "#f4e4d8", onSoft: "#2a241f",
   // the seal of a milestone that was reached
@@ -42,8 +48,8 @@ const light = {
 
 const dark: typeof light = {
   label: "#f3ece3",
-  secondaryLabel: "rgba(243,236,227,0.62)",
-  tertiaryLabel: "rgba(243,236,227,0.30)",
+  secondaryLabel: "rgba(243,236,227,0.78)",
+  tertiaryLabel: "rgba(243,236,227,0.60)",
   separator: "rgba(243,236,227,0.10)",
   groupedBackground: "#16130f",
   cell: "#211d19",
@@ -52,6 +58,8 @@ const dark: typeof light = {
   onTint: "#16130f",
   accent: "#e07b55",
   onAccent: "#16130f",
+  heroAccent: "#e07b55",
+  cta: "#f3ece3", onCta: "#16130f",
   green: "#7fb08a",
   orange: "#e0a650",
   red: "#e0705c",
@@ -62,7 +70,7 @@ const dark: typeof light = {
   sage: "#232b24", sageInk: "#93c29a",
   lavender: "#232a30", lavenderInk: "#9fb6c8",
   sand: "#30291e", sandInk: "#dcbd7c",
-  hero: "#3a2820", onHero: "#f3ece3", heroSub: "rgba(243,236,227,0.62)",
+  hero: "#3a2820", onHero: "#f3ece3", heroSub: "rgba(243,236,227,0.80)",
   soft: "#3a2820", onSoft: "#f3ece3",
   seal: "#f1e9dc", onSeal: "#16130f",
   heroImage: null,
@@ -70,31 +78,33 @@ const dark: typeof light = {
 };
 
 // "ink" (black and cream, the brand's own colors): a cream background, white cards on a soft shadow, a black hero
-// card with a soft charcoal two-tone fill and cream text, black for the active tab and progress. No pink, no purple.
+// card with a soft charcoal two-tone fill and cream text, black for the active tab, dark gold for progress. No pink, no purple.
 // 18.12.2026: replaced the wine-and-rose colors of 17.12 at Shiriel's ask; the layout stayed.
 const inkLight: typeof light = {
   label: "#161412",
-  secondaryLabel: "rgba(22,20,18,0.6)",
-  tertiaryLabel: "rgba(22,20,18,0.3)",
-  separator: "rgba(22,20,18,0.08)",
+  secondaryLabel: "rgba(22,20,18,0.76)",
+  tertiaryLabel: "rgba(22,20,18,0.64)",
+  separator: "rgba(22,20,18,0.12)",
   groupedBackground: "#f6f1e9",
   cell: "#ffffff",
   fill: "rgba(22,20,18,0.06)",
   tint: "#161412",
   onTint: "#f6f1e9",
-  accent: "#161412",
-  onAccent: "#f6f1e9",
-  green: "#4c7a55",
-  orange: "#b07a2a",
+  accent: "#8a6414",
+  onAccent: "#fffdf8",
+  heroAccent: "#cfa955",
+  cta: "#cfa955", onCta: "#161412",
+  green: "#3f6b48",
+  orange: "#8a5a12",
   red: "#b3412f",
   blue: "#3d6a88",
   bar: "rgba(255,255,255,0.96)",
   shadow: "none",
   blush: "#efe6d8", blushInk: "#3b3127",
-  sage: "#e6ebe2", sageInk: "#4c7a52",
+  sage: "#e6ebe2", sageInk: "#3c6642",
   lavender: "#ebe7e1", lavenderInk: "#4d463e",
   sand: "#f1e6d3", sandInk: "#7a5a24",
-  hero: "#161412", onHero: "#f6f1e9", heroSub: "rgba(246,241,233,0.66)",
+  hero: "#161412", onHero: "#f6f1e9", heroSub: "rgba(246,241,233,0.82)",
   soft: "#efe6d8", onSoft: "#161412",
   seal: "#161412", onSeal: "#f6f1e9",
   heroImage: "linear-gradient(135deg, #34302b 0%, #1b1916 55%, #0e0d0c 100%)",
@@ -103,16 +113,18 @@ const inkLight: typeof light = {
 
 const inkDark: typeof light = {
   label: "#f4ede2",
-  secondaryLabel: "rgba(244,237,226,0.64)",
-  tertiaryLabel: "rgba(244,237,226,0.32)",
+  secondaryLabel: "rgba(244,237,226,0.78)",
+  tertiaryLabel: "rgba(244,237,226,0.60)",
   separator: "rgba(244,237,226,0.10)",
   groupedBackground: "#12110f",
   cell: "#1e1c19",
   fill: "rgba(244,237,226,0.08)",
   tint: "#f4ede2",
   onTint: "#12110f",
-  accent: "#f4ede2",
-  onAccent: "#12110f",
+  accent: "#cfa955",
+  onAccent: "#161412",
+  heroAccent: "#7f5a0e",
+  cta: "#7f5a0e", onCta: "#fffdf8",
   green: "#7fb08a",
   orange: "#e0a650",
   red: "#e0705c",
@@ -123,7 +135,7 @@ const inkDark: typeof light = {
   sage: "#232b24", sageInk: "#93c29a",
   lavender: "#2a2723", lavenderInk: "#d8cfc2",
   sand: "#30291e", sandInk: "#dcbd7c",
-  hero: "#f4ede2", onHero: "#12110f", heroSub: "rgba(18,17,15,0.62)",
+  hero: "#f4ede2", onHero: "#12110f", heroSub: "rgba(18,17,15,0.76)",
   soft: "#2e2a24", onSoft: "#f4ede2",
   seal: "#f4ede2", onSeal: "#12110f",
   heroImage: "linear-gradient(135deg, #fbf6ee 0%, #efe5d6 100%)",

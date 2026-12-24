@@ -84,10 +84,10 @@ export const stageLabel: Record<ContentStage, string> = {
 };
 export const content = [
   { id: "p1", title: "3 טעויות שעסקים עושים באינסטגרם", kind: "ריל", stage: "live" as ContentStage, date: "10.11", tone: "#2f2721" },
-  { id: "p2", title: "לפני ואחרי: סטודיו פילאטיס", kind: "קרוסלה", stage: "live" as ContentStage, date: "12.11", tone: "#b9532e" },
+  { id: "p2", title: "לפני ואחרי: סטודיו פילאטיס", kind: "קרוסלה", stage: "live" as ContentStage, date: "12.11", tone: "#8a6414" },
   { id: "p3", title: "איך בוחרים קהל יעד לקמפיין", kind: "ריל", stage: "live" as ContentStage, date: "14.11", tone: "#6b5444" },
-  { id: "p4", title: "יום צילומים אצל לקוחה", kind: "סטורי", stage: "approved" as ContentStage, date: "17.11", tone: "#4c6a55" },
-  { id: "p5", title: "כמה עולה ניהול סושיאל באמת", kind: "ריל", stage: "edited" as ContentStage, date: "19.11", tone: "#a5694f" },
+  { id: "p4", title: "יום צילומים אצל לקוחה", kind: "סטורי", stage: "approved" as ContentStage, date: "17.11", tone: "#5a4a38" },
+  { id: "p5", title: "כמה עולה ניהול סושיאל באמת", kind: "ריל", stage: "edited" as ContentStage, date: "19.11", tone: "#a08458" },
   { id: "p6", title: "המלצה של יואב (חנות אופניים)", kind: "פוסט", stage: "shot" as ContentStage, date: "21.11" , tone: "#7d6656" },
   { id: "p7", title: "5 רעיונות לתוכן לעסק מקומי", kind: "קרוסלה", stage: "script" as ContentStage, tone: "#8c7a6b" },
   { id: "p8", title: "שאלות ותשובות על קמפיינים", kind: "ריל", stage: "idea" as ContentStage, tone: "#9c8b7c" },
@@ -109,8 +109,8 @@ export const agents = [
   { id: "g3", title: "ניסוח הצעת מחיר", subtitle: "הצעה מסודרת מהפרטים של הליד", sf: "doc.richtext", md: "request_quote" },
 ];
 export const sampleQA = {
-  q: "לקוחה אמרה שהיא צריכה לחשוב על זה. מה עונים?",
-  a: "קודם לשאול על מה בדיוק היא רוצה לחשוב: המחיר, התזמון, או אם זה יעבוד אצלה. ברוב המקרים מאחורי \"לחשוב\" יש התנגדות אחת ספציפית. אחרי שהיא אומרת אותה, עונים עליה ישירות, ומציעים צעד קטן וברור להמשך (למשל שיחה קצרה ביום שנקבע עכשיו).",
+  q: "לקוח אמר שהוא צריך לחשוב על זה. מה עונים?",
+  a: "קודם לשאול על מה בדיוק הוא רוצה לחשוב: המחיר, התזמון, או אם זה יעבוד אצלו. ברוב המקרים מאחורי \"לחשוב\" יש התנגדות אחת ספציפית. אחרי שהוא אומר אותה, עונים עליה ישירות, ומציעים צעד קטן וברור להמשך (למשל שיחה קצרה ביום שנקבע עכשיו).",
   source: "מתוך: שיחת מכירה שסוגרת, שיעור 5",
 };
 
@@ -134,10 +134,10 @@ export const client = {
 };
 export const clientContent: ContentItem[] = [
   { id: "q1", title: "רכיבת בוקר בכרמל", kind: "ריל", stage: "live", date: "10.11", tone: "#2f2721", platform: "אינסטגרם", clientAnswer: "approved" },
-  { id: "q2", title: "איך בוחרים אופניים לילדים", kind: "קרוסלה", stage: "live", date: "13.11", tone: "#b9532e", platform: "אינסטגרם", clientAnswer: "approved" },
+  { id: "q2", title: "איך בוחרים אופניים לילדים", kind: "קרוסלה", stage: "live", date: "13.11", tone: "#8a6414", platform: "אינסטגרם", clientAnswer: "approved" },
   { id: "q3", title: "מבצע סוף עונה", kind: "פוסט", stage: "approved", date: "18.11", tone: "#6b5444", platform: "פייסבוק", caption: "סוף עונה בחנות 🚲 20% על כל אופני העיר עד סוף החודש. מחכים לכם ברחוב הנביאים.", videoUrl: "drive.google.com/file/…/sale", clientAnswer: "approved" },
-  { id: "q4", title: "טיפול שנתי לאופניים ב-60 שניות", kind: "ריל", stage: "approved", date: "20.11", tone: "#4c6a55", platform: "אינסטגרם", caption: "כמה זמן לא עשיתם טיפול לאופניים? 60 שניות של בדיקה שחוסכות תקלה בדרך.", videoUrl: "drive.google.com/file/…/service", clientAnswer: "fix", fixNote: "להוריד את המחיר מהסוף, הוא השתנה" },
-  { id: "q5", title: "הכירו את הצוות", kind: "ריל", stage: "edited", date: "24.11", tone: "#a5694f", platform: "אינסטגרם" },
+  { id: "q4", title: "טיפול שנתי לאופניים ב-60 שניות", kind: "ריל", stage: "approved", date: "20.11", tone: "#5a4a38", platform: "אינסטגרם", caption: "כמה זמן לא עשיתם טיפול לאופניים? 60 שניות של בדיקה שחוסכות תקלה בדרך.", videoUrl: "drive.google.com/file/…/service", clientAnswer: "fix", fixNote: "להוריד את המחיר מהסוף, הוא השתנה" },
+  { id: "q5", title: "הכירו את הצוות", kind: "ריל", stage: "edited", date: "24.11", tone: "#a08458", platform: "אינסטגרם" },
   { id: "q6", title: "שאלות ותשובות על אופניים חשמליים", kind: "סטורי", stage: "script", tone: "#8c7a6b" },
 ];
 

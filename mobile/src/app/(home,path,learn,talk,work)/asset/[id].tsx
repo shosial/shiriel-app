@@ -1,6 +1,6 @@
 import { useLocalSearchParams } from "expo-router";
-import { ClaudeToolScreen } from "@/screens/claude-tool";
+import { AssetScreen } from "@/screens/portfolio";
 export default function Route() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  return <ClaudeToolScreen id={id} />;
+  return <AssetScreen key={id} id={id} />;
 }

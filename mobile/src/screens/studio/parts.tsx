@@ -56,7 +56,7 @@ export function ScaleRow({ from, to, value, onChange }: { from: string; to: stri
           <Press key={n} onPress={() => onChange?.(n)} label={`${from} ${n} מתוך 5 ${to}`} style={{ flex: 1 }}>
             <View style={{ height: 22, justifyContent: "center", alignItems: "center" }}>
               <View style={{ position: "absolute", left: 0, right: 0, height: 4, borderRadius: 12, backgroundColor: c.fill }} />
-              {n === value ? <View style={{ width: 20, height: 20, borderRadius: 10, backgroundColor: c.accent, borderWidth: 3, borderColor: c.cell }} /> : null}
+              {n === value ? <View style={{ width: 20, height: 20, borderRadius: 10, backgroundColor: c.label, borderWidth: 3, borderColor: c.cell }} /> : null}
             </View>
           </Press>
         ))}
@@ -71,7 +71,7 @@ export function ActionCard({ title, sub, sf, md, onPress, hero }: { title: strin
   return (
     <Press onPress={onPress} label={title} style={{ marginHorizontal: 20 }}>
       <View style={{ borderTopWidth: hero ? 1.5 : StyleSheet.hairlineWidth, borderTopColor: hero ? c.label : c.separator, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: c.separator, paddingVertical: 16, flexDirection: "row", alignItems: "center", gap: 14 }}>
-        <Icon sf={sf} md={md} size={24} color={hero ? c.accent : c.label} />
+        <Icon sf={sf} md={md} size={24} color={hero ? c.onHero : c.label} />
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={[type.headline as any, { color: c.label }]}>{title}</Text>
           <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{sub}</Text>

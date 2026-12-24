@@ -14,6 +14,7 @@ import { font, type } from "@/theme/type";
 import type { Lesson, Question } from "@/data/lessons";
 import { Streak, TaskCard } from "./parts";
 import { player } from "./player";
+import { outOf } from "@/data/format";
 
 function Option({ text, on, state, onPress }: { text: string; on: boolean; state?: "right" | "wrong"; onPress?: () => void }) {
   const c = useColors();
@@ -52,7 +53,7 @@ function Body({ q, pick, setPick, order, setOrder, checked }: {
           {order.map((i, n) => (
             <Press key={i} onPress={checked ? undefined : () => setOrder(order.filter(x => x !== i))} label={q.parts[i]}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: c.cell, borderRadius: 14, paddingVertical: 10, paddingHorizontal: 12, boxShadow: c.shadow }}>
-                <Text style={{ fontFamily: font.numMedium, fontSize: 14, color: c.accent }}>{n + 1}</Text>
+                <Text style={{ fontFamily: font.numMedium, fontSize: 14, color: c.secondaryLabel }}>{n + 1}</Text>
                 <Text style={[type.body as any, { color: c.label }]}>{q.parts[i]}</Text>
               </View>
             </Press>
@@ -84,8 +85,12 @@ const isRight = (q: Question, pick: number | undefined, order: number[]) =>
 
 const praise = ["בדיוק!", "יפה מאוד!", "נכון!", "מעולה!"];
 
-export function Quiz({ lesson }: { lesson: Lesson }) {
+// skip: the lesson was not played, the user wants to show they already know it. Four of five right the first time completes
+// the lesson; less than that, the lesson is recommended.
+export const PASS = 0.8;
+export function Quiz({ lesson, skip: before }: { lesson: Lesson; skip?: boolean }) {
   const c = useColors();
+  const [skip] = useState(!!before);
   const [queue, setQueue] = useState(() => lesson.quiz.map((_, i) => i));
   const [step, setStep] = useState(0);
   const [pick, setPick] = useState<number>();
@@ -95,21 +100,25 @@ export function Quiz({ lesson }: { lesson: Lesson }) {
 
   const n = lesson.quiz.length;
   const over = step >= queue.length;
-  // the lesson is complete once it was heard and its quiz finished
-  useEffect(() => { if (over) player.quizDone(lesson.id); }, [over, lesson.id]);
+  const passed = (n - missed.size) / n >= PASS;
+  // the lesson is complete once it was heard and its quiz finished, or once the quiz was passed first
+  useEffect(() => {
+    if (!over) return;
+    if (!skip) player.quizDone(lesson.id);
+    else if (passed) player.passed(lesson.id);
+  }, [over, lesson.id, skip, passed]);
   if (over) {
     const score = n - missed.size;
     return (
       <Animated.View entering={FadeInDown.duration(380)} style={{ gap: 22 }}>
         <View style={{ paddingHorizontal: 20, gap: 6 }}>
-          <Text style={{ fontFamily: font.numLight, fontSize: 56, lineHeight: 62, color: c.label }}>{score}/{n}</Text>
-          <Text style={[type.title2 as any, { color: c.label }]}>{score === n ? "הכל נכון מהפעם הראשונה!" : "סיימתם את החידון!"}</Text>
+          <Text style={{ fontFamily: font.numLight, fontSize: 44, lineHeight: 50, color: c.label }}>{outOf(score, n)}</Text>
+          <Text style={[type.title2 as any, { color: c.label }]}>{skip && passed ? "כבר יודעים את זה. השיעור סומן כהושלם" : score === n ? "הכול נכון מהפעם הראשונה!" : skip ? "כאן השיעור יכול לעזור" : "סיימתם את החידון!"}</Text>
           <Text style={[type.callout as any, { color: c.secondaryLabel }]}>
             {missed.size ? `${missed.size === 1 ? "שאלה אחת הייתה צריכה" : `${missed.size} שאלות היו צריכות`} עוד ניסיון, ובסוף עניתם נכון על כולן. ככה לומדים.` : "השיעור הזה אצלכם ביד."}
           </Text>
         </View>
-        <Streak extra={1} />
-        <TaskCard lesson={lesson} />
+        {skip && !passed ? <Buttons><Button flex title="לצפות בשיעור" onPress={() => { player.setForm("video"); player.play(); }} /></Buttons> : <><Streak extra={1} /><TaskCard lesson={lesson} /></>}
         <Buttons>
           <Button flex outline title="עוד פעם" onPress={() => { setQueue(lesson.quiz.map((_, i) => i)); setStep(0); setMissed(new Set()); setPick(undefined); setOrder([]); setResult(undefined); }} />
         </Buttons>

@@ -32,12 +32,12 @@ export function StudioHome() {
   const me = styles[0];
 
   return (
-    <Screen back title="סטודיו תוכן" subtitle="מדברים כמה דקות, יוצאים עם תוכן לשבוע. במילים שלך, בסגנון שלך.">
+    <Screen back example title="סטודיו תוכן" subtitle="מדברים כמה דקות, יוצאים עם תוכן לשבוע. במילים שלך, בסגנון שלך.">
       <View style={{ marginHorizontal: 20, backgroundColor: c.soft, borderRadius: 14, borderCurve: "continuous", padding: 22, gap: 14 }}>
-        <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>איך זה עובד</Text>
+        <Text style={[type.footnote as any, { color: c.secondaryLabel, fontFamily: font.bold }]}>איך זה עובד</Text>
         {[["01", "מדברים 3 עד 7 דקות. הסטודיו שואל, עונים במילים שלך."], ["02", "מקבלים ריל, קרוסלה, סטורי ופוסט מהשיחה."], ["03", "מתקנים בצ'אט או ביד, והכל נכתב בסגנון שלך."], ["04", "שולחים ללוח התוכן, לגאנט או ללקוח לאישור."]].map(([n, t]) => (
           <View key={n} style={{ flexDirection: "row", gap: 14 }}>
-            <Text style={{ fontFamily: font.numMedium, fontSize: 15, lineHeight: 23, color: c.accent, width: 22 }}>{n}</Text>
+            <Text style={{ fontFamily: font.numMedium, fontSize: 15, lineHeight: 23, color: c.secondaryLabel, width: 22 }}>{n}</Text>
             <Text style={[type.body as any, { color: c.onSoft, flex: 1 }]}>{t}</Text>
           </View>
         ))}

@@ -13,6 +13,8 @@ import { Progress } from "@/components/progress";
 import { ActionCard } from "@/screens/studio/parts";
 import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
+import { Empty } from "@/components/empty";
+import { useUser } from "@/data/user";
 import { client, clientContent, content, contentWeek, myCampaign, shekel, stageLabel, type ContentItem, type ContentStage } from "@/data/demo";
 
 type View4 = "board" | "gantt" | "feed" | "track";
@@ -32,12 +34,12 @@ function Feed({ all }: { all: ContentItem[] }) {
           <Press key={i.id} role="link" label={i.title} onPress={() => router.push(`/item/${i.id}`)}>
           <View style={{ width: size, height: size * 1.25, backgroundColor: i.tone, padding: 8, justifyContent: "space-between", opacity: i.stage === "edited" ? 0.45 : 1 }}>
             <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-              <Text style={{ color: "#fff", fontSize: 11, fontFamily: font.bold }}>{i.kind}</Text>
-              {i.clientAnswer === "fix" ? <Text style={{ color: "#ffd2c4", fontSize: 12, fontFamily: font.medium }}>תיקון</Text> : null}
+              <Text style={{ color: "#fff", fontSize: 14, fontFamily: font.bold }}>{i.kind}</Text>
+              {i.clientAnswer === "fix" ? <Text style={{ color: "#ffd2c4", fontSize: 14, fontFamily: font.medium }}>תיקון</Text> : null}
             </View>
             <View style={{ gap: 2 }}>
-              <Text numberOfLines={3} style={{ color: "#fff", fontSize: 12, fontFamily: font.bold }}>{i.title}</Text>
-              <Text style={{ color: "rgba(255,255,255,0.75)", fontSize: 11, fontVariant: ["tabular-nums"] }}>{i.stage === "live" ? `עלה ${i.date}` : i.date}</Text>
+              <Text numberOfLines={3} style={{ color: "#fff", fontSize: 14, fontFamily: font.bold }}>{i.title}</Text>
+              <Text style={{ color: "rgba(255,255,255,0.75)", fontSize: 14, fontVariant: ["tabular-nums"] }}>{i.stage === "live" ? `עלה ${i.date}` : i.date}</Text>
             </View>
           </View>
           </Press>
@@ -143,8 +145,20 @@ export function Content({ forClient }: { forClient?: boolean }) {
   const [view, setView] = useState<View4>(forClient ? "feed" : "board");
   const all: ContentItem[] = forClient ? clientContent : content;
   const router = useRouter();
+  if (!forClient && !useUser().sample) {
+    return (
+      <Screen back title="התוכן שלי">
+        <Empty sf="square.and.pencil" md="edit_note" title="עוד אין תוכן, מתחילים מרעיון אחד" line="לא צריך לוח תוכן מלא. הצעד הראשון: לדבר כמה דקות על שאלה אחת שלקוחות שואלים, והסטודיו הופך אותה לפוסט, סטורי ותסריט."
+          action="לסטודיו התוכן" href="/studio" lessonId="organic-1" />
+        <Section header="עוד דרכים להתחיל">
+          <Row title="אתגר סטורי של שבוע" subtitle="משימה אחת קטנה כל יום, שבעה ימים" href="/story-challenge" />
+          <Row title="לתת לסוכן לכתוב קרוסלה" subtitle="עונים על ארבע שאלות" href="/tool/carousel" />
+        </Section>
+      </Screen>
+    );
+  }
   return (
-    <Screen back title={forClient ? client.name : "התוכן שלי"} subtitle={forClient ? `${client.business} · נובמבר` : "ניהול הסושיאל של העסק שלך, בדיוק כמו של לקוחה."}>
+    <Screen back title={forClient ? client.name : "התוכן שלי"} subtitle={forClient ? `${client.business} · נובמבר` : "ניהול הסושיאל של העסק שלך, בדיוק כמו של לקוח."}>
       <ActionCard hero title={forClient ? "תוכן ליואב, בסגנון שלו" : "סטודיו תוכן"} sub={forClient ? "שיחה קצרה איתו או עלייך, והסטודיו כותב בקול של העסק שלו" : "מדברים 5 דקות, יוצאים עם ריל, קרוסלה, סטורי ופוסט"}
         sf="mic" md="mic" onPress={() => router.push("/studio")} />
       <Segmented<View4> value={view} onChange={setView}
@@ -180,10 +194,10 @@ export function Content({ forClient }: { forClient?: boolean }) {
               </View>
             ))}
           </Section>
-          <Section header="הקמפיינים שלי" footer="כאן מתכננות, עוקבות ומנתחות. את הקמפיין עצמו מרימים מהמחשב, במנהל המודעות. מעלים קובץ ייצוא פעם בחודש ומקבלים ניתוח עם המלצות.">
+          <Section header="הקמפיינים שלי" footer="כאן מתכננים, עוקבים ומנתחים. את הקמפיין עצמו מרימים מהמחשב, במנהל המודעות. מעלים קובץ ייצוא פעם בחודש ומקבלים ניתוח עם המלצות.">
             <Row title={myCampaign.name} subtitle={`${shekel(myCampaign.spend)} מתוך ${shekel(myCampaign.budget)} · ${myCampaign.leads} לידים`} value={`${shekel(myCampaign.cpl)} לליד`} sf="chart.bar" md="insights" href="/cp/campaigns" />
             <Row title="קמפיין חדש: תכנון בטלפון" subtitle="מטרה, קהל, תקציב ומודעות, שלב אחרי שלב" sf="square.and.pencil" md="edit_note" tone="blush" onPress={() => {}} />
-            <Row title="להרים מהמחשב" subtitle="צ'קליסט מוכן + קישור שנשלח אלייך למייל" sf="laptopcomputer" md="laptop" tone="lavender" onPress={() => {}} />
+            <Row title="להרים מהמחשב" subtitle="צ'קליסט מוכן וקישור שנשלח במייל" sf="laptopcomputer" md="laptop" tone="lavender" onPress={() => {}} />
           </Section>
         </>
       )}

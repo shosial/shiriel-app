@@ -16,7 +16,7 @@ import { Press } from "@/components/press";
 import { useColors, heroFill, lift, type Palette } from "@/theme/colors";
 import { font, type } from "@/theme/type";
 import { setViewAs } from "@/theme/look";
-import { stages } from "@/data/journey";
+import { training as stages } from "@/data/training";
 import { planName } from "@/data/plans";
 import { kpis, payments, requests, stageCounts, stateLabel, team, teamStudents, type StudentRow } from "@/data/team";
 
@@ -52,7 +52,7 @@ function ViewSwitch() {
 function Chip({ text, color, bg }: { text: string; color: any; bg: any }) {
   return (
     <View style={{ backgroundColor: bg, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 2, alignSelf: "flex-start" }}>
-      <Text style={{ fontFamily: font.bold, fontSize: 12, color }}>{text}</Text>
+      <Text style={{ fontFamily: font.bold, fontSize: 14, color }}>{text}</Text>
     </View>
   );
 }

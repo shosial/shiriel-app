@@ -13,13 +13,14 @@ export type Question =
 
 // visualOnly: a lesson that shows actions on the screen (a tool, a site, an editor). It has no audio form and is not
 // part of drive mode, because it cannot be followed by ear (Shiriel, 14.12.2026). Audio is only for talk-style lessons.
-// The quiz always comes in addition to watching or listening, never instead: it opens after the lesson was played to the end.
+// The quiz comes after watching or listening; whoever knows the material already may take it first and skip (24.12.2026).
 export type Lesson = {
   id: string; course: string; courseId: string; number: number; title: string; teaser: string; visualOnly?: boolean;
   chapters: Chapter[]; quiz: Question[]; task: { text: string; why: string };
 };
 
 import { courseLessons } from "@/content";
+import { lessonMedia } from "@/content/media";
 
 const short = (title: string, audio: number): Chapter[] => [{ title, video: audio, audio, slide: [] }];
 
@@ -60,9 +61,11 @@ export const lessons: Lesson[] = [
 
 export const findLesson = (id?: string) => lessons.find(l => l.id === id) ?? lessons[0];
 
-// the lessons that can be heard: everything except the visual ones (drive mode plays only these)
-export const audioLessons = lessons.filter(l => !l.visualOnly);
-export const nextAudioLesson = (l: Lesson) => lessons.slice(lessons.indexOf(l) + 1).find(x => !x.visualOnly);
+// a lesson whose video and voiceover are not made yet is read, chapter by chapter
+export const isRead = (l: Lesson) => !lessonMedia[l.id]?.video;
+// the lessons that can be heard: the ones with a real voiceover, and not the visual ones (drive mode plays only these)
+export const audioLessons = lessons.filter(l => !l.visualOnly && !!lessonMedia[l.id]?.audio);
+export const nextAudioLesson = (l: Lesson) => audioLessons.find(x => lessons.indexOf(x) > lessons.indexOf(l));
 
 // the streak: days in a row with at least one finished step, lesson or quiz; the week runs Sunday to Saturday.
 // In the demo a step is already done today, so today is counted.

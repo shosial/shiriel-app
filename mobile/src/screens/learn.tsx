@@ -1,57 +1,60 @@
-// "המסלול שלי": the personal path tab (14.12.2026). The goal in the user's own words (editable), the next step and
-// the steps done, the lesson to continue, the chapters of the path (stages), the streak, drive mode and AI agents.
-// Tabs: the path, in progress, saved, done. The whole library is its own tab.
-import { Pressable, StyleSheet, Text, View } from "react-native";
+// "ללמוד": every lesson in the order of the ten stages, and the guides. On top, the one lesson to go on with. A stage opens to
+// its lessons; "במסלול" marks the ones on the core path, the others are for going deeper. Search looks through everything.
+import { useState } from "react";
+import { StyleSheet, Text, TextInput, View } from "react-native";
+import { Image } from "expo-image";
 import { useRouter } from "expo-router";
+import Animated, { FadeIn } from "react-native-reanimated";
 import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";
 import { Progress } from "@/components/progress";
-import { Icon } from "@/components/icon";
-import { useColors, heroFill } from "@/theme/colors";
-import { type } from "@/theme/type";
-import { agents, courses } from "@/data/demo";
 import { Press } from "@/components/press";
-import { font } from "@/theme/type";
-import { audioLessons, lessons, fmt } from "@/data/lessons";
-import { player, position, total, usePlayer } from "./lesson/player";
-import { Streak } from "./lesson/parts";
-import { useState } from "react";
+import { Icon } from "@/components/icon";
 import { Segmented } from "@/components/segmented";
 import { ItemRow } from "@/components/item-row";
-import { items } from "@/data/library";
-import { usePath, weeksAt } from "@/data/path";
-import { JourneyPath } from "./journey-path";
-import { LockChip } from "@/components/journey";
-import { currentStageIndex, milestones, stageProgress, stages } from "@/data/journey";
-import { opens } from "@/data/plans";
-import { meetings } from "@/data/program";
+import { Empty } from "@/components/empty";
+import { useColors, heroFill, lift } from "@/theme/colors";
+import { font, type } from "@/theme/type";
+import { useUser } from "@/data/user";
+import { minutesText, outOf } from "@/data/format";
+import { audioLessons, findLesson, fmt, isRead } from "@/data/lessons";
+import { useItems } from "@/data/library";
+import { useJourney, useLessonsDone } from "@/data/mine";
+import { stageLessons, stageOf, training, type TrainingStage } from "@/data/training";
+import { stageCovers } from "@/data/stage-covers";
+import { player, position, total, usePlayer } from "./lesson/player";
 
-// "ממשיכים ללמוד": the lesson in progress, with the place it stopped and the three forms to continue in
+// the lesson in progress, with the place it stopped; before anything started, the next lesson of the path
 function ContinueCard() {
   const c = useColors();
   const router = useRouter();
   const s = usePlayer();
-  const l = lessons.find(x => x.id === s.lessonId) ?? lessons[0];
-  const at = position(l, "video", s);
+  const { sample } = useUser();
+  const { stages, current } = useJourney();
+  const started = s.touched || sample;
+  const nextId = stages.slice(current).flatMap(x => x.steps).find(x => x.lessonId && !x.done)?.lessonId;
+  const l = findLesson(started ? s.lessonId : nextId ?? s.lessonId);
+  const at = started ? position(l, "video", s) : 0;
+  const stage = stageOf(l.id);
   const forms = [
-    { key: "video" as const, label: "סרטון", sf: "play.rectangle", md: "smart_display" },
+    isRead(l) ? { key: "video" as const, label: "קריאה", sf: "book", md: "menu_book" } : { key: "video" as const, label: "סרטון", sf: "play.rectangle", md: "smart_display" },
     { key: "audio" as const, label: "שמע", sf: "headphones", md: "headphones" },
     { key: "quiz" as const, label: "חידון", sf: "checklist", md: "quiz" },
-  ];
+  ].filter(f => f.key !== "audio" || !(l.visualOnly || isRead(l)));
   return (
     <View style={{ ...heroFill(c), marginHorizontal: 20, borderRadius: 20, borderCurve: "continuous", padding: 20, gap: 16 }}>
-      <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>ממשיכים ללמוד</Text>
+      <Text style={[type.footnote as any, { color: c.heroSub, fontFamily: font.bold }]}>{started ? "ממשיכים מכאן" : "השיעור הבא שלך"}</Text>
       <View style={{ gap: 4 }}>
         <Text style={{ fontFamily: font.display, fontSize: 26, lineHeight: 32, color: c.onHero, writingDirection: "rtl" }}>{l.title}</Text>
-        <Text style={[type.subhead as any, { color: c.onHero, opacity: 0.6 }]}>{l.course} · שיעור {l.number} · עצרתם בפרק {s.chapter + 1}, {fmt(at)}</Text>
+        <Text style={[type.subhead as any, { color: c.heroSub }]}>{stage ? `שלב ${stage.number}, ${stage.title}` : l.course}{at ? ` · עצרתם ב-${fmt(at)}` : ` · ${minutesText(Math.max(1, Math.round(total(l, "video") / 60)))}`}</Text>
       </View>
-      <Progress value={at / total(l, "video")} color={c.accent} track={c.heroSub} />
+      {at ? <Progress value={at / total(l, "video")} color={c.heroAccent} track={c.heroSub} /> : null}
       <View style={{ flexDirection: "row", borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.heroSub }}>
         {forms.map((f, i) => (
           <Press key={f.key} style={{ flex: 1 }} label={f.label} onPress={() => { player.setForm(f.key); router.push(`/lesson/${l.id}`); }}>
             <View style={{ alignItems: "center", gap: 4, paddingTop: 14, borderStartWidth: i ? StyleSheet.hairlineWidth : 0, borderStartColor: c.heroSub }}>
               <Icon sf={f.sf} md={f.md} size={22} color={c.onHero} />
-              <Text style={{ fontFamily: font.medium, fontSize: 14, color: c.onHero }}>{f.label}</Text>
+              <Text style={{ fontFamily: font.medium, fontSize: 15, color: c.onHero }}>{f.label}</Text>
             </View>
           </Press>
         ))}
@@ -60,103 +63,96 @@ function ContinueCard() {
   );
 }
 
-export function AskBar() {
+function LessonRow({ id, core, done, first }: { id: string; core?: boolean; done: boolean; first?: boolean }) {
   const c = useColors();
   const router = useRouter();
+  const l = findLesson(id);
+  const minutes = Math.max(1, Math.round(total(l, "video") / 60));
   return (
-    <Pressable accessibilityRole="link" onPress={() => router.navigate("/ask")} style={({ pressed }) => ({ marginHorizontal: 20, flexDirection: "row", alignItems: "center", gap: 10, opacity: pressed ? 0.6 : 1, backgroundColor: c.soft, borderRadius: 18, paddingVertical: 15, paddingHorizontal: 16 })}>
-        <Icon sf="text.bubble" md="chat_bubble" size={20} color={c.label} />
-        <Text style={[type.body as any, { color: c.label, flex: 1 }]}>לשאול את העוזרת…</Text>
-    </Pressable>
+    <Press role="link" label={`שיעור: ${l.title}`} onPress={() => router.push(`/lesson/${id}`)}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 60, paddingVertical: 10, borderTopWidth: first ? 0 : StyleSheet.hairlineWidth, borderTopColor: c.separator }}>
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={[type.body as any, { color: c.label, writingDirection: "rtl" }]}>{l.title}</Text>
+          <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{core ? "במסלול · " : ""}{minutesText(minutes)}</Text>
+        </View>
+        {done ? <Icon sf="checkmark.circle.fill" md="check_circle" size={22} color={c.accent} /> : <Icon sf="chevron.forward" md="chevron_left" size={16} color={c.tertiaryLabel} weight="semibold" />}
+      </View>
+    </Press>
   );
 }
 
-function Stat({ value, label }: { value: string; label: string }) {
+function StageCard({ stage, number, here, done }: { stage: TrainingStage; number: number; here: boolean; done: string[] }) {
   const c = useColors();
+  const [open, setOpen] = useState(here);
+  const ids = stageLessons(stage);
+  const finished = ids.filter(id => done.includes(id)).length;
   return (
-    <View style={{ gap: 2 }}>
-      <Text style={{ fontFamily: font.numLight, fontSize: 30, lineHeight: 36, color: c.label }}>{value}</Text>
-      <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>{label}</Text>
-    </View>
-  );
-}
-
-// the goal in the user's own words, and what the path is built on; "edit" opens the questions again
-function Goal() {
-  const c = useColors();
-  const router = useRouter();
-  const a = usePath();
-  const all = stages.flatMap(x => x.steps);
-  const doneSteps = all.filter(x => x.done).length;
-  const next = stages[currentStageIndex].steps.find(x => !x.done);
-  return (
-    <View style={{ marginHorizontal: 20, gap: 14, backgroundColor: c.cell, borderRadius: 18, borderCurve: "continuous", borderWidth: 1, borderColor: c.separator, padding: 18 }}>
-      <Text style={[type.footnote as any, { color: c.accent, fontFamily: font.bold }]}>היעד שלך, במילים שלך</Text>
-      <Text style={{ fontFamily: font.display, fontSize: 24, lineHeight: 32, color: c.label, writingDirection: "rtl" }}>״{a.goal}״</Text>
-      <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{a.today} · {a.hours} שעות בשבוע · בערך {weeksAt(a.hours)} שבועות</Text>
-      <Press role="link" label="לערוך את מה שכתבתי" onPress={() => router.push("/path-setup")} style={{ alignSelf: "flex-start" }}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-          <Icon sf="pencil" md="edit" size={15} color={c.label} />
-          <Text style={[type.subhead as any, { color: c.label, fontFamily: font.bold, textDecorationLine: "underline" }]}>לערוך את מה שכתבתי</Text>
+    <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 20, borderCurve: "continuous", borderWidth: 1, borderColor: c.separator, ...lift(c) }}>
+      <Press onPress={() => setOpen(!open)} label={`שלב ${number}: ${stage.title}, ${open ? "לסגור" : "לפתוח"}`}>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 14, padding: 14 }}>
+          <Image source={stageCovers[stage.id]} style={{ width: 60, height: 75, borderRadius: 12 }} contentFit="cover" />
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{`שלב ${number}`}{here ? " · כאן עכשיו" : ""}</Text>
+            <Text style={[type.title3 as any, { color: c.label, writingDirection: "rtl" }]}>{stage.title}</Text>
+            <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{finished ? `${outOf(finished, ids.length)} שיעורים` : `${ids.length} שיעורים`}</Text>
+          </View>
+          <Icon sf={open ? "chevron.up" : "chevron.down"} md={open ? "expand_less" : "expand_more"} size={22} color={c.secondaryLabel} />
         </View>
       </Press>
-      {next ? (
-        <View style={{ flexDirection: "row", gap: 8, alignItems: "flex-start", paddingTop: 4 }}>
-          <Icon sf="clock" md="schedule" size={16} color={c.secondaryLabel} />
-          <Text style={[type.callout as any, { color: c.label, flex: 1 }]}><Text style={{ fontFamily: font.bold }}>הצעד הבא: </Text>{next.title}{next.minutes ? ` · ${next.minutes} דק׳` : ""}</Text>
-        </View>
+      {open ? (
+        <Animated.View entering={FadeIn.duration(220)} style={{ paddingHorizontal: 16, paddingBottom: 6 }}>
+          {ids.map((id, i) => <LessonRow key={id} id={id} core={stage.core.includes(id)} done={done.includes(id)} first={!i} />)}
+        </Animated.View>
       ) : null}
-      <View style={{ gap: 6 }}>
-        <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>{doneSteps} מתוך {all.length} צעדים</Text>
-        <Progress value={doneSteps / all.length} color={c.accent} />
-      </View>
     </View>
   );
 }
 
-type View_ = "path" | "doing" | "saved" | "done";
+type Show = "stages" | "guides" | "saved";
 
 export function Learn() {
   const c = useColors();
-  const router = useRouter();
-  const [view, setView] = useState<View_>("path");
-  const s = stages[currentStageIndex];
-  const lessonsDone = courses.reduce((m, k) => m + k.done, 0);
-  const list = view === "doing" ? items.filter(i => i.progress && !i.done) : view === "saved" ? items.filter(i => i.saved) : items.filter(i => i.done);
+  const [show, setShow] = useState<Show>("stages");
+  const [q, setQ] = useState("");
+  const { current, stages } = useJourney();
+  const { sample } = useUser();
+  const own = useLessonsDone();
+  const done = sample ? stages.flatMap(s => s.steps).filter(s => s.done && s.lessonId).map(s => s.lessonId!) : own;
+  const items = useItems();
+  const guides = items.filter(i => i.guideId);
+  const word = q.trim();
+  const card = { marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 20, borderCurve: "continuous" as const, borderWidth: 1, borderColor: c.separator, paddingHorizontal: 16, ...lift(c) };
+  const list = (rows: typeof items) => <View style={card}>{rows.map((i, n) => <ItemRow key={i.id} item={i} first={n === 0} />)}</View>;
+  const foundLessons = word ? training.flatMap(s => stageLessons(s).filter(id => (findLesson(id).title + s.title).includes(word)).map(id => ({ id, core: s.core.includes(id) }))) : [];
+  const foundItems = word ? guides.filter(i => (i.title + i.line).includes(word)) : [];
+  const saved = items.filter(i => i.saved && (i.guideId || i.lessonId));
   return (
-    <Screen tab title="המסלול שלי">
-      <Segmented<View_> value={view} onChange={setView}
-        options={[{ key: "path", label: "המסלול שלי" }, { key: "doing", label: "בתהליך" }, { key: "saved", label: "שמורים" }, { key: "done", label: "הושלמו" }]} />
-      {view !== "path" ? (
-        <View style={{ paddingHorizontal: 20 }}>
-          {list.map((i, n) => <ItemRow key={i.id} item={i} first={n === 0} />)}
-          {view === "done" ? <Row title="ציוני הדרך שלך" subtitle={`${milestones.filter(m => m.date).length} עד עכשיו`} href="/milestones" /> : null}
-        </View>
+    <Screen tab title="ללמוד">
+      <View style={{ marginHorizontal: 20, minHeight: 50, flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: c.cell, borderRadius: 14, borderWidth: 1, borderColor: c.separator, paddingHorizontal: 14 }}>
+        <Icon sf="magnifyingglass" md="search" size={20} color={c.secondaryLabel} />
+        <TextInput value={q} onChangeText={setQ} placeholder="מה רוצים ללמוד?" placeholderTextColor={c.secondaryLabel} accessibilityLabel="חיפוש שיעור או מדריך"
+          style={{ flex: 1, minWidth: 0, fontSize: 17, fontFamily: font.regular, color: c.label, textAlign: "right", writingDirection: "rtl", paddingVertical: 12 }} />
+      </View>
+      {word ? (
+        foundLessons.length || foundItems.length ? (
+          <>
+            {foundLessons.length ? <View style={card}>{foundLessons.map((x, i) => <LessonRow key={x.id} {...x} done={done.includes(x.id)} first={!i} />)}</View> : null}
+            {foundItems.length ? list(foundItems) : null}
+          </>
+        ) : <Empty sf="magnifyingglass" md="search" title="לא מצאנו" line="אפשר לנסות מילה אחרת, או לשאול את העוזר." action="לשאול את העוזר" href="/ask" />
       ) : (
         <>
-          <Goal />
           <ContinueCard />
-          <View style={{ flexDirection: "row", gap: 28, paddingHorizontal: 20 }}>
-            <Stat value={`${Math.round(stageProgress(s) * 100)}%`} label={`משלב ${currentStageIndex + 1}`} />
-            <Press role="link" label="ציוני דרך" onPress={() => router.push("/milestones")}>
-              <Stat value={String(milestones.filter(m => m.date).length)} label="ציוני דרך" />
-            </Press>
-            <Stat value={String(lessonsDone)} label="שיעורים" />
-          </View>
-          <View style={{ gap: 14 }}>
-            <Text style={[type.section as any, { color: c.label, paddingHorizontal: 20 }]}>פרקי המסלול</Text>
-            <JourneyPath />
-          </View>
-          <Streak />
-          <Section header="תכנית הליווי" footer="שמונה המפגשים של הליווי, ולכל מפגש השיעורים שלו. השיעורים פתוחים בכל חבילה.">
-            <Row title={`${meetings.length} המפגשים`} subtitle={meetings.map(m => m.title).slice(0, 3).join(" · ") + " ועוד"} href="/program" />
-            <Row title="אתגר סטורי של שבוע" subtitle="משימה אחת קטנה כל יום, שבעה ימים" href="/story-challenge" />
-          </Section>
-          <Section header="בדרך" footer="השיעורים ברצף, בשמע, עם כפתורים גדולים. ממשיכים מאיפה שעצרתם.">
-            <Row title="מצב נסיעה" subtitle={`${audioLessons.length} שיעורים ברצף, ${Math.round(audioLessons.reduce((m, x) => m + total(x, "audio"), 0) / 60)} דק'`} href="/drive" />
-          </Section>
-          <Section header="סוכני AI" footer="כל סוכן עושה עבודה אחת, לפי השיטה שלמדתם בקורס.">
-            {agents.map(g => <Row key={g.id} title={g.title} subtitle={g.subtitle} onPress={() => {}} />)}
+          <Segmented<Show> value={show} onChange={setShow} options={[{ key: "stages", label: "לפי הדרך" }, { key: "guides", label: "מדריכים" }, { key: "saved", label: "שמורים" }]} />
+          {show === "stages" ? (
+            <View style={{ gap: 14 }}>
+              {training.map((s, i) => <StageCard key={s.id} stage={s} number={i + 1} here={i === current} done={done} />)}
+            </View>
+          ) : show === "guides" ? list(guides)
+            : saved.length ? list(saved)
+            : <Empty sf="bookmark" md="bookmark" title="עוד לא נשמר כלום" line="לוחצים על הסימנייה ליד מדריך, והוא מחכה כאן." />}
+          <Section header="בדרך" footer="השיעורים ברצף, בשמע, עם כפתורים גדולים.">
+            <Row title="מצב נסיעה" subtitle={`${audioLessons.length} שיעורים להאזנה`} href="/drive" />
           </Section>
         </>
       )}

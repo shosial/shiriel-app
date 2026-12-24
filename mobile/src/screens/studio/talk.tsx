@@ -33,12 +33,12 @@ export function Talk() {
   };
 
   return (
-    <Screen back title={flow ?? talk.flow} subtitle={mode === "video" ? "מצלמים תוך כדי. אפשר להסתכל על השאלה ולא על המצלמה." : mode === "text" ? "כותבים כמו בוואטסאפ. לא צריך לנסח יפה." : "רק קול. אין מצלמה, אין עריכה, רק לדבר."}>
+    <Screen back example title={flow ?? talk.flow} subtitle={mode === "video" ? "מצלמים תוך כדי. אפשר להסתכל על השאלה ולא על המצלמה." : mode === "text" ? "כותבים כמו בוואטסאפ. לא צריך לנסח יפה." : "רק קול. אין מצלמה, אין עריכה, רק לדבר."}>
       <View style={{ paddingHorizontal: 20, flexDirection: "row", alignItems: "center", gap: 10 }}>
         <View style={{ flex: 1, flexDirection: "row", gap: 4 }}>
           {talk.turns.map((_, i) => <View key={i} style={{ flex: 1, height: 4, borderRadius: 12, backgroundColor: i < answered ? c.accent : c.fill }} />)}
         </View>
-        <Text style={{ fontFamily: font.num, fontSize: 13, color: c.secondaryLabel }}>{two(Math.min(answered + 1, total))} / {two(total)}</Text>
+        <Text style={{ fontFamily: font.num, fontSize: 14, color: c.secondaryLabel }}>{two(Math.min(answered + 1, total))} / {two(total)}</Text>
       </View>
 
       <View style={{ paddingHorizontal: 16, gap: 10 }}>
@@ -64,7 +64,7 @@ export function Talk() {
         ) : (
           <View style={{ alignItems: "center", gap: 10 }}>
             <Press onPress={answer} label="לענות">
-              <View style={{ width: 84, height: 84, borderRadius: 42, backgroundColor: c.accent, alignItems: "center", justifyContent: "center", boxShadow: "0 6px 18px rgba(185,83,46,0.28)" }}>
+              <View style={{ width: 84, height: 84, borderRadius: 42, backgroundColor: c.accent, alignItems: "center", justifyContent: "center", boxShadow: "0 6px 18px rgba(22,20,18,0.18)" }}>
                 <Icon sf={mode === "video" ? "video.fill" : "mic.fill"} md={mode === "video" ? "videocam" : "mic"} size={34} color={c.onAccent} />
               </View>
             </Press>

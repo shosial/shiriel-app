@@ -4,28 +4,39 @@ import { useState } from "react";
 import { Switch, Text, View } from "react-native";
 import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";
-import { Done, Note } from "@/components/form";
+import { Done } from "@/components/form";
 import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
 import { setLook, useLook } from "@/theme/look";
 import { Icon } from "@/components/icon";
+import { user, useUser } from "@/data/user";
+import { mine } from "@/data/mine";
+import { path } from "@/data/path";
+import { portfolio } from "@/data/portfolio";
+import { resetSeen } from "@/data/screens";
+import { ltr } from "@/data/format";
 
 function Toggle({ title, subtitle, on }: { title: string; subtitle?: string; on?: boolean }) {
   const c = useColors();
   const [v, setV] = useState(!!on);
-  return <Row title={title} subtitle={subtitle} accessory={<Switch value={v} onValueChange={setV} trackColor={{ true: c.tint }} />} />;
+  return <Row title={title} subtitle={subtitle} accessory={<Switch value={v} onValueChange={setV} trackColor={{ true: c.tint, false: c.tertiaryLabel }} thumbColor={c.cell} {...({ activeThumbColor: c.cell } as object)} />} />;
 }
 
 export function Settings() {
   const c = useColors();
   const [done, setDone] = useState<string>();
+  const [sure, setSure] = useState(false);
+  const { sample, name } = useUser();
   return (
     <Screen back title="הגדרות">
+      <Section header="נתוני דוגמה" footer="כשזה דלוק, המסכים מראים תלמידה לדוגמה בשם מאיה, כדי לראות איך האפליקציה נראית אחרי כמה חודשים. הנתונים שלך נשמרים בצד.">
+        <Row title="לראות דוגמה מלאה" accessory={<Switch value={sample} onValueChange={v => user.set({ sample: v })} trackColor={{ true: c.tint, false: c.tertiaryLabel }} thumbColor={c.cell} {...({ activeThumbColor: c.cell } as object)} accessibilityLabel="לראות דוגמה מלאה" />} />
+      </Section>
       <LookPicker />
       <Section header="אני והמותג שלי" footer="הלוגו והצבע שלך מופיעים בדוחות, בחוזים ובדפים שהלקוחות רואים.">
-        <Row title="השם שלי" value="שיריאל" />
-        <Row title="הלוגו שלי" sf="photo" md="image" value="הועלה" valueColor={c.green} onPress={() => {}} />
-        <Row title="הצבע שלי" value="נלקח מהלוגו" onPress={() => {}} />
+        <Row title="השם שלי" value={sample ? "מאיה" : name || "עוד לא נכתב"} />
+        <Row title="הלוגו שלי" sf="photo" md="image" value={sample ? "הועלה" : "עוד לא"} valueColor={sample ? c.green : undefined} onPress={() => {}} />
+        <Row title="הצבע שלי" value={sample ? "נלקח מהלוגו" : "עוד לא"} onPress={() => {}} />
       </Section>
       <Section header="הודעות בוואטסאפ" footer="ההודעות מגיעות רק בשעות שבחרת, ובלי שמות או טלפונים של הלקוחות שלך.">
         <Toggle title="ניתוח שיחה מוכן" on />
@@ -34,19 +45,21 @@ export function Settings() {
         <Toggle title="לקוח חתם, בחר הצעה או אישר תוכן" on />
         <Toggle title="תזכורת לסמן תשלומים (1-3 בחודש)" on />
         <Toggle title="תזכורת לדוחות חודשיים (25-27)" />
-        <Row title="שעות הודעות" value="09:00–20:00" />
+        <Row title="שעות הודעות" value={ltr("09:00–20:00")} />
       </Section>
       <Section header="הקלטה אוטומטית של שיחות" footer="מחברים פעם אחת את אפליקציית ההקלטה (Mobile2CRM או CCAgent), וכל שיחה נכנסת לבד. שיחה של פחות מ-45 שניות נשארת אצלך ולא נשלחת לניתוח.">
-        <Row title="הקישור האישי שלי" subtitle="סודי, לא לשתף" value="העתקה" valueColor={c.accent} onPress={() => setDone("הקישור הועתק")} />
-        <Row title="שיחות קצרות שלא נשלחו" value="3" onPress={() => {}} />
-        <Row title="אני רוצה עזרה בחיבור" sf="questionmark.circle" md="help" onPress={() => setDone("שלחנו בקשה. נחזור אלייך בהקדם")} />
+        <Row title="הקישור האישי שלי" subtitle="סודי, לא לשתף" value="העתקה" valueColor={c.label} onPress={() => setDone("הקישור הועתק")} />
+        {sample ? <Row title="שיחות קצרות שלא נשלחו" value="3" onPress={() => {}} /> : null}
+        <Row title="אני רוצה עזרה בחיבור" sf="questionmark.circle" md="help" onPress={() => setDone("שלחנו בקשה. נחזור בהקדם")} />
       </Section>
       <Section header="גוגל דרייב">
-        <Row title="שמירה לדרייב שלי" subtitle="רק לקבצים שהאפליקציה יוצרת" value="מחובר" valueColor={c.green} />
-        <Row title="גיליונות משותפים עם לקוחות" subtitle="לידים, תיקונים וגאנט, מסתנכרנים כל 5 דקות" value="2" onPress={() => {}} />
+        <Row title="שמירה לדרייב שלי" subtitle="רק לקבצים שהאפליקציה יוצרת" value={sample ? "מחובר" : "לא מחובר"} valueColor={sample ? c.green : undefined} />
+        <Row title="גיליונות משותפים עם לקוחות" subtitle="לידים, תיקונים וגאנט, מסתנכרנים כל 5 דקות" value={sample ? "2" : "0"} onPress={() => {}} />
       </Section>
       <Section header="הנתונים שלי">
         <Row title="שחזור" subtitle="גרסאות קודמות, מחזירים רק מה שחסר" sf="clock.arrow.circlepath" md="history" onPress={() => setDone("לא חסר כלום. הכול שמור")} />
+        <Row title={sure ? "ללחוץ שוב כדי למחוק הכול" : "להתחיל מחדש"} subtitle="מוחק מהמכשיר הזה את התשובות, הלידים וההתקדמות" sf="arrow.counterclockwise" md="restart_alt" valueColor={c.red}
+          onPress={() => { if (!sure) return setSure(true); mine.reset(); portfolio.reset(); resetSeen(); path.reset(); user.reset(); }} />
         <Row title="ייצוא הכול לאקסל" sf="square.and.arrow.down" md="download" onPress={() => {}} />
       </Section>
       <Done text={done} />
@@ -54,7 +67,6 @@ export function Settings() {
         <Row title="המייל שלי" value="נשמר אצלך" />
         <Row title="התנתקות" valueColor={c.red} onPress={() => {}} />
       </Section>
-      <Note>המסך "מעקב" (כל המשתמשות, תור הניתוחים, גיבויים) מופיע רק לך כמנהלת.</Note>
     </Screen>
   );
 }

@@ -43,3 +43,13 @@ The structure from round 2 (tabs, top bar, path setup, library, assistant) stays
 - Stage names and contents (first proposal in `data/journey.ts`), milestone list.
 - Packages: names, what each includes, prices. The lock must also be enforced on the server (later stage).
 - The goal: set by the student on joining (amount + date). Today it is sample data.
+
+
+## 24.12.2026: a clearer app (replaces the tabs and home described above)
+
+- Tabs: בית / המסלול שלי / ללמוד / לשאול / הלקוחות שלי. Top bar: avatar, logo, "עזרה". The path is a map of ten stations.
+- Home: today's one task (black card), the next step, one moving number. Nothing else.
+- Dark gold is the one accent in the ink look: progress, achievement, the important button. Values in `src/theme/colors.ts`.
+- Darker secondary text, 14px is the smallest size, 28-32px between blocks, 22px between the cards on home.
+- Covers (`scripts/make-covers.mjs`) in cream, ink, sand and dark gold, and one for each stage. The recorded lesson videos
+  still hold the older terracotta.
