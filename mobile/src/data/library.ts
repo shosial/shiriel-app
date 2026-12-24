@@ -72,6 +72,8 @@ function courseItems(): Item[] {
     "client-work": require("../../assets/covers/client-work.jpg"),
     "mindset": require("../../assets/covers/mindset.jpg"),
     "filming": require("../../assets/covers/reels.jpg"),
+    "ai-talk": require("../../assets/covers/ai-marketing.jpg"),
+    "ai-life": require("../../assets/covers/mindset.jpg"),
     "systems": require("../../assets/covers/ai-marketing.jpg"),
     "claude-tools": require("../../assets/covers/ai-marketing.jpg"),
   };

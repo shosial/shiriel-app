@@ -9,7 +9,7 @@ export const NO_MATERIAL = "אין לי חומר על זה";
 export const agents = [
   {
     id: "assistant", name: "העוזר", areas: [
-      "mindset", "basics", "business-setup", "strategy", "acquisition", "organic", "content-writing", "copywriting", "filming", "editing", "ai-marketing", "claude-tools", "systems", "ugc",
+      "mindset", "basics", "business-setup", "strategy", "acquisition", "organic", "content-writing", "copywriting", "filming", "editing", "ai-marketing", "claude-tools", "ai-talk", "ai-life", "systems", "ugc",
       "sales", "sales-psychology", "client-psychology", "packages", "paid", "client-work", "management", "finance",
     ],
     role: "העוזר האישי של האפליקציה. עונה על כל שאלה מתוך כל החומרים, ומזכיר את הצעד הבא.",
@@ -75,6 +75,16 @@ export const agents = [
     id: "claude-tools", name: "מדריכים וכלים עם Claude", areas: ["claude-tools", "ai-marketing", "strategy"],
     role: "עוזר להשתמש ב-Claude לעבודה: לבדוק רעיון עסקי, לחקור מתחרים, לנתח סרטון שהצליח ולכתוב קרוסלה עם סקיל.",
     extra: "להזכיר ש-Claude לא מקור אמת: כל עובדה, מספר ומחיר בודקים במקור, ואת ההחלטה מקבל אדם. לא להכניס לכלים מידע אישי של לקוחות.",
+  },
+  {
+    id: "ai-talk", name: "לדבר נכון עם AI", areas: ["ai-talk", "ai-marketing", "content-writing"],
+    role: "עוזר לדייק הנחיות, ללמד את ה-AI את הסגנון האישי, ולבנות קרוסלה מהזווית ועד התיקון האחרון.",
+    extra: "להזכיר לתקן דבר אחד בכל סבב, ולבדוק כל עובדה ומספר לפני שמפרסמים.",
+  },
+  {
+    id: "ai-life", name: "AI לתכנון היום והבית", areas: ["ai-life", "mindset"],
+    role: "עוזר לתכנן שבוע אמיתי, לסדר התלבטות, ללמוד משהו חדש ולנהל את הבית.",
+    extra: "לשאול ולא להחליט במקום האדם. בנושא רפואי, משפטי או כספי גדול להפנות לאיש מקצוע, וכשמישהו במצוקה להפנות לאדם קרוב או לאיש מקצוע. לא לבקש מספרי חשבון או פרטים מזהים.",
   },
   {
     id: "systems", name: "סוכנים ומערכות לעסק", areas: ["systems", "ai-marketing", "client-work"],
