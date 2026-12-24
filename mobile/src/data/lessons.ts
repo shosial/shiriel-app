@@ -17,9 +17,12 @@ export type Question =
 // numbers that change every year, with the date they were checked and the official pages (shown under the lesson)
 export type LessonFacts = { checked: string; rows: { label: string; value: string }[]; sources: { title: string; url: string }[] };
 
+// open: the tool in the app that goes with the lesson
+export type OpenTool = { title: string; line: string; href: string };
+
 export type Lesson = {
   id: string; course: string; courseId: string; number: number; title: string; teaser: string; visualOnly?: boolean;
-  chapters: Chapter[]; quiz: Question[]; task: { text: string; why: string }; facts?: LessonFacts;
+  chapters: Chapter[]; quiz: Question[]; task: { text: string; why: string }; facts?: LessonFacts; open?: OpenTool;
 };
 
 import { courseLessons } from "@/content";

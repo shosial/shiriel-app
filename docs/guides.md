@@ -28,3 +28,10 @@ Each guide has a `domain`, and the agents of that area read it too (`src/agents/
 3. Equipment list on the filming day: does she recommend a specific mic or light?
 4. ManyChat: "עריכה במאניצ׳אט" was read as building and editing automations. Is that what she meant?
 5. Should guides open in every package (now: yes, like all content)?
+
+## Ready bots for ManyChat (24.12.2026)
+`/bots` (`mobile/src/screens/bots.tsx`, `mobile/src/data/bots.ts`): three conversations written in full (guide, price, call). The student fills in a few
+details and copies each message. With it, lesson `organic-7`. ManyChat's prices and limits were read in search results of its
+help center on 24.12.2026, not on the site itself.
+Still missing: the one-tap install link (`installLink`, made in Shiriel's own ManyChat account) and the screenshots, marked
+"להשלים" in the lesson's `show`. By Shiriel's rule the lesson is not ready without them.

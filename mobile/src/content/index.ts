@@ -2,7 +2,7 @@
 // lessons in the three forms: the video script ("show" + "say"), the audio script ("say" + "audioOnly", which
 // tells in words what the video shows), a short quiz and one task for the day.
 // The server's AI agents read the same files (src/agents), so they answer only from what is written here.
-import type { Chapter, Lesson, LessonFacts, Question } from "@/data/lessons";
+import type { Chapter, Lesson, LessonFacts, OpenTool, Question } from "@/data/lessons";
 import businessSetup from "./business-setup.json";
 import sales from "./sales.json";
 import strategy from "./strategy.json";
@@ -29,7 +29,7 @@ import { chapterLengths, lessonMedia } from "./media";
 export type ContentChapter = { title: string; slide: string[]; show: string; say: string; audioOnly?: string };
 export type ContentLesson = {
   id: string; number: number; title: string; teaser: string; visualOnly?: boolean;
-  chapters: ContentChapter[]; quiz: Question[]; task: { text: string; why: string }; facts?: LessonFacts;
+  chapters: ContentChapter[]; quiz: Question[]; task: { text: string; why: string }; facts?: LessonFacts; open?: OpenTool;
 };
 export type Domain = {
   id: string; title: string; course: string; updated: string;
@@ -64,7 +64,7 @@ const toChapter = (ch: ContentChapter, i: number, id: string): Chapter => ({
 // every lesson in the player's shape, so it opens at /lesson/<id> in the three forms
 export const courseLessons: Lesson[] = domains.flatMap(d => d.lessons.map(l => ({
   id: l.id, course: d.course, courseId: d.id, number: l.number, title: l.title, teaser: l.teaser, visualOnly: l.visualOnly,
-  chapters: l.chapters.map((ch, i) => toChapter(ch, i, l.id)), quiz: l.quiz, task: l.task, facts: l.facts,
+  chapters: l.chapters.map((ch, i) => toChapter(ch, i, l.id)), quiz: l.quiz, task: l.task, facts: l.facts, open: l.open,
 })));
 
 export const findDomain = (id?: string) => domains.find(d => d.id === id);
