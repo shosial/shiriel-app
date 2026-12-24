@@ -1,4 +1,4 @@
-// "מנהל פיננסי": the business dashboard as a spreadsheet to download, with a short explanation (approved by Shiriel, 24.12.2026).
+// The financial manager as a file: the business dashboard as a spreadsheet to download, with a short explanation (approved by Shiriel, 24.12.2026).
 // The files are built by scripts/business-dashboard.py. What is written in them stays with the student, never on our side.
 import { Linking, Text, View } from "react-native";
 import { Screen } from "@/components/screen";
@@ -23,7 +23,7 @@ const steps = [
 export function BusinessFile() {
   const c = useColors();
   return (
-    <Screen back title="מנהל פיננסי" subtitle="קובץ אחד לכל הכסף: העסק, הבית, ומה באמת נשאר לך.">
+    <Screen back title="המנהל הפיננסי, כקובץ" subtitle="אותם חישובים כמו באפליקציה, למי שנוח לעבוד באקסל. מה שנכתב כאן ומה שנכתב בקובץ לא מתחברים.">
       <Buttons><Button flex title="להוריד קובץ ריק" sf="arrow.down.circle" md="download" onPress={() => Linking.openURL(businessFile.empty)} /></Buttons>
       <Buttons><Button flex outline title="לראות קודם דוגמה מלאה" onPress={() => Linking.openURL(businessFile.example)} /></Buttons>
       <View style={{ marginHorizontal: 20, backgroundColor: c.soft, borderRadius: 16, borderCurve: "continuous", padding: 16, gap: 4 }}>
@@ -35,6 +35,7 @@ export function BusinessFile() {
         {steps.map(([title, line], i) => <Row key={title} title={`${i + 1}. ${title}`} subtitle={line} />)}
       </Section>
       <Section header="לפני שממלאים">
+        <Row title="למלא באפליקציה, בלי קובץ" subtitle="המנהל הפיננסי, בטלפון" sf="shekelsign" md="payments" href="/finance" />
         <Row title="לאן הולך כל שקל" subtitle="השיעור שמסביר למה מפרישים לכל דבר" sf="play.circle" md="play_circle" href="/lesson/finance-7" />
         <Row title="בדיקת קמפיין" subtitle="תשובה מהירה, בטלפון" sf="chart.bar" md="bar_chart" href="/tool/campaign-check" />
       </Section>

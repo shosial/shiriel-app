@@ -29,6 +29,7 @@ export const isoDay = (d = new Date()) => new Intl.DateTimeFormat("en-CA", { tim
 const at = (iso: string) => new Date(`${iso}T12:00:00Z`);
 const shift = (iso: string, days: number) => { const d = at(iso); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().slice(0, 10); };
 const months = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"];
+export const monthName = (key: string) => months[Number(key.slice(5, 7)) - 1];
 const weekday = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"];
 export const dateLabel = (iso = isoDay()) => `יום ${weekday[at(iso).getUTCDay()]}, ${at(iso).getUTCDate()} ב${months[at(iso).getUTCMonth()]}`;
 export const greeting = () => {
@@ -36,7 +37,7 @@ export const greeting = () => {
   return h < 5 ? "לילה טוב" : h < 12 ? "בוקר טוב" : h < 17 ? "צהריים טובים" : h < 21 ? "ערב טוב" : "לילה טוב";
 };
 
-const id = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+export const id = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 // something was done today: it counts for the streak
 const today = (days: string[]) => (days.includes(isoDay()) ? days : [...days, isoDay()]);
 // a small win, in words, with the day it happened
@@ -54,7 +55,8 @@ export const mine = {
     const meeting: Meeting = { id: id(), title: m.title, day: dateLabel(m.date), time: m.time, start: `${m.date}T${m.time}` };
     store.set({ meetings: [...store.get().meetings, meeting].sort((a, b) => (a.start ?? "").localeCompare(b.start ?? "")) });
   },
-  addIncome(what: string, sum: number) { store.set({ income: [...store.get().income, { id: id(), what, sum, date: isoDay() }], ...won("נרשמה הכנסה") }); },
+  addIncome(what: string, sum: number, date = isoDay()) { store.set({ income: [...store.get().income, { id: id(), what, sum, date }], ...won("נרשמה הכנסה") }); },
+  removeIncome(incomeId: string) { store.set({ income: store.get().income.filter(x => x.id !== incomeId) }); },
   stepDone(stepId: string, title: string) {
     if (!store.get().done[stepId]) store.set({ done: { ...store.get().done, [stepId]: isoDay() }, ...won(title) });
   },

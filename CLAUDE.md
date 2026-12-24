@@ -71,6 +71,8 @@ Users get access after paying (Morning payment page → email added to the allow
   Users are young beginners: encouraging, no jargon.
   "לבנות אסטרטגיה עם Si" (`screens/strategy.tsx`, `data/strategy.ts`, `src/agents/strategy.js`, `docs/strategy-agent.md`): the PERSON
   chooses the direction, Si writes. It is not connected yet, and the screen says so: never show a made-up strategy.
+  "מנהל פיננסי" (`screens/finance.tsx`, `data/finance.ts`, `data/books.ts`): the calculations are the same as in the spreadsheet
+  (`scripts/business-dashboard.py`); change both together, `test/finance.test.js` compares them. Pension and study fund numbers stay marked as unverified until an accountant approves them.
 - Lesson videos (`docs/lesson-videos.md`): `node scripts/lesson-video.mjs <lessonId>` draws slides in the brand look, adds the Hebrew
   voiceover from `media-src/<id>/`, writes the mp4, the audio form and captions; the player plays them with expo-video. A lesson without files is read on the screen and says so.
 - Before merging: `cd mobile && npm run typecheck`.

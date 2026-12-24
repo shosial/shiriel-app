@@ -11,6 +11,7 @@ import { setLook, useLook } from "@/theme/look";
 import { Icon } from "@/components/icon";
 import { user, useUser } from "@/data/user";
 import { mine } from "@/data/mine";
+import { books } from "@/data/books";
 import { path } from "@/data/path";
 import { usage } from "@/data/usage";
 import { portfolio } from "@/data/portfolio";
@@ -59,8 +60,8 @@ export function Settings() {
       </Section>
       <Section header="הנתונים שלי">
         <Row title="שחזור" subtitle="גרסאות קודמות, מחזירים רק מה שחסר" sf="clock.arrow.circlepath" md="history" onPress={() => setDone("לא חסר כלום. הכול שמור")} />
-        <Row title={sure ? "ללחוץ שוב כדי למחוק הכול" : "להתחיל מחדש"} subtitle="מוחק מהמכשיר הזה את התשובות, הלידים וההתקדמות" sf="arrow.counterclockwise" md="restart_alt" valueColor={c.red}
-          onPress={() => { if (!sure) return setSure(true); mine.reset(); portfolio.reset(); usage.reset(); resetSeen(); path.reset(); user.reset(); }} />
+        <Row title={sure ? "ללחוץ שוב כדי למחוק הכול" : "להתחיל מחדש"} subtitle="מוחק מהמכשיר הזה את התשובות, הלידים, ההתקדמות והכסף שנרשם" sf="arrow.counterclockwise" md="restart_alt" valueColor={c.red}
+          onPress={() => { if (!sure) return setSure(true); mine.reset(); books.reset(); portfolio.reset(); usage.reset(); resetSeen(); path.reset(); user.reset(); }} />
         <Row title="ייצוא הכול לאקסל" sf="square.and.arrow.down" md="download" onPress={() => {}} />
       </Section>
       <Done text={done} />
