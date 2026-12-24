@@ -6,17 +6,19 @@
 // the method works, the first piece in the portfolio, and what a business owner sees before the first message (Shiriel, 24.12.2026).
 // more: the other lessons of the stage, open for whoever wants to go deeper.
 // Stage titles and order are Shiriel's; the lines and the choice of core lessons are a proposal (docs/training.md).
+import { isOpen } from "./held";
+
 export type TrainingStage = { id: string; title: string; promise: string; own: string; core: string[]; more: string[] };
 
-export const training: TrainingStage[] = [
+const stages: TrainingStage[] = [
   { id: "j1", title: "זהות ומיינדסט", promise: "מה התפקיד שלך מול בעל עסק, ומה עושים כשמפחיד",
     own: "ממלאים על העסק שלך את שאלון האפיון שאחר כך נותנים ללקוח.",
     core: ["mindset-3", "mindset-1", "p:fear", "strategy-6", "a:business", "a:identity", "m:יש לי כיוון"],
-    more: ["mindset-2"] },
+    more: ["mindset-2", "ai-life-1", "ai-life-2", "ai-life-3"] },
   { id: "j2", title: "הבנת עסק וכסף", promise: "איך עסק קטן מרוויח, ואיזה מספר צריך לזוז",
     own: "מחשבים כמה נשאר לך מלקוח אחד, וכמה לקוחות צריך בשביל היעד.",
     core: ["finance-3", "finance-4", "p:money", "a:numbers", "m:מדברים בשפה של עסק"],
-    more: ["claude-tools-1"] },
+    more: ["claude-tools-1", "ai-life-4"] },
   { id: "j3", title: "אבחון והצעה", promise: "קודם מאבחנים את העסק שלך, ואז יודעים לאבחן כל עסק",
     own: "מוצאים מה תקוע אצלך, כותבים הצעה אחת ברורה, ורושמים למי אפשר לפנות.",
     core: ["strategy-8", "strategy-2", "a:diagnosis", "p:clinic", "p:talk", "t:לרשום 10 עסקים שאפשר לפנות אליהם", "m:האבחון הראשון"],
@@ -28,7 +30,7 @@ export const training: TrainingStage[] = [
   { id: "j5", title: "תוכן וסושיאל", promise: "נוכחות שמביאה פניות, לא רק צפיות",
     own: "פותחים עמוד לעסק שלך, מעלים שלושה תכנים, ופונים לעסק אחד עם מה שכבר בנית.",
     core: ["strategy-9", "organic-6", "basics-2", "organic-3", "strategy-4", "t:להעלות 3 תכנים בעמוד של העסק שלך", "t:לפנות לעסק אחד מהרשימה, עם מה שכבר בנית", "a:strategy", "m:העמוד באוויר"],
-    more: ["organic-1", "organic-2", "organic-4", "organic-5", "content-writing-2", "content-writing-3", "content-writing-4", "basics-1", "basics-3", "ai-marketing-1", "claude-tools-4"] },
+    more: ["organic-1", "organic-2", "organic-4", "organic-5", "organic-7", "content-writing-2", "content-writing-3", "content-writing-4", "basics-1", "basics-3", "ai-marketing-1", "ai-talk-1", "ai-talk-2", "claude-tools-4", "ai-talk-3", "ai-talk-4", "ai-talk-5"] },
   { id: "j6", title: "צילום ועריכה", promise: "הידיים, אחרי שהראש יודע מה לצלם ולמה",
     own: "מצלמים, עורכים ומעלים רילס אחד על העסק שלך.",
     core: ["filming-1", "editing-1", "t:להעלות רילס אחד על העסק שלך", "acquisition-1", "a:works", "m:שלוש עבודות להראות"],
@@ -44,12 +46,15 @@ export const training: TrainingStage[] = [
   { id: "j9", title: "ניהול לקוח ושימור", promise: "תוצאות, גבולות, חידוש, ולקוח שממליץ",
     own: "מעלים לעמוד שלך תוצאה והמלצה, אחרי שהלקוח אישר.",
     core: ["client-work-1", "client-work-2", "a:results", "client-work-5", "p:renew", "a:recommendation", "m:3 לקוחות קבועים"],
-    more: ["client-work-3", "client-psychology-2", "ai-marketing-6"] },
+    more: ["client-work-3", "client-psychology-2", "ai-marketing-6", "ai-talk-6"] },
   { id: "j10", title: "בניית העסק שלך", promise: "חבילות, הכנסה קבועה, ומתי להביא עזרה",
     own: "קובעים את החבילות והמחירים שלך, וכמה לקוחות צריך.",
     core: ["packages-2", "a:packages", "management-2", "management-4", "m:היעד החודשי שלך"],
-    more: ["client-work-4", "setup-1", "setup-2", "setup-3", "setup-4", "setup-5", "setup-6", "finance-1", "finance-2", "finance-5", "finance-6", "finance-7", "ai-marketing-2", "ai-marketing-3", "ai-marketing-4", "ai-marketing-5"] },
+    more: ["client-work-4", "setup-1", "setup-2", "setup-3", "setup-4", "setup-5", "setup-6", "finance-1", "finance-2", "finance-5", "finance-6", "finance-7", "ai-marketing-2", "ai-marketing-3", "ai-marketing-4", "ai-marketing-5", "systems-1", "systems-2", "systems-3", "systems-4", "systems-5"] },
 ];
+
+// lessons that wait for their screenshots are not shown yet (data/held.ts)
+export const training = stages.map(s => ({ ...s, more: s.more.filter(isOpen) }));
 
 // the core path: stages 1 to 8, from who I am to the first client
 export const coreStages = 8;

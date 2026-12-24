@@ -11,6 +11,7 @@ import { Segmented } from "@/components/segmented";
 import { Press } from "@/components/press";
 import { Icon } from "@/components/icon";
 import { Button, Note } from "@/components/form";
+import { Section, Row } from "@/components/grouped-list";
 import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
 import { findLesson, fmt, isRead, type Lesson } from "@/data/lessons";
@@ -62,7 +63,7 @@ function Reading({ lesson, done }: { lesson: Lesson; done: boolean }) {
     <>
       <View style={{ marginHorizontal: 20, flexDirection: "row", gap: 12, alignItems: "center", backgroundColor: c.soft, borderRadius: 16, borderCurve: "continuous", padding: 16 }}>
         <Icon sf="book" md="menu_book" size={22} color={c.onSoft} />
-        <Text style={[type.callout as any, { color: c.onSoft, flex: 1, writingDirection: "rtl" }]}>הסרטון והקריינות בהכנה. בינתיים קוראים את השיעור כאן.</Text>
+        <Text style={[type.callout as any, { color: c.onSoft, flex: 1, writingDirection: "rtl" }]}>{lesson.visualOnly ? "ההדגמה על המסך וצילומי המסך בהכנה. בינתיים קוראים כאן את כל השלבים." : "הסרטון והקריינות בהכנה. בינתיים קוראים את השיעור כאן."}</Text>
       </View>
       {lesson.chapters.map((ch, i) => (
         <View key={ch.title} style={{ marginHorizontal: 20, gap: 8 }}>
@@ -221,6 +222,7 @@ export function LessonScreen({ id }: { id?: string }) {
           )}
         </>
       )}
+      {lesson.open && form !== "quiz" ? <Section header="לעשות את זה עכשיו"><Row title={lesson.open.title} subtitle={lesson.open.line} sf="text.bubble" md="chat" href={lesson.open.href as any} /></Section> : null}
       {lesson.facts && form !== "quiz" ? <Facts facts={lesson.facts} /> : null}
     </Screen>
   );

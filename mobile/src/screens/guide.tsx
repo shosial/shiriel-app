@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Linking, Pressable, Text, View } from "react-native";
 import { Screen } from "@/components/screen";
+import { Section as Group, Row } from "@/components/grouped-list";
 import { Icon } from "@/components/icon";
 import { findGuide, type GuideSection } from "@/content/guides";
 import { useColors } from "@/theme/colors";
@@ -18,6 +19,7 @@ export function GuideScreen({ id }: { id: string }) {
   return (
     <Screen back title={g.title} subtitle={`${g.kind === "checklist" ? "צ׳ק ליסט" : "מדריך"} · ${g.minutes} דק׳ · ${g.level}`}>
       <Text style={[type.body as any, { color: c.label, paddingHorizontal: 20, writingDirection: "rtl" }]}>{g.intro}</Text>
+      {g.open ? <Group><Row title={g.open.title} subtitle={g.open.line} sf="text.bubble" md="chat" href={g.open.href as any} /></Group> : null}
       {total ? (
         <Text style={{ fontFamily: font.bold, fontSize: 15, color: c.accent, paddingHorizontal: 20, marginTop: -12 }}>{ticked} מתוך {total} סומנו</Text>
       ) : null}
