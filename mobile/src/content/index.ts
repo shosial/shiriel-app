@@ -27,6 +27,7 @@ import claudeTools from "./claude-tools.json";
 import aiTalk from "./ai-talk.json";
 import aiLife from "./ai-life.json";
 import systems from "./systems.json";
+import { isOpen } from "@/data/held";
 import { chapterLengths, lessonMedia } from "./media";
 
 export type ContentChapter = { title: string; slide: string[]; show: string; say: string; audioOnly?: string };
@@ -43,10 +44,11 @@ export type Domain = {
 
 // the order the areas are learned in: mindset first, set up the business, know who to talk to, find and bring people,
 // sell, then run the work and the money
-export const domains = [
+// a lesson that waits for its screenshots (data/held.ts) is left out, and the rest are counted without it
+export const domains = ([
   mindset, basics, businessSetup, strategy, acquisition, organic, contentWriting, copywriting, filming, editing, aiMarketing, claudeTools, aiTalk, aiLife, systems, ugc,
   sales, salesPsychology, clientPsychology, packages, paid, clientWork, management, finance,
-] as unknown as Domain[];
+] as unknown as Domain[]).map(d => ({ ...d, lessons: d.lessons.filter(l => isOpen(l.id)).map((l, i) => ({ ...l, number: i + 1 })) }));
 
 // Hebrew speech runs at about 2.2 words a second; the lengths are estimates until real recordings exist
 const seconds = (text: string) => Math.max(20, Math.round(text.split(/\s+/).filter(Boolean).length / 2.2));

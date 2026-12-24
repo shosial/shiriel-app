@@ -6,9 +6,11 @@
 // the method works, the first piece in the portfolio, and what a business owner sees before the first message (Shiriel, 24.12.2026).
 // more: the other lessons of the stage, open for whoever wants to go deeper.
 // Stage titles and order are Shiriel's; the lines and the choice of core lessons are a proposal (docs/training.md).
+import { isOpen } from "./held";
+
 export type TrainingStage = { id: string; title: string; promise: string; own: string; core: string[]; more: string[] };
 
-export const training: TrainingStage[] = [
+const stages: TrainingStage[] = [
   { id: "j1", title: "זהות ומיינדסט", promise: "מה התפקיד שלך מול בעל עסק, ומה עושים כשמפחיד",
     own: "ממלאים על העסק שלך את שאלון האפיון שאחר כך נותנים ללקוח.",
     core: ["mindset-3", "mindset-1", "p:fear", "strategy-6", "a:business", "a:identity", "m:יש לי כיוון"],
@@ -50,6 +52,9 @@ export const training: TrainingStage[] = [
     core: ["packages-2", "a:packages", "management-2", "management-4", "m:היעד החודשי שלך"],
     more: ["client-work-4", "setup-1", "setup-2", "setup-3", "setup-4", "setup-5", "setup-6", "finance-1", "finance-2", "finance-5", "finance-6", "finance-7", "ai-marketing-2", "ai-marketing-3", "ai-marketing-4", "ai-marketing-5", "systems-1", "systems-2", "systems-3", "systems-4", "systems-5"] },
 ];
+
+// lessons that wait for their screenshots are not shown yet (data/held.ts)
+export const training = stages.map(s => ({ ...s, more: s.more.filter(isOpen) }));
 
 // the core path: stages 1 to 8, from who I am to the first client
 export const coreStages = 8;

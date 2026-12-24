@@ -6,11 +6,13 @@ import { Segmented } from "@/components/segmented";
 import { Section, Row } from "@/components/grouped-list";
 import { Button, Buttons, Note } from "@/components/form";
 import { Kit } from "@/components/kit";
+import { botsOpen } from "@/data/held";
 import { botChecks, bots } from "@/data/bots";
 
 export function Bots() {
   const [id, setId] = useState(bots[0].id);
   const bot = bots.find(b => b.id === id) ?? bots[0];
+  if (!botsOpen) return <Screen back title="הבוט שלי"><Note>השיחות המוכנות למאניצ׳אט עוד בהכנה.</Note></Screen>;
   return (
     <Screen back title="הבוט שלי" subtitle="שיחות מוכנות למאניצ׳אט. ממלאים כמה פרטים, ומעתיקים.">
       <Segmented value={id} onChange={setId} options={bots.map(b => ({ key: b.id, label: b.tab }))} />

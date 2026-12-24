@@ -149,4 +149,3 @@ export const prompts: Prompt[] = [
     checks: ["לא כתבתי מספרי חשבון, כרטיס או תעודת זהות", "בדקתי רגישויות לאוכל בעצמי", "רשמתי את ההוצאות במנהל הפיננסי"],
   },
 ];
-export const findPrompt = (id?: string) => prompts.find(p => p.id === id);

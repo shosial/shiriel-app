@@ -3,8 +3,11 @@ import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";
 import { Note } from "@/components/form";
 import { Kit } from "@/components/kit";
-import { findPrompt, promptGroups, prompts } from "@/data/prompts";
+import { promptGroups, prompts as all } from "@/data/prompts";
+import { isOpen } from "@/data/held";
 import { findLesson } from "@/data/lessons";
+
+const prompts = all.filter(p => isOpen(p.lessonId));
 
 export function Prompts() {
   return (
@@ -19,7 +22,7 @@ export function Prompts() {
 }
 
 export function PromptScreen({ id }: { id: string }) {
-  const p = findPrompt(id);
+  const p = prompts.find(x => x.id === id);
   if (!p) return <Screen back title="לא נמצא"><Note>ההנחיה הזאת לא קיימת.</Note></Screen>;
   const lesson = findLesson(p.lessonId);
   return (

@@ -1,4 +1,5 @@
 // "עוד כלים": the smaller business tools, under "הלקוחות שלי".
+import { botsOpen } from "@/data/held";
 import { Section, Row } from "@/components/grouped-list";
 
 export function Tools() {
@@ -6,8 +7,8 @@ export function Tools() {
     <Section header="עוד כלים">
       <Row title="ניהול הלקוחות שלי" subtitle="כל הלקוחות במקביל: מה מחכה לך ומה ללקוחות" href="/clients" />
       <Row title="תבניות הודעות ללקוחות" subtitle="הודעה מוכנה לכל רגע, נשלחת בוואטסאפ" href="/templates" />
-      <Row title="הבוט שלי" subtitle="שיחות מוכנות למאניצ׳אט, לתגובות ולהודעות" href="/bots" />
-      <Row title="המערכות שלי" subtitle="תבניות לסוכן, לגיליון ולטופס של העסק" href="/systems" />
+      {botsOpen ? <Row title="הבוט שלי" subtitle="שיחות מוכנות למאניצ׳אט, לתגובות ולהודעות" href="/bots" /> : null}
+      <Row title="המערכות שלי" subtitle="תבניות לבחירת משימה לסוכן, ולמערכת בעסק" href="/systems" />
       <Row title="הנחיות מוכנות ל-AI" subtitle="לעבודה, לקרוסלות, ולתכנון השבוע והבית" href="/prompts" />
       <Row title="יומן ושיחות שקבעתי" href="/calendar" />
       <Row title="קישור לקביעת פגישות" href="/booking" />

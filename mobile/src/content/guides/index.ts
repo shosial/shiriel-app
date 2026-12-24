@@ -7,6 +7,8 @@ import editingInspiration from "./editing-inspiration.json";
 import editingAi from "./editing-ai.json";
 import editingCapcut from "./editing-capcut.json";
 import manychat from "./manychat.json";
+import manychatNext from "../next/manychat.json";
+import { botsOpen } from "@/data/held";
 
 export type GuideSection = { title: string; intro?: string; items: string[]; check?: boolean; tip?: string };
 export type Guide = {
@@ -14,5 +16,5 @@ export type Guide = {
   updated: string; intro: string; sections: GuideSection[]; sources: { title: string; url: string }[]; open?: OpenTool;
 };
 
-export const guides = [filmingDay, editingInspiration, editingAi, editingCapcut, manychat] as Guide[];
+export const guides = [filmingDay, editingInspiration, editingAi, editingCapcut, botsOpen ? manychatNext : manychat] as Guide[];
 export const findGuide = (id?: string) => guides.find(g => g.id === id);
