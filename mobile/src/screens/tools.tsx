@@ -7,6 +7,7 @@ export function Tools() {
       <Row title="ניהול הלקוחות שלי" subtitle="כל הלקוחות במקביל: מה מחכה לך ומה ללקוחות" href="/clients" />
       <Row title="תבניות הודעות ללקוחות" subtitle="הודעה מוכנה לכל רגע, נשלחת בוואטסאפ" href="/templates" />
       <Row title="הבוט שלי" subtitle="שיחות מוכנות למאניצ׳אט, לתגובות ולהודעות" href="/bots" />
+      <Row title="המערכות שלי" subtitle="תבניות לסוכן, לגיליון ולטופס של העסק" href="/systems" />
       <Row title="יומן ושיחות שקבעתי" href="/calendar" />
       <Row title="קישור לקביעת פגישות" href="/booking" />
       <Row title="חוזים, הצעות מחיר וחתימות" href="/contracts" />

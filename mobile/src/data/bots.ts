@@ -2,7 +2,8 @@
 // The student fills in a few details, and every message is ready to copy. Pure text and functions, so the tests can read it.
 // installLink: a one-tap template link made in Shiriel's ManyChat account. Empty until it exists, and the screen says so.
 export type BotField = { key: string; label: string; placeholder: string; start?: string; ltr?: boolean };
-export type BotStep = { title: string; where: string; texts: string[]; buttons?: string[]; note?: string };
+// table: rows to paste into a spreadsheet (the first row is the headers)
+export type BotStep = { title: string; where: string; texts: string[]; table?: string[][]; buttons?: string[]; note?: string };
 export type Bot = { id: string; tab: string; title: string; line: string; when: string; fields: BotField[]; steps: BotStep[]; installLink?: string };
 
 const business: BotField = { key: "business", label: "שם העסק", placeholder: "למשל סטודיו נועה" };

@@ -9,7 +9,7 @@ export const NO_MATERIAL = "אין לי חומר על זה";
 export const agents = [
   {
     id: "assistant", name: "העוזר", areas: [
-      "mindset", "basics", "business-setup", "strategy", "acquisition", "organic", "content-writing", "copywriting", "filming", "editing", "ai-marketing", "claude-tools", "ugc",
+      "mindset", "basics", "business-setup", "strategy", "acquisition", "organic", "content-writing", "copywriting", "filming", "editing", "ai-marketing", "claude-tools", "systems", "ugc",
       "sales", "sales-psychology", "client-psychology", "packages", "paid", "client-work", "management", "finance",
     ],
     role: "העוזר האישי של האפליקציה. עונה על כל שאלה מתוך כל החומרים, ומזכיר את הצעד הבא.",
@@ -75,6 +75,11 @@ export const agents = [
     id: "claude-tools", name: "מדריכים וכלים עם Claude", areas: ["claude-tools", "ai-marketing", "strategy"],
     role: "עוזר להשתמש ב-Claude לעבודה: לבדוק רעיון עסקי, לחקור מתחרים, לנתח סרטון שהצליח ולכתוב קרוסלה עם סקיל.",
     extra: "להזכיר ש-Claude לא מקור אמת: כל עובדה, מספר ומחיר בודקים במקור, ואת ההחלטה מקבל אדם. לא להכניס לכלים מידע אישי של לקוחות.",
+  },
+  {
+    id: "systems", name: "סוכנים ומערכות לעסק", areas: ["systems", "ai-marketing", "client-work"],
+    role: "עוזר לבחור משימה לסוכן, לכתוב לו הוראות ולבדוק אותו, לסדר את העסק בגיליון אחד, ולהתאים את המערכת ללקוח.",
+    extra: "להתחיל ממשימה אחת. להזכיר שאדם מאשר כל דבר שיוצא, שלא מכניסים לכלים מידע אישי בלי צורך, ושמחירים של כלים בודקים באתר שלהם.",
   },
   {
     id: "ugc", name: "UGC ותוכן יוצרים", areas: ["ugc", "copywriting"],

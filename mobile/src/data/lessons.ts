@@ -14,8 +14,9 @@ export type Question =
 // visualOnly: a lesson that shows actions on the screen (a tool, a site, an editor). It has no audio form and is not
 // part of drive mode, because it cannot be followed by ear (Shiriel, 14.12.2026). Audio is only for talk-style lessons.
 // The quiz comes after watching or listening; whoever knows the material already may take it first and skip (24.12.2026).
+// tools: prices and limits of tools, not taxes (other words around them)
 // numbers that change every year, with the date they were checked and the official pages (shown under the lesson)
-export type LessonFacts = { checked: string; rows: { label: string; value: string }[]; sources: { title: string; url: string }[] };
+export type LessonFacts = { checked: string; rows: { label: string; value: string }[]; sources: { title: string; url: string }[]; tools?: boolean };
 
 // open: the tool in the app that goes with the lesson
 export type OpenTool = { title: string; line: string; href: string };

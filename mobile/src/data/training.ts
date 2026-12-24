@@ -48,7 +48,7 @@ export const training: TrainingStage[] = [
   { id: "j10", title: "בניית העסק שלך", promise: "חבילות, הכנסה קבועה, ומתי להביא עזרה",
     own: "קובעים את החבילות והמחירים שלך, וכמה לקוחות צריך.",
     core: ["packages-2", "a:packages", "management-2", "management-4", "m:היעד החודשי שלך"],
-    more: ["client-work-4", "setup-1", "setup-2", "setup-3", "setup-4", "setup-5", "setup-6", "finance-1", "finance-2", "finance-5", "finance-6", "finance-7", "ai-marketing-2", "ai-marketing-3", "ai-marketing-4", "ai-marketing-5"] },
+    more: ["client-work-4", "setup-1", "setup-2", "setup-3", "setup-4", "setup-5", "setup-6", "finance-1", "finance-2", "finance-5", "finance-6", "finance-7", "ai-marketing-2", "ai-marketing-3", "ai-marketing-4", "ai-marketing-5", "systems-1", "systems-2", "systems-3", "systems-4", "systems-5"] },
 ];
 
 // the core path: stages 1 to 8, from who I am to the first client

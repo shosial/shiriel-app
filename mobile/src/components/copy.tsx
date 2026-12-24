@@ -15,14 +15,14 @@ async function copy(text: string) {
   return undefined;
 }
 
-export function Copy({ text }: { text: string }) {
+export function Copy({ text, label = "העתקה" }: { text: string; label?: string }) {
   const c = useColors();
   const [said, setSaid] = useState<string>();
   return (
-    <Press label={`העתקה: ${text}`} onPress={async () => { setSaid(await copy(text)); setTimeout(() => setSaid(undefined), 2500); }} style={{ alignSelf: "flex-start" }}>
+    <Press label={`${label}: ${text}`} onPress={async () => { setSaid(await copy(text)); setTimeout(() => setSaid(undefined), 2500); }} style={{ alignSelf: "flex-start" }}>
       <View style={{ flexDirection: "row", gap: 6, alignItems: "center", minHeight: 44, paddingHorizontal: 4 }}>
         <Icon sf={said === "הועתק" ? "checkmark" : "doc.on.doc"} md={said === "הועתק" ? "check" : "content_copy"} size={17} color={c.label} />
-        <Text accessibilityLiveRegion="polite" style={{ fontFamily: font.bold, fontSize: 15, color: c.label }}>{said ?? "העתקה"}</Text>
+        <Text accessibilityLiveRegion="polite" style={{ fontFamily: font.bold, fontSize: 15, color: c.label }}>{said ?? label}</Text>
       </View>
     </Press>
   );
