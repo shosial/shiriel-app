@@ -1,10 +1,10 @@
 // A ready piece to fill in and copy: a few fields, the steps with their texts and tables, and a checklist.
 // Used by the ManyChat bots (screens/bots.tsx) and by the systems (screens/systems.tsx).
 import type { ReactNode } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { Section } from "./grouped-list";
 import { Field, Fields } from "./form";
-import { Icon } from "./icon";
+import { CheckRow } from "./check-row";
 import { Copy } from "./copy";
 import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
@@ -39,13 +39,8 @@ export function Kit({ bot, checks, stepsTitle, checksTitle, children }: { bot: B
       <Section header={checksTitle}>
         {checks.map((text, i) => {
           const key = `${bot.id}.${i}`;
-          const on = done.includes(key);
           return (
-            <Pressable key={key} onPress={() => myBots.toggle(key)} accessibilityRole="checkbox" accessibilityState={{ checked: on }}
-              style={{ flexDirection: "row", gap: 12, minHeight: 44, paddingVertical: 11, alignItems: "flex-start" }}>
-              <Icon sf={on ? "checkmark.circle.fill" : "circle"} md={on ? "check_circle" : "radio_button_unchecked"} size={22} color={on ? c.accent : c.tertiaryLabel} />
-              <Text style={[type.body as any, { flex: 1, color: on ? c.secondaryLabel : c.label, writingDirection: "rtl" }]}>{text}</Text>
-            </Pressable>
+            <CheckRow key={key} text={text} on={done.includes(key)} onPress={() => myBots.toggle(key)} />
           );
         })}
       </Section>
