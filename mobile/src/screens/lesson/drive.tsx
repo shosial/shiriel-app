@@ -2,7 +2,7 @@
 // It plays the course in a row: at the end of a lesson it goes on to the next one by itself,
 // and it always continues from where it stopped. Visual lessons (lesson.visualOnly) are skipped: they need the screen. (Real app: background play and the lock screen.)
 import { useEffect } from "react";
-import { Text, View } from "react-native";
+import { Text, useWindowDimensions, View } from "react-native";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Press } from "@/components/press";
@@ -31,6 +31,7 @@ export function Drive() {
   const s = usePlayer();
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const small = useWindowDimensions().width < 360; // the three buttons need air between them on a narrow phone
   useEffect(() => { player.setDrive(true); return () => player.setDrive(false); }, []);
   const l = findLesson(s.lessonId);
   const at = position(l, "audio", s);
@@ -64,13 +65,13 @@ export function Drive() {
       <View style={{ gap: 28 }}>
         <TimeLine at={at} of={of} color={accent} dark />
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-          <Big sf="gobackward.10" md="replay_10" label="10 שניות אחורה" onPress={() => player.skip(-10)} />
+          <Big sf="gobackward.10" md="replay_10" label="10 שניות אחורה" size={small ? 64 : 76} onPress={() => player.skip(-10)} />
           <Press onPress={player.toggle} label={s.playing ? "עצירה" : "ניגון"}>
-            <View style={{ width: 128, height: 128, borderRadius: 64, backgroundColor: ink, alignItems: "center", justifyContent: "center" }}>
+            <View style={{ width: small ? 104 : 128, height: small ? 104 : 128, borderRadius: 64, backgroundColor: ink, alignItems: "center", justifyContent: "center" }}>
               <Icon sf={s.playing ? "pause.fill" : "play.fill"} md={s.playing ? "pause" : "play_arrow"} size={56} color="#16130f" />
             </View>
           </Press>
-          <Big sf="goforward.10" md="forward_10" label="10 שניות קדימה" onPress={() => player.skip(10)} />
+          <Big sf="goforward.10" md="forward_10" label="10 שניות קדימה" size={small ? 64 : 76} onPress={() => player.skip(10)} />
         </View>
         <View style={{ flexDirection: "row", justifyContent: "center", gap: 14 }}>
           <Press onPress={() => player.setSpeed(speeds[(speeds.indexOf(s.speed) + 1) % speeds.length])} label={`מהירות ${s.speed}`}>

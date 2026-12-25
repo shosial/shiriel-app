@@ -1,0 +1,29 @@
+[
+  {
+    "id": "noa",
+    "platform": "android",
+    "profile": "24, just back from a long trip, works shifts, wants a business of her own. Reads Hebrew, not technical, larger text, small cheap phone.",
+    "goal": "Go through the opening questions, understand today's task, and finish the first lesson.",
+    "locale": "he-IL",
+    "geo": [32.0853, 34.7818],
+    "device": { "name": "Small phone, Android 11, larger text", "profile": "Nexus 5", "android_api": 30, "font_scale": 1.3, "theme": "light" }
+  },
+  {
+    "id": "itay",
+    "platform": "android",
+    "profile": "27, impatient, already has two clients, skips text, dark mode everywhere. Reads Hebrew.",
+    "goal": "Skip as much as possible, add a business to the client list, then look for the prices of the packages.",
+    "locale": "he-IL",
+    "geo": [31.7683, 35.2137],
+    "device": { "name": "Pixel 7, Android 14", "profile": "pixel_7", "android_api": 34, "font_scale": 1.0, "theme": "dark" }
+  },
+  {
+    "id": "maya",
+    "platform": "ios",
+    "profile": "25, afraid of the camera, notices every crooked pixel. Reads Hebrew, and checks that every screen flows right to left.",
+    "goal": "Go through the opening questions, open every tab, start the story challenge, and decide whether the app is worth paying for.",
+    "locale": "he-IL",
+    "geo": [32.794, 34.9896],
+    "device": { "simulator": "iPhone SE (3rd generation)", "ios": 18, "text_size": "large", "theme": "light" }
+  }
+]
