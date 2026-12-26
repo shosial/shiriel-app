@@ -1,7 +1,8 @@
 // An inset grouped list in style 2 "airy and soft" (14.12.2026): a bold header, rows on a white card with
 // soft corners and a faint outline, hairlines between rows, and a chevron on rows that open something.
 import { Children, isValidElement, type ReactNode } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
+import { Text } from "@/components/text";
 import { Link, type Href } from "expo-router";
 import { useColors, lift, type Tone } from "@/theme/colors";
 import { font, type } from "@/theme/type";

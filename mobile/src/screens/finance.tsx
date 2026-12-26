@@ -2,7 +2,8 @@
 // campaigns. Always first: what is left for me, and what is the next step. The calculations are in data/finance.ts, the same as in
 // the spreadsheet; what is typed is kept on this device only (data/books.ts).
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { useRouter, type Href } from "expo-router";
 import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";
@@ -69,7 +70,7 @@ export function Finance() {
 }
 
 function PickKind({ onExample }: { onExample: () => void }) {
-  const line: Record<Kind, string> = { free: "בלי מע״מ, עד תקרה שנתית", reg: "גובים מע״מ ומעבירים אותו", none: "רק מתחילים, אפשר לתכנן" };
+  const line: Record<Kind, string> = { free: "בלי מע״מ, עד תקרה שנתית", reg: "[תגבי|תגבה|גובים] מע״מ [ותעבירי|ותעביר|ומעבירים] אותו", none: "רק מתחילים, אפשר לתכנן" };
   return (
     <>
       <Section header="קודם כול: איזה עסק יש לך?" footer="לפי זה כל החישובים מתאימים את עצמם. אפשר לשנות בכל רגע.">
@@ -156,7 +157,7 @@ function MonthTab({ b, o, month, today, locked, adding, setAdding, done, setDone
         </Section>
       ) : null}
       {b.owed.length ? (
-        <Section header="מי עוד לא שילם" footer={locked ? undefined : "הכסף הגיע? לוחצים על השורה, והוא עובר להכנסות של היום."}>
+        <Section header="מי עוד לא שילם" footer={locked ? undefined : "הכסף הגיע? [לחצי|לחץ|לוחצים] על השורה, והוא עובר להכנסות של היום."}>
           {[...b.owed].sort((x, y) => x.date.localeCompare(y.date)).map(x => (
             <Row key={x.id} title={x.what} subtitle={`${x.date <= today ? "היה אמור להגיע ב-" : "אמור להגיע ב-"}${showDay(x.date)}`} value={nis(x.sum * (reg ? 1 + tax.vat : 1))}
               onPress={locked ? undefined : () => { books.arrived(x.id, today); setDone(`${x.what}: התשלום נרשם כהכנסה של היום`); }} />
@@ -164,13 +165,13 @@ function MonthTab({ b, o, month, today, locked, adding, setAdding, done, setDone
         </Section>
       ) : null}
       <Section header="כמה העסק צריך להכניס בחודש" footer={n.known ? "אחרי הוצאות ומסים, בהערכה, לפי שלושת החודשים האחרונים." : undefined}>
-        {!n.known ? <Row title="קודם רושמים את הוצאות הבית" subtitle="שכירות, אוכל, חשבונות. אפילו סכום אחד לכל החודש" onPress={locked ? undefined : () => { setAdding("home"); setDone(undefined); }} /> : null}
+        {!n.known ? <Row title="קודם [תרשמי|תרשום|רושמים] את הוצאות הבית" subtitle="שכירות, אוכל, חשבונות. אפילו סכום אחד לכל החודש" onPress={locked ? undefined : () => { setAdding("home"); setDone(undefined); }} /> : null}
         {n.known && n.hasOther ? <MoneyLine title="יחד עם ההכנסה האחרת" value={n.withOther === 0 ? "הבית מכוסה" : level(n.withOther)} /> : null}
         {n.known ? <MoneyLine title="כדי לחיות רק מהעסק" value={level(n.alone)} why={n.clients ? `לפי המחיר הממוצע של החבילות שלך: ${clientsText(n.clients)}` : undefined} /> : null}
         {o.cushion !== undefined ? <MoneyLine title="הכסף ששמור בצד מספיק ל-" value={`${o.cushion.toFixed(1)} חודשים`} why="של הוצאות עסק ובית ביחד" /> : null}
       </Section>
       {list.length ? (
-        <Section header="מה נרשם החודש" footer={locked ? undefined : "טעות? לוחצים על השורה כדי למחוק."}>
+        <Section header="מה נרשם החודש" footer={locked ? undefined : "טעות? [לחצי|לחץ|לוחצים] על השורה כדי למחוק."}>
           {(all ? list : list.slice(0, 6)).map(x => (
             <Row key={x.id} title={sure === x.id ? "ללחוץ שוב כדי למחוק" : x.title} subtitle={sure === x.id ? x.title : `${x.sub} · ${showDay(x.date).slice(0, 5)}`} value={x.value}
               onPress={locked ? undefined : () => { if (sure === x.id) { x.remove(); setSure(undefined); } else setSure(x.id); }} />
@@ -195,12 +196,12 @@ function Add({ b, way, setWay, today, onSaved }: { b: Books; way: Way; setWay: (
     const sum = readNumber(f.sum), vat = f.vat.trim() ? readNumber(f.vat) : undefined;
     const date = f.date.trim() ? readDay(f.date, today) : today;
     if (!sum) return setWrong(way === "hours" ? "חסר מספר שעות, למשל 2.5." : "חסר סכום, במספרים. למשל 500.");
-    if (!date) return setWrong("התאריך לא ברור. כותבים למשל 24.12.2026.");
+    if (!date) return setWrong("התאריך לא ברור. [כתבי|כתוב|כותבים] למשל 24.12.2026.");
     const waits = way === "in" && f.paid === "no";
     if (date > today && !waits) return setWrong("התאריך הזה עוד לא הגיע.");
-    if (f.vat.trim() && vat === undefined) return setWrong("המע״מ לא ברור. כותבים מספר בלבד, או משאירים ריק.");
+    if (f.vat.trim() && vat === undefined) return setWrong("המע״מ לא ברור. [כתבי|כתוב|כותבים] מספר בלבד, או [תשאירי|תשאיר|משאירים] ריק.");
     const who = f.who.trim();
-    if (waits && !who) return setWrong("כותבים מי צריך לשלם, כדי שנוכל להזכיר.");
+    if (waits && !who) return setWrong("[כתבי|כתוב|כותבים] מי צריך לשלם, כדי שנוכל להזכיר.");
     if (way === "in") { if (waits) books.add("owed", { what: who, sum, date }); else mine.addIncome(who || unnamed, sum, date); }
     if (way === "cost") books.add("costs", { kind: f.kind || "אחר", what: "", sum, date, client: who || undefined, vat: reg ? vat : undefined });
     if (way === "home") books.add("home", { way: f.dir as "in" | "out", kind: homeKinds.includes(f.kind) ? f.kind : homeKinds[homeKinds.length - 1], sum, date });
@@ -214,7 +215,7 @@ function Add({ b, way, setWay, today, onSaved }: { b: Books; way: Way; setWay: (
       {way === "in" ? <Choice label="כבר שולם?" options={[{ key: "yes", label: "כן, הכסף אצלי" }, { key: "no", label: "עוד לא" }]} value={f.paid} onChange={set("paid")} /> : null}
       {way === "home" ? <Choice label="נכנס או יצא?" options={[{ key: "out", label: "יצא" }, { key: "in", label: "נכנס ממקום אחר" }]} value={f.dir} onChange={v => setF({ ...f, dir: v, kind: "" })} /> : null}
       {way === "cost" || way === "home" ? <Choice label="על מה?" options={(way === "cost" ? outKinds : homeKinds).map(k => ({ key: k, label: k }))} value={f.kind} onChange={set("kind")} /> : null}
-      {way === "home" && f.dir === "in" ? <Note>משכורת כותבים נטו, כמו שהיא נכנסת לבנק. כסף שעבר אליך מהעסק לא רושמים, הוא כבר נספר.</Note> : null}
+      {way === "home" && f.dir === "in" ? <Note>משכורת [תכתבי|תכתוב|כותבים] נטו, כמו שהיא נכנסת לבנק. כסף שעבר אליך מהעסק [אל תרשמי|אל תרשום|לא רושמים], הוא כבר נספר.</Note> : null}
       {/* the key redraws the fields when the choice changes or a client is picked, because a field keeps its own text */}
       <Fields>
         <Field key={`sum-${way}`} label={way === "hours" ? "כמה שעות" : reg && (way === "in" || way === "cost") ? "סכום בלי מע״מ" : "סכום"} placeholder={way === "hours" ? "למשל 2.5" : "₪"} onChange={set("sum")} />
@@ -276,7 +277,7 @@ function AsideTab({ b, o, month, locked }: { b: Books; o: Overview; month: strin
       ) : null}
       {waiting.length && !locked ? (paying ? (
         <>
-          <Fields header={`מה כבר שולם או הופקד ב-${year}`} footer={wrong ? "כאן כותבים מספר בלבד. מה שלא ברור לא נשמר." : "הסכום מתחילת השנה, ולא רק החודש. נשמר לבד."}>
+          <Fields header={`מה כבר שולם או הופקד ב-${year}`} footer={wrong ? "כאן [תכתבי|תכתוב|כותבים] מספר בלבד. מה שלא ברור לא נשמר." : "הסכום מתחילת השנה, ולא רק החודש. נשמר לבד."}>
             {waiting.map((w, i) => (
               <Field key={w.id} label={why[w.id].name} placeholder="₪" value={w.done ? String(b.kept[year]?.[w.id]) : ""} last={i === waiting.length - 1}
                 onChange={v => { const n = readNumber(v); if (v.trim() && n === undefined) return setWrong(true); setWrong(false); books.kept(year, { [w.id]: n } as Kept); }} />
@@ -332,7 +333,7 @@ function ProfitTab({ b, o, locked }: { b: Books; o: Overview; locked: boolean })
             {p.ok === undefined ? null : <Text style={{ fontFamily: font.bold, fontSize: 16, lineHeight: 22, color: p.ok ? c.green : c.orange, writingDirection: "rtl" }}>{p.ok ? `המחיר מספיק. הכי נמוך שכדאי: ${nis(p.least!)}` : `נמוך מדי. הכי נמוך שכדאי: ${nis(p.least!)}, או פחות שעות`}</Text>}
             {locked ? null : <Press label={`למחוק את ${p.name}`} onPress={() => { if (sure === p.id) books.remove("packs", p.id); else setSure(p.id); }} style={{ alignSelf: "flex-start" }}><Text style={[type.footnote as any, { color: c.secondaryLabel, textDecorationLine: "underline", paddingVertical: 8 }]}>{sure === p.id ? "ללחוץ שוב כדי למחוק" : "למחוק"}</Text></Press>}
           </MoneyLine>
-        )) : <Row title="עוד לא נבדקה חבילה" subtitle="מוסיפים מחיר ושעות, ורואים מיד אם זה משתלם" />}
+        )) : <Row title="עוד לא נבדקה חבילה" subtitle="[הוסיפי|הוסף|מוסיפים] מחיר ושעות, [ותראי|ותראה|ורואים] מיד אם זה משתלם" />}
       </Section>
       {locked ? null : adding ? (
         <>
@@ -411,9 +412,9 @@ function AdsTab({ b, locked }: { b: Books; locked: boolean }) {
             {locked ? null : <Row title="לעדכן מספרים" onPress={() => { setEditing(k.id); setF({ name: k.name, own: k.own ? "yes" : "no", running: k.running ? "yes" : "no", spent: String(k.spent), leads: String(k.leads), closed: String(k.closed), income: String(k.income), service: String(k.service) }); }} />}
           </Section>
         );
-      }) : <Note>שורה לכל קמפיין, שלך או של לקוח. כותבים כמה יצא ומה חזר, ורואים אם להמשיך, לשנות או לעצור.</Note>}
+      }) : <Note>שורה לכל קמפיין, שלך או של לקוח. [כתבי|כתוב|כותבים] כמה יצא ומה חזר, ורואים אם להמשיך, לשנות או לעצור.</Note>}
       {locked ? null : <Buttons><Button flex title="להוסיף קמפיין" sf="plus" md="add" onPress={() => setF(blank)} /></Buttons>}
-      <Note>את המספרים כותבים ביד. חיבור ישיר למנהל המודעות ייפתח בהמשך.</Note>
+      <Note>את המספרים [תכתבי|תכתוב|כותבים] ביד. חיבור ישיר למנהל המודעות ייפתח בהמשך.</Note>
     </>
   );
 }

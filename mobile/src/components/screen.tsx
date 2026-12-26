@@ -3,7 +3,8 @@
 // `example`: the screen still shows made-up details, and says so to a new user.
 // "עזרה" is in the same corner on every screen (components/help.tsx), and the first visit explains the screen in one sentence.
 // `tab`: the main screen of a tab draws the app bar (photo, mark, help) and its own large title everywhere.
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
+import { Text } from "@/components/text";
 import { router } from "expo-router";
 import { Icon } from "./icon";
 import type { ReactNode } from "react";

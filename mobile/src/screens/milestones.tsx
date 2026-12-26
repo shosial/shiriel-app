@@ -1,7 +1,8 @@
 // "ציוני דרך": the seals earned on the way, with the date, and the next ones waiting (the closest one in the accent).
 // Tapping an earned seal shows its celebration again.
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { Screen } from "@/components/screen";
 import { Press } from "@/components/press";
 import { Seal } from "@/components/journey";
@@ -23,7 +24,7 @@ export function Milestones() {
   const nextId = milestones.find(m => !m.date)?.id;
   return (
     <View style={{ flex: 1 }}>
-      <Screen back title="ציוני דרך" subtitle={earned ? `${earned} מתוך ${milestones.length}` : "כל ציון דרך נפתח מצעד אחד קטן. הראשון: לשלוח הודעה לעסק אחד."}>
+      <Screen back title="ציוני דרך" subtitle={earned ? `${earned} מתוך ${milestones.length}` : "כל ציון דרך נפתח מצעד אחד קטן. הראשון: [שלחי|שלח|לשלוח] הודעה לעסק אחד."}>
         <View style={{ flexDirection: "row", flexWrap: "wrap", paddingHorizontal: 12, rowGap: 26 }}>
           {milestones.map(m => {
             const state = m.date ? "earned" : m.id === nextId ? "next" : "locked";

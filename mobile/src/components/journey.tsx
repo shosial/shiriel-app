@@ -1,6 +1,7 @@
 // Small pieces of the journey look: the stage bar, a milestone seal, the week dots and the package lock.
 // They draw with plain views and the theme colors, so they follow the light and dark look.
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import Animated, { ZoomIn } from "react-native-reanimated";
 import { useColors } from "@/theme/colors";
 import { font } from "@/theme/type";

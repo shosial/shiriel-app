@@ -1,6 +1,7 @@
 // Pieces shared by the lesson screens: the chapter list, a progress line with times, the week streak and the task of the day.
 import { useState } from "react";
-import { StyleSheet, Text, TextInput, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text, TextInput } from "@/components/text";
 import { useRouter } from "expo-router";
 import { Press } from "@/components/press";
 import { Icon } from "@/components/icon";

@@ -1,7 +1,8 @@
 // "קישור לקביעת פגישות" (like Calendly): her settings, and the page the client books on.
 // Busy times come from up to 5 personal calendars (secret iCal address, read every 5 minutes; only start/end kept).
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";
 import { Segmented } from "@/components/segmented";
@@ -28,7 +29,7 @@ export function Booking() {
             <Text selectable style={{ fontFamily: font.num, fontSize: 15, color: c.label, writingDirection: "ltr", textAlign: "right" }}>{booking.link}</Text>
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
               <Button title="העתקה" outline sf="doc.on.doc" md="content_copy" onPress={() => setDone("הקישור הועתק")} />
-              <Button title="לביו באינסטגרם" outline onPress={() => setDone("הקישור הועתק. מדביקים אותו בביו")} />
+              <Button title="לביו באינסטגרם" outline onPress={() => setDone("הקישור הועתק. [הדביקי|הדבק|מדביקים] אותו בביו")} />
             </View>
           </View>
           <Done text={done} />
@@ -40,7 +41,7 @@ export function Booking() {
             <Row title="כמה זמן מראש" value={booking.minNotice} />
             <Row title="ימים קדימה" value={String(booking.daysAhead)} />
           </Section>
-          <Section header="השעות שלי" footer="ימי חופש מסמנים ביומן, והם נחסמים לבד.">
+          <Section header="השעות שלי" footer="ימי חופש [תסמני|תסמן|מסמנים] ביומן, והם נחסמים לבד.">
             {booking.hours.map(h => <Row key={h.day} title={h.day} value={ltr(`${h.from}–${h.to}`)} />)}
             <Row title="שישי ושבת" value="סגור" />
           </Section>

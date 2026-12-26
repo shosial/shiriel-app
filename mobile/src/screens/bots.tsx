@@ -14,12 +14,12 @@ export function Bots() {
   const bot = bots.find(b => b.id === id) ?? bots[0];
   if (!botsOpen) return <Screen back title="הבוט שלי"><Note>השיחות המוכנות למאניצ׳אט עוד בהכנה.</Note></Screen>;
   return (
-    <Screen back title="הבוט שלי" subtitle="שיחות מוכנות למאניצ׳אט. ממלאים כמה פרטים, ומעתיקים.">
+    <Screen back title="הבוט שלי" subtitle="שיחות מוכנות למאניצ׳אט. [תמלאי|תמלא|ממלאים] כמה פרטים, [ותעתיקי|ותעתיק|ומעתיקים].">
       <Segmented value={id} onChange={setId} options={bots.map(b => ({ key: b.id, label: b.tab }))} />
       <Kit bot={bot} checks={botChecks} stepsTitle="השיחה, לפי הסדר" checksTitle="לפני שמפעילים">
         {bot.installLink
           ? <Buttons><Button flex title="התקנה במאניצ׳אט" onPress={() => Linking.openURL(bot.installLink!)} /></Buttons>
-          : <Note>בינתיים מעתיקים כל הודעה למאניצ׳אט. קישור שמתקין הכול בלחיצה, וצילומי מסך של כל שלב, עוד בהכנה.</Note>}
+          : <Note>בינתיים [תעתיקי|תעתיק|מעתיקים] כל הודעה למאניצ׳אט. קישור שמתקין הכול בלחיצה, וצילומי מסך של כל שלב, עוד בהכנה.</Note>}
       </Kit>
       <Section header="איך עושים את זה">
         <Row title="הבוט הראשון שלך" subtitle="השיעור: מחברים, בונים, משנים ובודקים" sf="book" md="menu_book" href="/lesson/organic-7" />

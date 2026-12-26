@@ -6,7 +6,8 @@
 // The three layers are drawn by scripts/make-icons.mjs (intro-plate, intro-letters, intro-full).
 // With "reduce motion" on, it only fades.
 import { useEffect } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, View } from "react-native";
+import { Text } from "@/components/text";
 import { Image } from "expo-image";
 import Animated, {
   Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSequence, withTiming,

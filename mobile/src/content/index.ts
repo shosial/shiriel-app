@@ -1,6 +1,8 @@
 // The course content, one JSON file per area (docs/lessons-and-agents.md). Each area has a short summary and
 // lessons in the three forms: the video script ("show" + "say"), the audio script ("say" + "audioOnly", which
 // tells in words what the video shows), a short quiz and one task for the day.
+// "say" and "audioOnly" are the words of the recording, in the plural, and stay as recorded. "read" and "audioRead" are the same
+// words for reading, with the forms of address inside (data/address.ts).
 // The server's AI agents read the same files (src/agents), so they answer only from what is written here.
 import type { Chapter, Lesson, LessonFacts, OpenTool, Question } from "@/data/lessons";
 import businessSetup from "./business-setup.json";
@@ -30,7 +32,7 @@ import systems from "./systems.json";
 import { isOpen } from "@/data/held";
 import { chapterLengths, lessonMedia } from "./media";
 
-export type ContentChapter = { title: string; slide: string[]; show: string; say: string; audioOnly?: string };
+export type ContentChapter = { title: string; slide: string[]; show: string; say: string; audioOnly?: string; read?: string; audioRead?: string };
 export type ContentLesson = {
   id: string; number: number; title: string; teaser: string; visualOnly?: boolean;
   chapters: ContentChapter[]; quiz: Question[]; task: { text: string; why: string }; facts?: LessonFacts; open?: OpenTool;
@@ -53,15 +55,16 @@ export const domains = ([
 // Hebrew speech runs at about 2.2 words a second; the lengths are estimates until real recordings exist
 const seconds = (text: string) => Math.max(20, Math.round(text.split(/\s+/).filter(Boolean).length / 2.2));
 
-export const videoScript = (ch: ContentChapter) => `על המסך: ${ch.show}\n\n${ch.say}`;
-export const audioScript = (ch: ContentChapter) => (ch.audioOnly ? `${ch.say}\n\n${ch.audioOnly}` : ch.say);
+export const videoScript = (ch: ContentChapter) => `על המסך: ${ch.show}\n\n${ch.read ?? ch.say}`;
+export const audioScript = (ch: ContentChapter) => [ch.read ?? ch.say, ch.audioRead ?? ch.audioOnly].filter(Boolean).join("\n\n");
+const spoken = (ch: ContentChapter) => [ch.say, ch.audioOnly].filter(Boolean).join(" ");
 
 // a lesson that was produced (src/content/media) takes its chapter lengths from the real files
 const toChapter = (ch: ContentChapter, i: number, id: string): Chapter => ({
   title: ch.title,
   slide: ch.slide,
   video: lessonMedia[id] ? chapterLengths(lessonMedia[id].video)[i] : seconds(ch.say) + 5,
-  audio: lessonMedia[id]?.audio ? chapterLengths(lessonMedia[id].audio!)[i] : seconds(audioScript(ch)),
+  audio: lessonMedia[id]?.audio ? chapterLengths(lessonMedia[id].audio!)[i] : seconds(spoken(ch)),
   visual: ch.audioOnly ? "כאן כדאי להציץ בסרטון" : undefined,
   script: { video: videoScript(ch), audio: audioScript(ch) },
 });

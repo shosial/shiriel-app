@@ -17,7 +17,7 @@ export function Systems() {
   const system = systems.find(s => s.id === id) ?? systems[0];
   const lesson = findLesson(system.lessonId);
   return (
-    <Screen back title="המערכות שלי" subtitle="תבניות לסוכן ולמערכות בעסק. ממלאים את הפרטים של העסק, ומעתיקים.">
+    <Screen back title="המערכות שלי" subtitle="תבניות לסוכן ולמערכות בעסק. [תמלאי|תמלא|ממלאים] את הפרטים של העסק, [ותעתיקי|ותעתיק|ומעתיקים].">
       <Segmented value={id} onChange={setId} options={systems.map(s => ({ key: s.id, label: s.tab }))} />
       <Kit bot={system} checks={system.checks} stepsTitle="מה מעתיקים, ולאן" checksTitle="לפני שממשיכים" />
       <Section header="איך עושים את זה">

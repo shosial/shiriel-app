@@ -2,7 +2,8 @@
 // and follows up on what was said. The answer is recorded (voice or face) or typed, and shows as text.
 // Demo: each tap on the record button "answers" with the sample transcript.
 import { useState } from "react";
-import { Text, TextInput, View } from "react-native";
+import { View } from "react-native";
+import { Text, TextInput } from "@/components/text";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Screen } from "@/components/screen";
@@ -33,7 +34,7 @@ export function Talk() {
   };
 
   return (
-    <Screen back example title={flow ?? talk.flow} subtitle={mode === "video" ? "מצלמים תוך כדי. אפשר להסתכל על השאלה ולא על המצלמה." : mode === "text" ? "כותבים כמו בוואטסאפ. לא צריך לנסח יפה." : "רק קול. אין מצלמה, אין עריכה, רק לדבר."}>
+    <Screen back example title={flow ?? talk.flow} subtitle={mode === "video" ? "[צלמי|צלם|מצלמים] תוך כדי. אפשר להסתכל על השאלה ולא על המצלמה." : mode === "text" ? "[כתבי|כתוב|כותבים] כמו בוואטסאפ. לא צריך לנסח יפה." : "רק קול. אין מצלמה, אין עריכה, רק לדבר."}>
       <View style={{ paddingHorizontal: 20, flexDirection: "row", alignItems: "center", gap: 10 }}>
         <View style={{ flex: 1, flexDirection: "row", gap: 4 }}>
           {talk.turns.map((_, i) => <View key={i} style={{ flex: 1, height: 4, borderRadius: 12, backgroundColor: i < answered ? c.accent : c.fill }} />)}
@@ -68,7 +69,7 @@ export function Talk() {
                 <Icon sf={mode === "video" ? "video.fill" : "mic.fill"} md={mode === "video" ? "videocam" : "mic"} size={34} color={c.onAccent} />
               </View>
             </Press>
-            <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>לוחצים, מדברים, ולוחצים שוב כשמסיימים</Text>
+            <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>[לחצי|לחץ|לוחצים], [תדברי|תדבר|מדברים], [ולחצי|ולחץ|ולוחצים] שוב כשמסיימים</Text>
           </View>
         )
       ) : (
@@ -86,7 +87,7 @@ export function Talk() {
         </View>
       )}
 
-      <Note>לא חייבים לנסח יפה. מספרים כמו לחבר, והסטודיו מסדר את זה לתוכן.</Note>
+      <Note>לא חייבים לנסח יפה. [תספרי|תספר|מספרים] כמו לחבר, והסטודיו מסדר את זה לתוכן.</Note>
     </Screen>
   );
 }

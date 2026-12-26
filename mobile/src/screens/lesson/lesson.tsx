@@ -4,7 +4,8 @@
 // A visual lesson (lesson.visualOnly: screen demos, tools) has no audio form and no drive mode, only video and quiz.
 // A lesson without a recording yet is read on the screen, then the quiz. See docs/learning-formats.md.
 import { useEffect, useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { useRouter } from "expo-router";
 import { Screen } from "@/components/screen";
 import { Segmented } from "@/components/segmented";
@@ -63,7 +64,7 @@ function Reading({ lesson, done }: { lesson: Lesson; done: boolean }) {
     <>
       <View style={{ marginHorizontal: 20, flexDirection: "row", gap: 12, alignItems: "center", backgroundColor: c.soft, borderRadius: 16, borderCurve: "continuous", padding: 16 }}>
         <Icon sf="book" md="menu_book" size={22} color={c.onSoft} />
-        <Text style={[type.callout as any, { color: c.onSoft, flex: 1, writingDirection: "rtl" }]}>{lesson.visualOnly ? "ההדגמה על המסך וצילומי המסך בהכנה. בינתיים קוראים כאן את כל השלבים." : "הסרטון והקריינות בהכנה. בינתיים קוראים את השיעור כאן."}</Text>
+        <Text style={[type.callout as any, { color: c.onSoft, flex: 1, writingDirection: "rtl" }]}>{lesson.visualOnly ? "ההדגמה על המסך וצילומי המסך בהכנה. בינתיים [תקראי|תקרא|קוראים] כאן את כל השלבים." : "הסרטון והקריינות בהכנה. בינתיים [תקראי|תקרא|קוראים] את השיעור כאן."}</Text>
       </View>
       {lesson.chapters.map((ch, i) => (
         <View key={ch.title} style={{ marginHorizontal: 20, gap: 8 }}>
@@ -185,7 +186,7 @@ export function LessonScreen({ id }: { id?: string }) {
             <Controls />
           </View>
           <Transcript lesson={lesson} chapter={s.chapter} form={play} />
-          {!s.touched ? <Note>ממשיכים מאיפה שעצרתם: פרק {s.chapter + 1}, {fmt(at)}.{lesson.visualOnly ? "" : " אפשר לעבור בין סרטון לשמע, והמקום נשמר."}</Note> : null}
+          {!s.touched ? <Note>[תמשיכי|תמשיך|ממשיכים] מאיפה [שעצרת|שעצרתם]: פרק {s.chapter + 1}, {fmt(at)}.{lesson.visualOnly ? "" : " אפשר לעבור בין סרטון לשמע, והמקום נשמר."}</Note> : null}
 
           {form === "audio" ? (
               <Press role="link" label="מצב נסיעה" onPress={() => router.push("/drive")} style={{ marginHorizontal: 20 }}>
@@ -207,7 +208,7 @@ export function LessonScreen({ id }: { id?: string }) {
           </View>
 
           {quizzed ? <TaskCard lesson={lesson} /> : !heard ? (
-            <Note>כבר מכירים את הנושא? אפשר לפתוח את ״חידון״ למעלה, להוכיח ולדלג.</Note>
+            <Note>[כבר מכירה|כבר מכיר|כבר מכירים] את הנושא? אפשר לפתוח את ״חידון״ למעלה, להוכיח ולדלג.</Note>
           ) : (
             <Press onPress={() => player.setForm("quiz")} label="לבדוק את עצמי בחידון" style={{ marginHorizontal: 20 }}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: c.cell, borderRadius: 14, borderCurve: "continuous", padding: 16, boxShadow: c.shadow }}>

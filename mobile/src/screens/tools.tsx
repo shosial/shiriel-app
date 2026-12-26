@@ -16,7 +16,7 @@ export function Tools() {
       <Row title="קישור לקביעת פגישות" href="/booking" />
       <Row title="חוזים, הצעות מחיר וחתימות" href="/contracts" />
       <Row title="חשבוניות" href="/invoices" />
-      <Row title="סטודיו תוכן" subtitle="מדברים כמה דקות, מקבלים תכנים בסגנון שלך" href="/studio" />
+      <Row title="סטודיו תוכן" subtitle="[תדברי|תדבר|מדברים] כמה דקות, מקבלים תכנים בסגנון שלך" href="/studio" />
       <Row title="הסגנון שלי" subtitle="הקול של העסק שלך ושל כל לקוח" href="/style" />
     </Section>
   );

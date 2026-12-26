@@ -6,7 +6,8 @@
 // Reels also open the video editor (the talk cut into finished videos).
 // Then send it to the content board (with a date in the gantt), or copy the caption.
 import { useState } from "react";
-import { Text, TextInput, View } from "react-native";
+import { View } from "react-native";
+import { Text, TextInput } from "@/components/text";
 import { useRouter } from "expo-router";
 import { Screen } from "@/components/screen";
 import { Segmented } from "@/components/segmented";
@@ -140,7 +141,7 @@ export function PieceScreen({ id }: { id: string }) {
             {changes.map(ch => <Row key={ch.what} title={ch.what} subtitle={ch.why} sf="arrow.left.arrow.right" md="swap_horiz" />)}
           </Section>
 
-          <Section header="לכוונן רק לתוכן הזה" footer="השינוי כאן לא משנה את הסגנון השמור. רוצים לשנות תמיד? ב'הסגנון שלי'.">
+          <Section header="לכוונן רק לתוכן הזה" footer="השינוי כאן לא משנה את הסגנון השמור. [רוצה|רוצים] לשנות תמיד? ב'הסגנון שלי'.">
             {scales.slice(0, 3).map(s => <ScaleRow key={s.id} from={s.from} to={s.to} value={s.value} onChange={v => setScales(list => list.map(x => (x.id === s.id ? { ...x, value: v } : x)))} />)}
           </Section>
           <Buttons>
@@ -174,7 +175,7 @@ export function PieceScreen({ id }: { id: string }) {
       </Buttons>
       <View style={{ flexDirection: "row", gap: 8, paddingHorizontal: 20, alignItems: "center" }}>
         <Icon sf="person.crop.circle.badge.checkmark" md="how_to_reg" size={16} color={c.secondaryLabel} />
-        <Text style={[type.footnote as any, { color: c.secondaryLabel, flex: 1 }]}>תוכן ללקוח? אחרי שנכנס ללוח שלו, שולחים לו קישור לאישור.</Text>
+        <Text style={[type.footnote as any, { color: c.secondaryLabel, flex: 1 }]}>תוכן ללקוח? אחרי שנכנס ללוח שלו, [שלחי|שלח|שולחים] לו קישור לאישור.</Text>
       </View>
     </Screen>
   );

@@ -1,7 +1,8 @@
 // "לבנות אסטרטגיה עם Si": one question at a time, a page of the answers, two or three directions the student chooses from,
 // and the written strategy, where every part can be corrected (data/strategy.ts).
 import { useState, type ReactNode } from "react";
-import { ActivityIndicator, Pressable, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Pressable, View } from "react-native";
+import { Text, TextInput } from "@/components/text";
 import { useRouter } from "expo-router";
 import * as Linking from "expo-linking";
 import { Screen } from "@/components/screen";
@@ -16,7 +17,7 @@ import { font, type } from "@/theme/type";
 import { answered, answersText, connected, parts, planText, questions, saveAnswer, si, SiError, strategy, UNKNOWN, type Part } from "@/data/strategy";
 import { findLesson } from "@/data/lessons";
 import { useUsage } from "@/data/usage";
-import { whatsappUrl } from "@/data/links";
+import { whatsappUrl } from "@/data/whatsapp";
 import { minutesText, outOf } from "@/data/format";
 
 const rtl = { writingDirection: "rtl" as const };
@@ -64,7 +65,7 @@ function Intro() {
   const c = useColors();
   const { answers } = strategy.useStore();
   const n = answered(answers);
-  const how = ["עונים על שמונה שאלות על העסק שלך", "Si מציע שניים או שלושה כיוונים", "הבחירה בכיוון היא שלך", "מקבלים עמוד אחד: הצעה, קהל, מסר, תוכן, פנייה, מחיר ושבוע ראשון"];
+  const how = ["[תעני|תענה|עונים] על שמונה שאלות על העסק שלך", "Si מציע שניים או שלושה כיוונים", "הבחירה בכיוון היא שלך", "מקבלים עמוד אחד: הצעה, קהל, מסר, תוכן, פנייה, מחיר ושבוע ראשון"];
   return (
     <>
       <Box>
@@ -87,7 +88,7 @@ function NotYet() {
   return (
     <Box soft>
       <Text style={[type.headline as any, rtl, { color: c.onSoft }]}>הכתיבה עוד לא מחוברת</Text>
-      <Text style={[type.callout as any, rtl, { color: c.onSoft, lineHeight: 24 }]}>כבר אפשר לענות על השאלות ולשמור. הכיוונים והאסטרטגיה הכתובה ייפתחו כאן כשהסוכן יחובר, ואז ממשיכים מאותן תשובות.</Text>
+      <Text style={[type.callout as any, rtl, { color: c.onSoft, lineHeight: 24 }]}>כבר אפשר לענות על השאלות ולשמור. הכיוונים והאסטרטגיה הכתובה ייפתחו כאן כשהסוכן יחובר, ואז [תמשיכי|תמשיך|ממשיכים] מאותן תשובות.</Text>
     </Box>
   );
 }
@@ -121,7 +122,7 @@ function Ask() {
           <Button outline title="חזרה" onPress={back} />
           <Button flex title={editing ? "לשמור" : "להמשיך"} onPress={() => next(text.trim() || UNKNOWN)} />
         </Buttons>
-        <Note>{text.trim() ? "נשמר כשממשיכים." : "אין עדיין תשובה? ממשיכים, ונסמן שזה עוד לא ידוע."}</Note>
+        <Note>{text.trim() ? "נשמר כשממשיכים." : "אין עדיין תשובה? [תמשיכי|תמשיך|ממשיכים], ונסמן שזה עוד לא ידוע."}</Note>
       </View>
     </>
   );
@@ -263,7 +264,7 @@ function PartBox({ part, busy, error, run }: Si & { part: Part }) {
           {over ? <Text style={[type.subhead as any, rtl, { color: c.secondaryLabel }]}>המכסה נגמרה להיום. אפשר לתקן כשהיא מתחדשת.</Text> : null}
         </View>
       ) : (
-        <Press label={`לתקן את החלק ${part.title}`} onPress={() => setOpen(true)} style={{ alignSelf: "flex-start" }}>
+        <Press label={`[תתקני|תתקן|לתקן] את החלק ${part.title}`} onPress={() => setOpen(true)} style={{ alignSelf: "flex-start" }}>
           <Text style={[type.callout as any, { color: c.label, textDecorationLine: "underline", paddingVertical: 8 }]}>לא מדויק? לתקן</Text>
         </Press>
       )}

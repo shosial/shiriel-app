@@ -2,7 +2,8 @@
 // it is. What one does here, what to do when stuck, the next step on the path, and from there on to a free question.
 // Also the one-sentence explanation that shows the first time a screen opens. The words are in data/screens.ts.
 import { useState } from "react";
-import { Modal, Pressable, ScrollView, Text, View } from "react-native";
+import { Modal, Pressable, ScrollView, View } from "react-native";
+import { Text } from "@/components/text";
 import { usePathname, useRouter, type Href } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Press } from "./press";
@@ -60,7 +61,7 @@ function HelpSheet({ onClose }: { onClose: () => void }) {
             {info ? <Text style={[type.body as any, { color: c.label, paddingHorizontal: 20, lineHeight: 26, writingDirection: "rtl" }]}>{info.what}</Text> : null}
             {stuck ? (
               <View style={{ marginHorizontal: 20, backgroundColor: c.soft, borderRadius: 16, padding: 16 }}>
-                <Text style={[type.body as any, { color: c.onSoft, lineHeight: 26, writingDirection: "rtl" }]}>{info?.stuck ?? "בוחרים את הדבר הכי קטן שאפשר לעשות עכשיו, ומתחילים ממנו."}</Text>
+                <Text style={[type.body as any, { color: c.onSoft, lineHeight: 26, writingDirection: "rtl" }]}>{info?.stuck ?? "[בחרי|בחר|בוחרים] את הדבר הכי קטן שאפשר לעשות עכשיו, [והתחילי|והתחל|ומתחילים] ממנו."}</Text>
               </View>
             ) : <View style={{ paddingHorizontal: 20 }}><Button title="נתקעתי כאן" onPress={() => setStuck(true)} /></View>}
             <Section>

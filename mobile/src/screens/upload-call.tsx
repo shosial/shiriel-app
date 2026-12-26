@@ -1,7 +1,8 @@
 // Upload a recorded sales call: pick the file, write who it was with, and follow the status:
 // uploading → waiting for analysis → analysed (she gets a WhatsApp message when it is ready).
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { Screen } from "@/components/screen";
 import { Field, Fields, Button, Buttons, Note } from "@/components/form";
 import { Progress } from "@/components/progress";

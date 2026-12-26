@@ -1,7 +1,8 @@
 // "תיק העבודות שלי": what the student can show a business owner. The list, and one asset with its short form
 // (data/portfolio.ts), kept on this device. "שליחה" opens WhatsApp with the text; nothing is sent by itself.
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { useRouter } from "expo-router";
 import * as Linking from "expo-linking";
 import { Screen } from "@/components/screen";
@@ -13,7 +14,7 @@ import { type } from "@/theme/type";
 import { assetText, assets, findAsset, missing, isReady, portfolio, saveAsset } from "@/data/portfolio";
 import { findLesson } from "@/data/lessons";
 import { mine } from "@/data/mine";
-import { whatsappUrl } from "@/data/links";
+import { whatsappUrl } from "@/data/whatsapp";
 import { outOf } from "@/data/format";
 
 export function Portfolio() {
@@ -23,7 +24,7 @@ export function Portfolio() {
   return (
     <Screen back title="תיק העבודות שלי" subtitle="מה שמראים לבעל עסק. לא תעודה, אלא עבודה.">
       <View style={{ paddingHorizontal: 20, gap: 8 }}>
-        <Text style={[type.headline as any, { color: c.label }]}>{ready ? `${outOf(ready, assets.length)} מוכנים` : "מתחילים מ״המשפט שלי״. שלוש דקות."}</Text>
+        <Text style={[type.headline as any, { color: c.label }]}>{ready ? `${outOf(ready, assets.length)} מוכנים` : "[התחילי|התחל|מתחילים] מ״המשפט שלי״. שלוש דקות."}</Text>
         <Progress value={ready / assets.length} />
       </View>
       <Section footer="נשמר רק במכשיר הזה.">

@@ -1,7 +1,8 @@
 // A first diagnosis talk with a business owner (data/practice.ts): choose what to say, read the answer, and see at the end
 // which of the five facts were found. Then the diagnosis goes into the portfolio in the student's own words.
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { useRouter } from "expo-router";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { Screen } from "@/components/screen";

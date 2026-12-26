@@ -1,7 +1,8 @@
 // One guide or checklist (src/content/guides): an intro, then each section on a white card. Checklist sections
 // have a box on every line; ticks stay while the screen is open (saving them per user comes with the server).
 import { useState } from "react";
-import { Linking, Pressable, Text, View } from "react-native";
+import { Linking, Pressable, View } from "react-native";
+import { Text } from "@/components/text";
 import { Screen } from "@/components/screen";
 import { Section as Group, Row } from "@/components/grouped-list";
 import { Icon } from "@/components/icon";

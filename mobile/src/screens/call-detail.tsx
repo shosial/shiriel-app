@@ -1,7 +1,8 @@
 // One analyzed call: a player, call metrics, the analysis, and next-call tasks.
 // Every minute written in the analysis (like 15:53) is a button that plays the recording from there.
 import { useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, View } from "react-native";
+import { Text } from "@/components/text";
 import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";
 import { Progress } from "@/components/progress";

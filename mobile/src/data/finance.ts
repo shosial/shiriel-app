@@ -12,7 +12,7 @@ export const tax = {
   vat: 0.18, freeCeiling: 122833,
 };
 // said on every screen that shows these numbers, until an accountant approves them
-export const unverified = "מספרי הפנסיה וקרן ההשתלמות עוד מחכים לאימות מול מקור רשמי ורואה חשבון. גם המס הוא הערכה, לפי מספרי 2026. לפני שמשלמים או מפקידים, בודקים עם רואה חשבון.";
+export const unverified = "מספרי הפנסיה וקרן ההשתלמות עוד מחכים לאימות מול מקור רשמי ורואה חשבון. גם המס הוא הערכה, לפי מספרי 2026. לפני שמשלמים או מפקידים, [בדקי|בדוק|בודקים] עם רואה חשבון.";
 
 export type Kind = "free" | "reg" | "none";
 export const kindLabel: Record<Kind, string> = { free: "עוסק פטור", reg: "עוסק מורשה", none: "עוד אין תיק" };
@@ -154,12 +154,12 @@ export function overview(b: Books, monthKey: string, today: string) {
   const check = (id: string, title: string, ready: boolean, value: number | undefined, ok: boolean, yes: [string, string], no: [string, string], missing: string, share?: boolean): Check =>
     ready ? { id, title, value, share, ok, answer: ok ? yes[0] : no[0], todo: ok ? yes[1] : no[1] } : { id, title, answer: "חסרים נתונים", todo: missing };
   const checks = [
-    check("left", "נשאר כסף אחרי הוצאות ומסים, החודש", active, month.left, month.left > 0, ["כן", "לראות שזה קורה שלושה חודשים ברצף."], ["עוד לא", "קודם בודקים איזו הוצאה אפשר להוריד, ואז את המחיר."], "רושמים הכנסה ראשונה."),
-    check("pay", "נשאר גם אחרי המשכורת שלך", active && !!s.pay, month.inBusiness, month.inBusiness > 0, ["כן", "העודף נשאר בעסק, ובונה כרית."], ["עוד לא", "המשכורת גבוהה ממה שהעסק נותן עכשיו. להקטין אותה, או להעלות מחיר."], "כותבים בהגדרות כמה עובר אליך מהעסק בכל חודש."),
-    check("hour", "כמה נשאר לשעה, לפני מסים", month.perHour !== undefined && goal > 0, month.perHour, (month.perHour ?? 0) >= goal, ["מספיק", "להמשיך לרשום שעות, כדי לשים לב אם זה יורד."], ["נמוך מהיעד", "אולי המחיר לא מתאים. בודקים כאן למטה, חבילה חבילה."], "רושמים שעות עבודה, ובהגדרות כותבים כמה חשוב לך שיישאר לשעה."),
-    check("one", "כמה מהכסף מגיע מלקוח אחד", biggest > 0, all ? biggest / all : 0, biggest / all <= 0.5, ["מתחלק יפה", "להמשיך בפניות כל שבוע, גם כשיש עבודה."], ["תלות בלקוח אחד", "אם הלקוח הזה עוזב, רוב ההכנסה נעלמת. להביא עוד לקוח לפני שמגדילים אותו."], "כותבים מי שילם, ליד כל תשלום.", true),
-    check("home", "העסק לבד מכסה את הבית, החודש", active && month.homeOut > 0, month.left - month.homeOut, month.left >= month.homeOut, ["כן", "אפשר להתחיל לחשוב כמה תלות יש במקור האחר."], ["עוד לא", "זה בסדר בהתחלה. בלשונית ״החודש״ כתוב כמה צריך להיכנס."], "רושמים את הוצאות הבית."),
-    check("ads", "הקמפיינים לעסק שלך, ביחד", ours.length > 0, total(ours, campaignLeft), total(ours, campaignLeft) > 0, ["החזירו את עצמם", "לבדוק איזה קמפיין הביא את זה, ולהמשיך אותו."], ["עוד לא החזירו", "לפתוח את ״קמפיינים״, ולראות מה לעצור ומה לשנות."], "מוסיפים קמפיין לעסק שלך."),
+    check("left", "נשאר כסף אחרי הוצאות ומסים, החודש", active, month.left, month.left > 0, ["כן", "לראות שזה קורה שלושה חודשים ברצף."], ["עוד לא", "קודם [בדקי|בדוק|בודקים] איזו הוצאה אפשר להוריד, ואז את המחיר."], "[תרשמי|תרשום|רושמים] הכנסה ראשונה."),
+    check("pay", "נשאר גם אחרי המשכורת שלך", active && !!s.pay, month.inBusiness, month.inBusiness > 0, ["כן", "העודף נשאר בעסק, ובונה כרית."], ["עוד לא", "המשכורת גבוהה ממה שהעסק נותן עכשיו. [תקטיני אותה, או תעלי|תקטין אותה, או תעלה|להקטין אותה, או להעלות] מחיר."], "[כתבי|כתוב|כותבים] בהגדרות כמה עובר אליך מהעסק בכל חודש."),
+    check("hour", "כמה נשאר לשעה, לפני מסים", month.perHour !== undefined && goal > 0, month.perHour, (month.perHour ?? 0) >= goal, ["מספיק", "[תמשיכי|תמשיך|להמשיך] לרשום שעות, כדי לשים לב אם זה יורד."], ["נמוך מהיעד", "אולי המחיר לא מתאים. [בדקי|בדוק|בודקים] כאן למטה, חבילה חבילה."], "[תרשמי|תרשום|רושמים] שעות עבודה, ובהגדרות [תכתבי|תכתוב|כותבים] כמה חשוב לך שיישאר לשעה."),
+    check("one", "כמה מהכסף מגיע מלקוח אחד", biggest > 0, all ? biggest / all : 0, biggest / all <= 0.5, ["מתחלק יפה", "[תמשיכי|תמשיך|להמשיך] בפניות כל שבוע, גם כשיש עבודה."], ["תלות בלקוח אחד", "אם הלקוח הזה עוזב, רוב ההכנסה נעלמת. [תביאי|תביא|להביא] עוד לקוח לפני שמגדילים אותו."], "[כתבי|כתוב|כותבים] מי שילם, ליד כל תשלום.", true),
+    check("home", "העסק לבד מכסה את הבית, החודש", active && month.homeOut > 0, month.left - month.homeOut, month.left >= month.homeOut, ["כן", "אפשר להתחיל לחשוב כמה תלות יש במקור האחר."], ["עוד לא", "זה בסדר בהתחלה. בלשונית ״החודש״ כתוב כמה צריך להיכנס."], "[תרשמי|תרשום|רושמים] את הוצאות הבית."),
+    check("ads", "הקמפיינים לעסק שלך, ביחד", ours.length > 0, total(ours, campaignLeft), total(ours, campaignLeft) > 0, ["החזירו את עצמם", "[בדקי|בדוק|לבדוק] איזה קמפיין הביא את זה, [ותמשיכי|ותמשיך|ולהמשיך] אותו."], ["עוד לא החזירו", "[פתחי|פתח|לפתוח] את ״קמפיינים״, [ותראי|ותראה|ולראות] מה לעצור ומה לשנות."], "[הוסיפי|הוסף|מוסיפים] קמפיין לעסק שלך."),
   ];
   const good = last3.filter(m => m.income > 0);
   const goodLeft = good.filter(m => months[Number(m.key.slice(5)) - 1].inBusiness > 0).length;
@@ -175,12 +175,12 @@ export function overview(b: Books, monthKey: string, today: string) {
   const bad = b.campaigns.find(k => k.running && k.spent > 0 && k.closed > 0 && campaignLeft(k) < 0);
   const next: Next = !s.kind ? { id: "kind", title: "לבחור את סוג העסק", line: "לפי זה כל החישובים מתאימים את עצמם." }
     : !b.income.length && !b.owed.length ? { id: "first", title: "לרשום את ההכנסה הראשונה", line: "גם סכום קטן. מכאן המספרים מתמלאים לבד." }
-    : s.kind === "none" ? { id: "file", title: "לפתוח תיק ברשויות, לפני שגובים עוד תשלום", line: "השיעור ״פותחים תיק באינטרנט״ מסביר צעד אחר צעד." }
+    : s.kind === "none" ? { id: "file", title: "[פתחי|פתח|לפתוח] תיק ברשויות, לפני שגובים עוד תשלום", line: "השיעור ״פותחים תיק באינטרנט״ מסביר צעד אחר צעד." }
     : s.kind === "free" && atPace >= tax.freeCeiling ? { id: "ceiling", title: "לדבר עם רואה החשבון על מעבר לעוסק מורשה", line: "בקצב הזה עוברים את התקרה השנה." }
-    : late ? { id: "late", title: `לשלוח תזכורת תשלום: ${late.what}`, line: `${money(late.sum * (reg ? 1 + tax.vat : 1))} שהיו אמורים כבר להגיע.` }
-    : weak ? { id: "client", title: `לבדוק את המחיר או ההיקף: ${weak.name}`, line: "נשאר מהלקוח הזה פחות לשעה ממה שהגדרת." }
-    : bad ? { id: "campaign", title: `לעצור ולבדוק את הקמפיין: ${bad.name}`, line: "הוא עלה יותר ממה שהחזיר." }
-    : { id: "fine", title: "הכול מסודר", line: "לקבוע ביומן חצי שעה לסגירת החודש הבא." };
+    : late ? { id: "late", title: `[שלחי|שלח|לשלוח] תזכורת תשלום: ${late.what}`, line: `${money(late.sum * (reg ? 1 + tax.vat : 1))} שהיו אמורים כבר להגיע.` }
+    : weak ? { id: "client", title: `[בדקי|בדוק|לבדוק] את המחיר או ההיקף: ${weak.name}`, line: "נשאר מהלקוח הזה פחות לשעה ממה שהגדרת." }
+    : bad ? { id: "campaign", title: `[תעצרי|תעצור|לעצור] [ובדקי|ובדוק|ולבדוק] את הקמפיין: ${bad.name}`, line: "הוא עלה יותר ממה שהחזיר." }
+    : { id: "fine", title: "הכול מסודר", line: "[קבעי|קבע|לקבוע] ביומן חצי שעה לסגירת החודש הבא." };
 
   return {
     next, month, months, plan, aside, clients, packs, overhead, need, checks, steady, waiting, soFar, atPace, usedCeiling: soFar / tax.freeCeiling,

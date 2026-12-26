@@ -2,7 +2,8 @@
 // Pick how to talk (voice, with face, or in writing), pick a flow (or spin for a topic), and go.
 // Earlier talks stay in "the notebook" and can be continued, so one good story gives content for weeks.
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { useRouter } from "expo-router";
 import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";
@@ -14,7 +15,7 @@ import { flows, styles, talk, wheelTopics, type TalkMode } from "@/data/studio";
 import { ActionCard, Match } from "./parts";
 
 const modeNote: Record<TalkMode, string> = {
-  voice: "רק קול, בלי מצלמה. מניחים את הטלפון ומדברים, כמו הודעה קולית לחבר.",
+  voice: "רק קול, בלי מצלמה. [תניחי את הטלפון ותדברי|תניח את הטלפון ותדבר|מניחים את הטלפון ומדברים], כמו הודעה קולית לחבר.",
   video: "עם פנים. הסטודיו מצלם תוך כדי, וחותכים מזה סרטונים אחר כך.",
   text: "בכתיבה, כשאי אפשר לדבר (בתחבורה ציבורית, בעבודה).",
 };
@@ -32,10 +33,10 @@ export function StudioHome() {
   const me = styles[0];
 
   return (
-    <Screen back example title="סטודיו תוכן" subtitle="מדברים כמה דקות, יוצאים עם תוכן לשבוע. במילים שלך, בסגנון שלך.">
+    <Screen back example title="סטודיו תוכן" subtitle="[תדברי|תדבר|מדברים] כמה דקות, יוצאים עם תוכן לשבוע. במילים שלך, בסגנון שלך.">
       <View style={{ marginHorizontal: 20, backgroundColor: c.soft, borderRadius: 14, borderCurve: "continuous", padding: 22, gap: 14 }}>
         <Text style={[type.footnote as any, { color: c.secondaryLabel, fontFamily: font.bold }]}>איך זה עובד</Text>
-        {[["01", "מדברים 3 עד 7 דקות. הסטודיו שואל, עונים במילים שלך."], ["02", "מקבלים ריל, קרוסלה, סטורי ופוסט מהשיחה."], ["03", "מתקנים בצ'אט או ביד, והכל נכתב בסגנון שלך."], ["04", "שולחים ללוח התוכן, לגאנט או ללקוח לאישור."]].map(([n, t]) => (
+        {[["01", "[תדברי|תדבר|מדברים] 3 עד 7 דקות. הסטודיו שואל, [תעני|תענה|עונים] במילים שלך."], ["02", "מקבלים ריל, קרוסלה, סטורי ופוסט מהשיחה."], ["03", "[תתקני|תתקן|מתקנים] בצ'אט או ביד, והכל נכתב בסגנון שלך."], ["04", "[שלחי|שלח|שולחים] ללוח התוכן, לגאנט או ללקוח לאישור."]].map(([n, t]) => (
           <View key={n} style={{ flexDirection: "row", gap: 14 }}>
             <Text style={{ fontFamily: font.numMedium, fontSize: 15, lineHeight: 23, color: c.secondaryLabel, width: 22 }}>{n}</Text>
             <Text style={[type.body as any, { color: c.onSoft, flex: 1 }]}>{t}</Text>
@@ -55,7 +56,7 @@ export function StudioHome() {
 
       <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 14, borderCurve: "continuous", padding: 18, gap: 12, boxShadow: c.shadow }}>
         <Text style={[type.headline as any, { color: c.label }]}>אין רעיון? גלגל נושאים</Text>
-        <Text style={{ fontFamily: font.bold, fontSize: 22, lineHeight: 30, color: topic ? c.label : c.tertiaryLabel, writingDirection: "rtl" }}>{topic ?? "לוחצים, ומקבלים נושא לשיחה"}</Text>
+        <Text style={{ fontFamily: font.bold, fontSize: 22, lineHeight: 30, color: topic ? c.label : c.tertiaryLabel, writingDirection: "rtl" }}>{topic ?? "[לחצי|לחץ|לוחצים], ומקבלים נושא לשיחה"}</Text>
         <Buttons>
           <Button outline title={topic ? "עוד אחד" : "לסובב"} sf="shuffle" md="shuffle" onPress={spin} />
           {topic ? <Button title="לדבר על זה" sf="mic" md="mic" onPress={() => start(topic)} /> : null}

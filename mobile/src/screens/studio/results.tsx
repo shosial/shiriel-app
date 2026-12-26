@@ -1,7 +1,8 @@
 // What came out of one talk: several pieces in different formats, each written in the chosen style.
 // The same talk can be rewritten for a client's style, or asked for more pieces later.
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { useRouter } from "expo-router";
 import { Screen } from "@/components/screen";
 import { Press } from "@/components/press";

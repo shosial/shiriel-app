@@ -15,18 +15,18 @@ export function checkCampaign({ spent, leads, closed, income, service = 0, runni
   if (!spent || leads === undefined || closed === undefined || (closed > 0 && income === undefined))
     return { state: "missing", title: "חסר עוד מספר", why: "כדי לדעת אם הקמפיין משתלם צריך ארבעה: כמה יצא, כמה פנו, כמה סגרו וכמה שילמו.", next: "כמה יצא וכמה פנו כתוב במנהל המודעות. כמה סגרו וכמה שילמו יודעים רק אצלך." };
   if (closed > leads)
-    return { state: "missing", title: "משהו לא מסתדר במספרים", why: "כתוב שסגרו יותר אנשים ממה שפנו.", next: "לבדוק שוב כמה פניות הגיעו מהקמפיין הזה." };
+    return { state: "missing", title: "משהו לא מסתדר במספרים", why: "כתוב שסגרו יותר אנשים ממה שפנו.", next: "[בדקי|בדוק|לבדוק] שוב כמה פניות הגיעו מהקמפיין הזה." };
   const paid = closed ? income ?? 0 : 0;
   const cost = closed ? service : 0;
   const left = paid - cost - spent;
   const numbers = { perLead: leads ? spent / leads : undefined, perClient: closed ? spent / closed : undefined, left, back: paid / spent, most: closed ? (paid - cost) / closed : undefined };
   if (!leads)
-    return { ...numbers, state: "change", title: "אין פניות", why: `יצאו ${nis(spent)}, ואף אחד עוד לא פנה.`, next: "לבדוק את המודעה, את הקהל ואת הטופס או הדף. משנים דבר אחד, ואז בודקים שוב." };
+    return { ...numbers, state: "change", title: "אין פניות", why: `יצאו ${nis(spent)}, ואף אחד עוד לא פנה.`, next: "[בדקי|בדוק|לבדוק] את המודעה, את הקהל ואת הטופס או הדף. [תשני|תשנה|משנים] דבר אחד, ואז [בדקי|בדוק|בודקים] שוב." };
   if (!closed)
-    return { ...numbers, state: "change", title: "יש פניות, ואין סגירות", why: `כל פנייה עלתה ${nis(spent / leads)}, אבל אף אחת עוד לא נסגרה.`, next: "לפני שמוסיפים תקציב, בודקים את השיחות: תוך כמה זמן חזרת אליהם, ואם הם באמת מתאימים." };
+    return { ...numbers, state: "change", title: "יש פניות, ואין סגירות", why: `כל פנייה עלתה ${nis(spent / leads)}, אבל אף אחת עוד לא נסגרה.`, next: "לפני שמוסיפים תקציב, [בדקי|בדוק|בודקים] את השיחות: תוך כמה זמן חזרת אליהם, ואם הם באמת מתאימים." };
   if (left < 0)
-    return { ...numbers, state: "stop", title: running ? "לעצור ולבדוק" : "הסתיים בהפסד", why: `כל לקוח עלה ${nis(spent / closed)}, והשאיר ${nis((paid - cost) / closed)}.`, next: running ? "עוצרים לפני שיוצא עוד כסף. אם הלקוחות נשארים וישלמו שוב, בודקים שוב אחרי התשלום הבא." : "לא חוזרים עליו כמו שהוא. בוחרים דבר אחד לשנות: ההצעה, הקהל או המחיר." };
+    return { ...numbers, state: "stop", title: running ? "לעצור ולבדוק" : "הסתיים בהפסד", why: `כל לקוח עלה ${nis(spent / closed)}, והשאיר ${nis((paid - cost) / closed)}.`, next: running ? "[תעצרי|תעצור|עוצרים] לפני שיוצא עוד כסף. אם הלקוחות נשארים וישלמו שוב, [בדקי|בדוק|בודקים] שוב אחרי התשלום הבא." : "[אל תחזרי|אל תחזור|לא חוזרים] עליו כמו שהוא. [בחרי|בחר|בוחרים] דבר אחד לשנות: ההצעה, הקהל או המחיר." };
   if (closed < fewClients)
-    return { ...numbers, state: "keep", title: "החזיר את עצמו, ועוד מוקדם לדעת", why: `נשארו ${nis(left)}, אבל זה מבוסס על ${closed === 1 ? "לקוח אחד" : "שני לקוחות"}.`, next: running ? "ממשיכים באותו תקציב, ובודקים שוב אחרי עוד כמה סגירות." : "אפשר לחזור עליו, באותו תקציב." };
-  return { ...numbers, state: "grow", title: "הקמפיין משתלם", why: `אחרי הכול נשארו ${nis(left)}. כל לקוח עלה ${nis(spent / closed)}, והשאיר ${nis((paid - cost) / closed)}.`, next: running ? "אפשר להעלות תקציב, לאט, ולבדוק שוב אחרי שבוע שהלקוח הבא לא התייקר." : "אפשר להעלות אותו שוב, ולבדוק שהמחיר ללקוח נשאר דומה." };
+    return { ...numbers, state: "keep", title: "החזיר את עצמו, ועוד מוקדם לדעת", why: `נשארו ${nis(left)}, אבל זה מבוסס על ${closed === 1 ? "לקוח אחד" : "שני לקוחות"}.`, next: running ? "[תמשיכי|תמשיך|ממשיכים] באותו תקציב, [ובדקי|ובדוק|ובודקים] שוב אחרי עוד כמה סגירות." : "אפשר לחזור עליו, באותו תקציב." };
+  return { ...numbers, state: "grow", title: "הקמפיין משתלם", why: `אחרי הכול נשארו ${nis(left)}. כל לקוח עלה ${nis(spent / closed)}, והשאיר ${nis((paid - cost) / closed)}.`, next: running ? "אפשר להעלות תקציב, לאט, [ובדקי|ובדוק|ולבדוק] שוב אחרי שבוע שהלקוח הבא לא התייקר." : "אפשר להעלות אותו שוב, [ובדקי|ובדוק|ולבדוק] שהמחיר ללקוח נשאר דומה." };
 }

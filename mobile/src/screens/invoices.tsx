@@ -2,7 +2,8 @@
 // Without an account: a payment request (not a tax document). With Morning connected: real documents,
 // pulled from the last 12 months and matched to clients. A legal document is never deleted; a credit note fixes it.
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";
 import { Field, Fields, Button, Buttons, Done, Note } from "@/components/form";
@@ -20,7 +21,7 @@ export function Invoices() {
   if (!useUser().sample) {
     return (
       <Screen back title="חשבוניות">
-        <Empty sf="doc.text" md="receipt_long" title="עוד אין חשבוניות" line="אחרי התשלום הראשון מוציאים כאן קבלה או חשבונית. הצעד הראשון: לבחור סוג עוסק ולפתוח תיק, ואז לחבר תוכנת חשבוניות." lessonId="setup-1" />
+        <Empty sf="doc.text" md="receipt_long" title="עוד אין חשבוניות" line="אחרי התשלום הראשון מוציאים כאן קבלה או חשבונית. הצעד הראשון: [בחרי|בחר|לבחור] סוג עוסק [ופתחי|ופתח|ולפתוח] תיק, ואז [תחברי|תחבר|לחבר] תוכנת חשבוניות." lessonId="setup-1" />
         <Note>החיבור לתוכנת החשבוניות ייפתח בהמשך.</Note>
       </Screen>
     );

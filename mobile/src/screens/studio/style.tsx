@@ -4,7 +4,8 @@
 // how posts open and close, emoji, and the video look (font, captions, colors, pace).
 // "Try it": paste any text and get it back in this style, with the reason for each change.
 import { useState } from "react";
-import { Text, TextInput, View } from "react-native";
+import { View } from "react-native";
+import { Text, TextInput } from "@/components/text";
 import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";
 import { Segmented } from "@/components/segmented";
@@ -39,7 +40,7 @@ export function StyleScreen() {
         </View>
         <Text style={[type.subhead as any, { color: c.onSoft, opacity: 0.7 }]}>נלמד מ{s.learnedFrom}.</Text>
         <Buttons>
-          <Button title="ללמד עוד" sf="plus" md="add" onPress={() => setDone("מדביקים כאן פוסטים, או קישור לעמוד האינסטגרם")} />
+          <Button title="ללמד עוד" sf="plus" md="add" onPress={() => setDone("[הדביקי|הדבק|מדביקים] כאן פוסטים, או קישור לעמוד האינסטגרם")} />
         </Buttons>
       </View>
       <Done text={done} />
@@ -74,7 +75,7 @@ export function StyleScreen() {
       </Section>
 
       <View style={{ gap: 8 }}>
-        <Header text="לנסות: טקסט כלשהו, בסגנון הזה" />
+        <Header text="[נסי|נסה|לנסות]: טקסט כלשהו, בסגנון הזה" />
         <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 14, padding: 16 }}>
           <TextInput defaultValue={styleRewrite.before} multiline accessibilityLabel="טקסט לשכתוב"
             style={[type.body as any, { color: c.label, textAlign: "right", writingDirection: "rtl", minHeight: 80, padding: 0 }]} />

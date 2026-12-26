@@ -1,6 +1,7 @@
 // The bar at the top of every tab: the user's initial (opens the profile), the Si mark, and "עזרה".
 // The "ניהול" chip shows only to a team member who came in through the team dashboard (/admin), never to a student.
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import { useColorScheme } from "react-native";

@@ -1,7 +1,8 @@
 // A ready piece to fill in and copy: a few fields, the steps with their texts and tables, and a checklist.
 // Used by the ManyChat bots (screens/bots.tsx) and by the systems (screens/systems.tsx).
 import type { ReactNode } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { Section } from "./grouped-list";
 import { Field, Fields } from "./form";
 import { CheckRow } from "./check-row";

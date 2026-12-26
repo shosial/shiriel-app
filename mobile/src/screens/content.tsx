@@ -1,7 +1,8 @@
 // "התוכן שלי": social management for her own business page, the same way she manages clients.
 // Board (stages), content gantt (by week, Sunday to Saturday), feed (what goes up, as an Instagram grid), and her own campaigns.
 import { useState } from "react";
-import { Text, View, useWindowDimensions } from "react-native";
+import { View, useWindowDimensions } from "react-native";
+import { Text } from "@/components/text";
 import { useRouter } from "expo-router";
 import { Press } from "@/components/press";
 import { Button, Buttons, Done } from "@/components/form";
@@ -28,7 +29,7 @@ function Feed({ all }: { all: ContentItem[] }) {
   const items = all.filter(i => i.stage === "approved" || i.stage === "live").concat(all.filter(i => i.stage === "edited"));
   return (
     <View style={{ paddingHorizontal: 16, gap: 8 }}>
-      <Text style={[type.footnote as any, { color: c.secondaryLabel, paddingHorizontal: 16 }]}>כך ייראה הפיד. לוחצים על פוסט כדי להוסיף קאבר, קישור לסרטון וכיתוב. מה שעוד לא עבר אישור סופי מופיע שקוף.</Text>
+      <Text style={[type.footnote as any, { color: c.secondaryLabel, paddingHorizontal: 16 }]}>כך ייראה הפיד. [לחצי|לחץ|לוחצים] על פוסט כדי להוסיף קאבר, קישור לסרטון וכיתוב. מה שעוד לא עבר אישור סופי מופיע שקוף.</Text>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 2, borderRadius: 14, borderCurve: "continuous", overflow: "hidden" }}>
         {items.map(i => (
           <Press key={i.id} role="link" label={i.title} onPress={() => router.push(`/item/${i.id}`)}>
@@ -118,7 +119,7 @@ function ClientMore() {
     <>
       <Section header="קמפיינים ובוסטים">
         <Row title="בוסטים" subtitle="תקציב חודשי, הוצאה ועלות לליד" sf="flame" md="local_fire_department" href="/cp/boosts" />
-        <Row title="ניתוח קמפיינים" subtitle="מעלים ייצוא מ-Meta, Google או TikTok" sf="chart.bar" md="insights" href="/cp/campaigns" />
+        <Row title="ניתוח קמפיינים" subtitle="[העלי|העלה|מעלים] ייצוא מ-Meta, Google או TikTok" sf="chart.bar" md="insights" href="/cp/campaigns" />
         <Row title="לידים מהקמפיינים" subtitle="קישור קליטה, מקורות ואחוז סגירה" sf="person.2" md="group" href="/cp/leads" />
       </Section>
       <Section header="דוחות">
@@ -148,18 +149,18 @@ export function Content({ forClient }: { forClient?: boolean }) {
   if (!forClient && !useUser().sample) {
     return (
       <Screen back title="התוכן שלי">
-        <Empty sf="square.and.pencil" md="edit_note" title="עוד אין תוכן, מתחילים מרעיון אחד" line="לא צריך לוח תוכן מלא. הצעד הראשון: לדבר כמה דקות על שאלה אחת שלקוחות שואלים, והסטודיו הופך אותה לפוסט, סטורי ותסריט."
+        <Empty sf="square.and.pencil" md="edit_note" title="עוד אין תוכן, [התחילי|התחל|מתחילים] מרעיון אחד" line="לא צריך לוח תוכן מלא. הצעד הראשון: [תדברי|תדבר|לדבר] כמה דקות על שאלה אחת שלקוחות שואלים, והסטודיו הופך אותה לפוסט, סטורי ותסריט."
           action="לסטודיו התוכן" href="/studio" lessonId="organic-1" />
         <Section header="עוד דרכים להתחיל">
           <Row title="אתגר סטורי של שבוע" subtitle="משימה אחת קטנה כל יום, שבעה ימים" href="/story-challenge" />
-          <Row title="לתת לסוכן לכתוב קרוסלה" subtitle="עונים על ארבע שאלות" href="/tool/carousel" />
+          <Row title="לתת לסוכן לכתוב קרוסלה" subtitle="[תעני|תענה|עונים] על ארבע שאלות" href="/tool/carousel" />
         </Section>
       </Screen>
     );
   }
   return (
     <Screen back title={forClient ? client.name : "התוכן שלי"} subtitle={forClient ? `${client.business} · נובמבר` : "ניהול הסושיאל של העסק שלך, בדיוק כמו של לקוח."}>
-      <ActionCard hero title={forClient ? "תוכן ליואב, בסגנון שלו" : "סטודיו תוכן"} sub={forClient ? "שיחה קצרה איתו או עלייך, והסטודיו כותב בקול של העסק שלו" : "מדברים 5 דקות, יוצאים עם ריל, קרוסלה, סטורי ופוסט"}
+      <ActionCard hero title={forClient ? "תוכן ליואב, בסגנון שלו" : "סטודיו תוכן"} sub={forClient ? "שיחה קצרה איתו או עלייך, והסטודיו כותב בקול של העסק שלו" : "[תדברי|תדבר|מדברים] 5 דקות, יוצאים עם ריל, קרוסלה, סטורי ופוסט"}
         sf="mic" md="mic" onPress={() => router.push("/studio")} />
       <Segmented<View4> value={view} onChange={setView}
         options={[{ key: "board", label: "לוח" }, { key: "gantt", label: "גאנט" }, { key: "feed", label: "פיד" }, { key: "track", label: forClient ? "עוד" : "מעקב" }]} />
@@ -194,7 +195,7 @@ export function Content({ forClient }: { forClient?: boolean }) {
               </View>
             ))}
           </Section>
-          <Section header="הקמפיינים שלי" footer="כאן מתכננים, עוקבים ומנתחים. את הקמפיין עצמו מרימים מהמחשב, במנהל המודעות. מעלים קובץ ייצוא פעם בחודש ומקבלים ניתוח עם המלצות.">
+          <Section header="הקמפיינים שלי" footer="כאן מתכננים, עוקבים ומנתחים. את הקמפיין עצמו מרימים מהמחשב, במנהל המודעות. [העלי|העלה|מעלים] קובץ ייצוא פעם בחודש ומקבלים ניתוח עם המלצות.">
             <Row title={myCampaign.name} subtitle={`${shekel(myCampaign.spend)} מתוך ${shekel(myCampaign.budget)} · ${myCampaign.leads} לידים`} value={`${shekel(myCampaign.cpl)} לליד`} sf="chart.bar" md="insights" href="/cp/campaigns" />
             <Row title="קמפיין חדש: תכנון בטלפון" subtitle="מטרה, קהל, תקציב ומודעות, שלב אחרי שלב" sf="square.and.pencil" md="edit_note" tone="blush" onPress={() => {}} />
             <Row title="להרים מהמחשב" subtitle="צ'קליסט מוכן וקישור שנשלח במייל" sf="laptopcomputer" md="laptop" tone="lavender" onPress={() => {}} />

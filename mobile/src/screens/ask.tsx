@@ -3,7 +3,8 @@
 // passes the question to a human mentor (who answers in the app, with a notification); in base it doesn't.
 // Demo: one sample exchange, and the "no material" answer for anything typed.
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
+import { Text, TextInput } from "@/components/text";
 import { Screen } from "@/components/screen";
 import { Icon } from "@/components/icon";
 import { useColors } from "@/theme/colors";

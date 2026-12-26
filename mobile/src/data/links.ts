@@ -7,7 +7,6 @@ export const waNumber = (phone = "") => {
   if (d.length < 9) return "";
   return d.startsWith("972") ? d : d.startsWith("0") ? `972${d.slice(1)}` : d;
 };
-export const whatsappUrl = (text: string, phone?: string) => `https://wa.me/${waNumber(phone)}?text=${encodeURIComponent(text)}`;
 
 // start: "2026-12-28T10:30", Israel time
 export function calendarUrl(title: string, start: string, minutes = 30) {

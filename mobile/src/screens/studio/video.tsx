@@ -6,7 +6,8 @@
 // - "קצב": speed, cutting silences and gentle zoom-ins.
 // One tap ("עריכה אוטומטית") redoes the whole edit; then save to the gallery or send to the content board.
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { Screen } from "@/components/screen";
 import { Segmented } from "@/components/segmented";
 import { Section, Row } from "@/components/grouped-list";
@@ -84,13 +85,13 @@ export function VideoEditor({ id }: { id: string }) {
             {transcript.map((w, i) => {
               const off = cut.has(i);
               return (
-                <Press key={i} onPress={() => toggle(i)} label={off ? `להחזיר "${w.w}"` : `לחתוך "${w.w}"`}>
+                <Press key={i} onPress={() => toggle(i)} label={off ? `[תחזירי|תחזיר|להחזיר] "${w.w}"` : `[תחתכי|תחתוך|לחתוך] "${w.w}"`}>
                   <Text style={{ fontFamily: w.filler ? font.medium : font.regular, fontSize: 18, lineHeight: 28, color: off ? c.tertiaryLabel : c.label, textDecorationLine: off ? "line-through" : "none", backgroundColor: off ? c.fill : "transparent", borderRadius: 14, paddingHorizontal: 2 }}>{w.w}</Text>
                 </Press>
               );
             })}
           </View>
-          <Text style={[type.footnote as any, { color: c.secondaryLabel, paddingHorizontal: 20 }]}>נחתכו {cut.size} מילים. לוחצים על מילה כדי לחתוך אותה מהסרטון, ושוב כדי להחזיר.</Text>
+          <Text style={[type.footnote as any, { color: c.secondaryLabel, paddingHorizontal: 20 }]}>נחתכו {cut.size} מילים. [לחצי|לחץ|לוחצים] על מילה כדי לחתוך אותה מהסרטון, ושוב כדי להחזיר.</Text>
         </>
       )}
 
@@ -130,14 +131,14 @@ export function VideoEditor({ id }: { id: string }) {
           <Section footer={`הקצב בסגנון שלך: ${prof.look.pace}.`}>
             <Row title="לחתוך שתיקות" value={silences ? "פועל" : "כבוי"} onPress={() => setSilences(x => !x)} />
             <Row title="זום עדין במשפטים חשובים" value={zooms ? "פועל" : "כבוי"} onPress={() => setZooms(x => !x)} />
-            <Row title="מוזיקת רקע" value="רגועה, נמוכה" onPress={() => setDone("באפליקציה: בוחרים מתוך ספריית מוזיקה חופשית")} />
+            <Row title="מוזיקת רקע" value="רגועה, נמוכה" onPress={() => setDone("באפליקציה: [בחרי|בחר|בוחרים] מתוך ספריית מוזיקה חופשית")} />
           </Section>
         </>
       )}
 
       <View style={{ height: 1, backgroundColor: c.separator, marginHorizontal: 20 }} />
       <Buttons>
-        <Button flex title="לשמור לגלריה" sf="square.and.arrow.down" md="download" onPress={() => setDone("נשמר בגלריה. מעלים מאינסטגרם או מטיקטוק כשמחליטים")} />
+        <Button flex title="לשמור לגלריה" sf="square.and.arrow.down" md="download" onPress={() => setDone("נשמר בגלריה. [העלי|העלה|מעלים] מאינסטגרם או מטיקטוק כשמחליטים")} />
         <Button outline title="ללוח התוכן" sf="calendar.badge.plus" md="event" onPress={() => setDone("נוסף ל\"ערוך\" בלוח התוכן, עם קישור לסרטון")} />
       </Buttons>
       <Note>הסרטון לא עולה לשום מקום בלי שמחליטים. העריכה נעשית בשרת, אז אפשר לסגור את האפליקציה ולקבל התראה כשמוכן.</Note>

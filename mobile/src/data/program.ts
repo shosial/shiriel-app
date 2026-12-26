@@ -30,7 +30,7 @@ export const meetings: Meeting[] = [
   { number: 7, title: "סטורי ממומן", format: "מפגש",
     goal: "לבנות סטורי ממומן, ולעשות אתגר סטורי: כל יום משימה שקשורה לנושא השבוע.",
     lessonIds: ["organic-5", "paid-6", "organic-4", "organic-3"],
-    extra: { title: "אתגר סטורי של שבוע", subtitle: "שבעה ימים, משימה אחת כל יום, ובסוף בודקים מה עבד", href: "/story-challenge" } },
+    extra: { title: "אתגר סטורי של שבוע", subtitle: "שבעה ימים, משימה אחת כל יום, ובסוף [בדקי|בדוק|בודקים] מה עבד", href: "/story-challenge" } },
   { number: 8, title: "מכירות, חוזים ותמחור", format: "מפגש",
     goal: "לנהל שיחת מכירה, לסגור עם הסכם מסודר, ולקבוע את המחיר שלך.",
     lessonIds: ["sales-1", "sales-3", "sales-4", "packages-3", "management-1"] },

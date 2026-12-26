@@ -1,6 +1,7 @@
 // The parts of a client's folder (spec 3.8), one screen each, with demo numbers for one client.
 import { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "@/components/text";
 import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";
 import { Progress } from "@/components/progress";
@@ -78,7 +79,7 @@ function Campaigns() {
   const r = campaignReport;
   return (
     <Screen back example title="ניתוח קמפיינים" subtitle={`${client.name} · ${r.platform} · נובמבר`}>
-      <Note>{`מעלים פעם בחודש קובץ ייצוא (CSV או אקסל) ממנהל המודעות. הוא נקרא לבד, גם בעברית וגם באנגלית. לניתוח נשלחים רק המספרים, בלי שם הלקוח.`}</Note>
+      <Note>{`[העלי|העלה|מעלים] פעם בחודש קובץ ייצוא (CSV או אקסל) ממנהל המודעות. הוא נקרא לבד, גם בעברית וגם באנגלית. לניתוח נשלחים רק המספרים, בלי שם הלקוח.`}</Note>
       <Section><Row title={r.file} subtitle="הועלה היום" sf="doc" md="description" value="נקרא" valueColor={c.green} /></Section>
       <Bigs>{r.metrics.map(m => <Big key={m.label} value={m.value} label={m.label} sub={m.change} />)}</Bigs>
       <View style={{ paddingHorizontal: 20, gap: 8 }}>
@@ -101,11 +102,11 @@ function Leads() {
     <Screen back example title="לידים מהקמפיינים" subtitle={`${client.name} · נובמבר`}>
       <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 14, padding: 16, gap: 8 }}>
         <Text style={[type.headline as any, { color: c.label }]}>קישור קליטה</Text>
-        <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>מחברים אותו לטופס של פייסבוק, גוגל, Zapier, Make, אלמנטור או לבוט בוואטסאפ, וכל ליד נכנס לכאן לבד.</Text>
+        <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>[תחברי|תחבר|מחברים] אותו לטופס של פייסבוק, גוגל, Zapier, Make, אלמנטור או לבוט בוואטסאפ, וכל ליד נכנס לכאן לבד.</Text>
         <Text selectable style={{ fontFamily: font.num, fontSize: 14, color: c.label, writingDirection: "ltr", textAlign: "right" }}>{l.link}</Text>
         <View style={{ flexDirection: "row", gap: 10 }}>
           <Button outline title="העתקה" onPress={() => setDone("הקישור הועתק")} />
-          <Button outline title="ייבוא מאקסל" onPress={() => setDone("בוחרים קובץ, והלידים נכנסים בלי כפילויות")} />
+          <Button outline title="ייבוא מאקסל" onPress={() => setDone("[בחרי|בחר|בוחרים] קובץ, והלידים נכנסים בלי כפילויות")} />
         </View>
       </View>
       <Done text={done} />
@@ -206,7 +207,7 @@ function Hours() {
 function Platforms() {
   return (
     <Screen back example title="פרטי פלטפורמות" subtitle={client.name}>
-      <Note>שומרים כאן שם משתמש וקישור. סיסמאות לא נשמרות באפליקציה אף פעם.</Note>
+      <Note>[תשמרי|תשמור|שומרים] כאן שם משתמש וקישור. סיסמאות לא נשמרות באפליקציה אף פעם.</Note>
       <Section>{platforms.map(p => <Row key={p.id} title={p.name} subtitle={p.link} value={p.user} />)}</Section>
       <Buttons><Button flex outline title="הוספת פלטפורמה" /></Buttons>
     </Screen>

@@ -1,7 +1,8 @@
 // What the client sees on the approval link: no login, her logo on top, each post with
 // "מאשר" or "צריך תיקון" (with a short note). The real page is built on the server with no scripts.
 import { useState } from "react";
-import { Text, TextInput, View } from "react-native";
+import { View } from "react-native";
+import { Text, TextInput } from "@/components/text";
 import { Screen } from "@/components/screen";
 import { Button, Note } from "@/components/form";
 import { useColors } from "@/theme/colors";

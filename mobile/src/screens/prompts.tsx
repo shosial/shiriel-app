@@ -11,7 +11,7 @@ const prompts = all.filter(p => isOpen(p.lessonId));
 
 export function Prompts() {
   return (
-    <Screen back title="הנחיות מוכנות" subtitle="ממלאים כמה פרטים, מעתיקים, ומדביקים בכלי ה-AI שנוח לך.">
+    <Screen back title="הנחיות מוכנות" subtitle="[תמלאי|תמלא|ממלאים] כמה פרטים, [תעתיקי|תעתיק|מעתיקים], [והדביקי|והדבק|ומדביקים] בכלי ה-AI שנוח לך.">
       {promptGroups.map(g => (
         <Section key={g.key} header={g.label}>
           {prompts.filter(p => p.group === g.key).map(p => <Row key={p.id} title={p.title} subtitle={p.line} href={`/prompt/${p.id}`} />)}
@@ -30,7 +30,7 @@ export function PromptScreen({ id }: { id: string }) {
       <Kit bot={p} checks={p.checks} stepsTitle="מה מעתיקים, ומתי" checksTitle="לפני שמסיימים" />
       <Section header="איך עושים את זה">
         <Row title={lesson.title} subtitle={lesson.teaser} sf="book" md="menu_book" href={`/lesson/${p.lessonId}`} />
-        {p.id === "p-home" ? <Row title="המנהל הפיננסי" subtitle="לרשום הוצאות, ולראות כמה נשאר" sf="shekelsign" md="payments" href="/finance" /> : null}
+        {p.id === "p-home" ? <Row title="המנהל הפיננסי" subtitle="[תרשמי|תרשום|לרשום] הוצאות, [ותראי|ותראה|ולראות] כמה נשאר" sf="shekelsign" md="payments" href="/finance" /> : null}
         <Row title="כל ההנחיות" sf="list.bullet" md="list" href="/prompts" />
       </Section>
     </Screen>

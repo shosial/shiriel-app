@@ -5,6 +5,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { general } from "./address.js";
 
 export const contentDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "mobile", "src", "content");
 
@@ -13,7 +14,7 @@ export function loadDomains() {
   if (!cache) {
     cache = new Map();
     for (const f of readdirSync(contentDir).filter(f => f.endsWith(".json")).sort()) {
-      const d = JSON.parse(readFileSync(path.join(contentDir, f), "utf8"));
+      const d = general(JSON.parse(readFileSync(path.join(contentDir, f), "utf8")));
       cache.set(d.id, d);
     }
   }
@@ -40,7 +41,7 @@ export function loadGuides() {
   if (!guideCache) {
     const dir = path.join(contentDir, "guides");
     guideCache = readdirSync(dir).filter(f => f.endsWith(".json")).sort()
-      .map(f => JSON.parse(readFileSync(path.join(dir, f), "utf8")));
+      .map(f => general(JSON.parse(readFileSync(path.join(dir, f), "utf8"))));
   }
   return guideCache;
 }

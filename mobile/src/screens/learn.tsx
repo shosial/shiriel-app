@@ -1,7 +1,8 @@
 // "ללמוד": every lesson in the order of the ten stages, and the guides. On top, the one lesson to go on with. A stage opens to
 // its core lessons ("במסלול"); the others are folded under them, for going deeper. Search looks through everything.
 import { useState } from "react";
-import { StyleSheet, Text, TextInput, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text, TextInput } from "@/components/text";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import Animated, { FadeIn } from "react-native-reanimated";
@@ -44,7 +45,7 @@ function ContinueCard() {
   ].filter(f => f.key !== "audio" || !(l.visualOnly || isRead(l)));
   return (
     <View style={{ ...heroFill(c), marginHorizontal: 20, borderRadius: 20, borderCurve: "continuous", padding: 20, gap: 16 }}>
-      <Text style={[type.footnote as any, { color: c.heroSub, fontFamily: font.bold }]}>{started ? "ממשיכים מכאן" : "השיעור הבא שלך"}</Text>
+      <Text style={[type.footnote as any, { color: c.heroSub, fontFamily: font.bold }]}>{started ? "[תמשיכי|תמשיך|ממשיכים] מכאן" : "השיעור הבא שלך"}</Text>
       <View style={{ gap: 4 }}>
         <Text style={{ fontFamily: font.display, fontSize: 26, lineHeight: 32, color: c.onHero, writingDirection: "rtl" }}>{l.title}</Text>
         <Text style={[type.subhead as any, { color: c.heroSub }]}>{stage ? `שלב ${stage.number}, ${stage.title}` : l.course}{at ? ` · עצרת ב-${fmt(at)}` : ` · ${minutesText(Math.max(1, Math.round(total(l, "video") / 60)))}`}</Text>
@@ -163,7 +164,7 @@ export function Learn() {
             </View>
           ) : show === "guides" ? list(guides)
             : saved.length ? list(saved)
-            : <Empty sf="bookmark" md="bookmark" title="עוד לא נשמר כלום" line="לוחצים על הסימנייה ליד מדריך, והוא מחכה כאן." />}
+            : <Empty sf="bookmark" md="bookmark" title="עוד לא נשמר כלום" line="[לחצי|לחץ|לוחצים] על הסימנייה ליד מדריך, והוא מחכה כאן." />}
           <Section header="בדרך" footer="השיעורים ברצף, בשמע, עם כפתורים גדולים.">
             <Row title="מצב נסיעה" subtitle={`${audioLessons.length} שיעורים להאזנה`} href="/drive" />
           </Section>

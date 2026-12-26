@@ -18,12 +18,12 @@ export const startOptions: { key: Start; label: string; line: string }[] = [
 type First = { lessonId: string; why: string };
 export const stuckOptions: { key: Stuck; label: string; first: First; later?: First; stage?: number }[] = [
   { key: "begin", label: "לא ברור מאיפה מתחילים", first: { lessonId: "mindset-3", why: "קודם מבינים מה התפקיד שלך מול בעל עסק. משם כל השאר מסתדר." } },
-  { key: "content", label: "התוכן שלי לא מביא פניות", stage: 4, first: { lessonId: "strategy-1", why: "תוכן נתקע לרוב כי לא ברור למי מדברים. מתחילים משם." },
-    later: { lessonId: "organic-6", why: "לפני שמצלמים עוד, מוצאים באיזה שלב אנשים הולכים לאיבוד." } },
+  { key: "content", label: "התוכן שלי לא מביא פניות", stage: 4, first: { lessonId: "strategy-1", why: "תוכן נתקע לרוב כי לא ברור למי מדברים. [התחילי|התחל|מתחילים] משם." },
+    later: { lessonId: "organic-6", why: "לפני שמצלמים עוד, [תמצאי|תמצא|מוצאים] באיזה שלב אנשים הולכים לאיבוד." } },
   { key: "reach", label: "לפנות לעסקים ולהביא לקוחות", first: { lessonId: "strategy-2", why: "קל יותר לפנות כשיש משפט אחד שמסביר מה מציעים." },
-    later: { lessonId: "acquisition-2", why: "מתחילים מהודעה אחת שאפשר לשלוח כבר היום." } },
+    later: { lessonId: "acquisition-2", why: "[התחילי|התחל|מתחילים] מהודעה אחת שאפשר לשלוח כבר היום." } },
   { key: "price", label: "לדבר על מחיר", first: { lessonId: "sales-psychology-3", why: "קל יותר לומר מחיר כשיודעים כמה זה שווה לעסק." } },
-  { key: "camera", label: "להופיע מול מצלמה", stage: 5, first: { lessonId: "mindset-1", why: "בלי חשיפה קשה לבנות עסק יציב, אז לא מחכים לביטחון. מתחילים מסטורי אחד קטן." } },
+  { key: "camera", label: "להופיע מול מצלמה", stage: 5, first: { lessonId: "mindset-1", why: "בלי חשיפה קשה לבנות עסק יציב, אז [אל תחכי|אל תחכה|לא מחכים] לביטחון. [התחילי|התחל|מתחילים] מסטורי אחד קטן." } },
   { key: "tools", label: "הטכנולוגיה והכלים", first: { lessonId: "ai-marketing-3", why: "קודם רואים מה הכלים באמת יודעים לעשות, ומה לא." } },
 ];
 export const minuteOptions = [15, 30, 60, 120];

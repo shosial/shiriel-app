@@ -1,6 +1,7 @@
 // Pieces of the financial manager: choosing one of a few, a line of money with its explanation, and the note about unverified numbers.
 import type { ReactNode } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { Press } from "./press";
 import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";

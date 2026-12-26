@@ -1,7 +1,8 @@
 // The way as a map with ten stations (24.12.2026): the ones behind are solid, "כאן עכשיו" is open with its steps, and the ones
 // ahead say what one leaves them with. A stage outside the user's package shows a lock and opens the packages screen.
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { useRouter, type Href } from "expo-router";
 import Animated, { FadeIn } from "react-native-reanimated";
 import { Press } from "@/components/press";

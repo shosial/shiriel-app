@@ -1,8 +1,10 @@
-// Settings: profile and brand (her logo and color go on reports and client pages), WhatsApp notifications,
+// Settings: how to speak to the user (feminine, masculine, no difference), profile and brand (her logo and color go on reports and client pages), WhatsApp notifications,
 // automatic call recording, Google Drive, data restore, and logging out.
 import { useState } from "react";
-import { Switch, Text, View } from "react-native";
+import { Switch, View } from "react-native";
+import { Text } from "@/components/text";
 import { Screen } from "@/components/screen";
+import { AddressChoice } from "@/components/address-choice";
 import { Section, Row } from "@/components/grouped-list";
 import { Done } from "@/components/form";
 import { useColors } from "@/theme/colors";
@@ -10,6 +12,7 @@ import { font, type } from "@/theme/type";
 import { setLook, useLook } from "@/theme/look";
 import { Icon } from "@/components/icon";
 import { user, useUser } from "@/data/user";
+import { address } from "@/data/address";
 import { mine } from "@/data/mine";
 import { books } from "@/data/books";
 import { path } from "@/data/path";
@@ -36,6 +39,11 @@ export function Settings() {
       <Section header="נתוני דוגמה" footer="כשזה דלוק, המסכים מראים תלמידה לדוגמה בשם מאיה, כדי לראות איך האפליקציה נראית אחרי כמה חודשים. הנתונים שלך נשמרים בצד.">
         <Row title="לראות דוגמה מלאה" accessory={<Switch value={sample} onValueChange={v => user.set({ sample: v })} trackColor={{ true: c.tint, false: c.tertiaryLabel }} thumbColor={c.cell} {...({ activeThumbColor: c.cell } as object)} accessibilityLabel="לראות דוגמה מלאה" />} />
       </Section>
+      <View style={{ paddingHorizontal: 20, gap: 10 }}>
+        <Text accessibilityRole="header" style={[type.section as any, { color: c.label }]}>איך לפנות אליך?</Text>
+        <AddressChoice />
+        <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>כל המסכים, השיעורים לקריאה והודעות שיוצאות בשמך מתחלפים מיד. הסרטונים וההקלטות נשארים כמו שהוקלטו, בלשון רבים.</Text>
+      </View>
       <LookPicker />
       <Section header="אני והמותג שלי" footer="הלוגו והצבע שלך מופיעים בדוחות, בחוזים ובדפים שהלקוחות רואים.">
         <Row title="השם שלי" value={sample ? "מאיה" : name || "עוד לא נכתב"} />
@@ -51,8 +59,8 @@ export function Settings() {
         <Toggle title="תזכורת לדוחות חודשיים (25-27)" />
         <Row title="שעות הודעות" value={ltr("09:00–20:00")} />
       </Section>
-      <Section header="הקלטה אוטומטית של שיחות" footer="מחברים פעם אחת את אפליקציית ההקלטה (Mobile2CRM או CCAgent), וכל שיחה נכנסת לבד. שיחה של פחות מ-45 שניות נשארת אצלך ולא נשלחת לניתוח.">
-        <Row title="הקישור האישי שלי" subtitle="סודי, לא לשתף" value="העתקה" valueColor={c.label} onPress={() => setDone("הקישור הועתק")} />
+      <Section header="הקלטה אוטומטית של שיחות" footer="[תחברי|תחבר|מחברים] פעם אחת את אפליקציית ההקלטה (Mobile2CRM או CCAgent), וכל שיחה נכנסת לבד. שיחה של פחות מ-45 שניות נשארת אצלך ולא נשלחת לניתוח.">
+        <Row title="הקישור האישי שלי" subtitle="סודי, [אל תשתפי|אל תשתף|לא לשתף]" value="העתקה" valueColor={c.label} onPress={() => setDone("הקישור הועתק")} />
         {sample ? <Row title="שיחות קצרות שלא נשלחו" value="3" onPress={() => {}} /> : null}
         <Row title="אני רוצה עזרה בחיבור" sf="questionmark.circle" md="help" onPress={() => setDone("שלחנו בקשה. נחזור בהקדם")} />
       </Section>
@@ -63,7 +71,7 @@ export function Settings() {
       <Section header="הנתונים שלי">
         <Row title="שחזור" subtitle="גרסאות קודמות, מחזירים רק מה שחסר" sf="clock.arrow.circlepath" md="history" onPress={() => setDone("לא חסר כלום. הכול שמור")} />
         <Row title={sure ? "ללחוץ שוב כדי למחוק הכול" : "להתחיל מחדש"} subtitle="מוחק מהמכשיר הזה את התשובות, הלידים, ההתקדמות והכסף שנרשם" sf="arrow.counterclockwise" md="restart_alt" valueColor={c.red}
-          onPress={() => { if (!sure) return setSure(true); mine.reset(); books.reset(); myBots.reset(); myWeeks.reset(); portfolio.reset(); usage.reset(); resetSeen(); path.reset(); user.reset(); }} />
+          onPress={() => { if (!sure) return setSure(true); mine.reset(); books.reset(); myBots.reset(); myWeeks.reset(); portfolio.reset(); usage.reset(); resetSeen(); path.reset(); address.reset(); user.reset(); }} />
         <Row title="ייצוא הכול לאקסל" sf="square.and.arrow.down" md="download" onPress={() => {}} />
       </Section>
       <Done text={done} />

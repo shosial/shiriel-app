@@ -1,7 +1,8 @@
 // All clients at once (docs/client-system.md): how full the month is in hours, this week across every client
 // (stage, who the next step is on, on time / at risk / stuck), the fixed work week, and the message templates.
 // Each client opens their folder: board, gantt, feed and the rest.
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";
 import { Progress } from "@/components/progress";
@@ -19,7 +20,7 @@ function OwnClients() {
   return (
     <Screen back title="ניהול הלקוחות שלי">
       {clients.length ? <Section header={`הלקוחות שלי (${clients.length})`}>{clients.map(l => <Row key={l.id} hand title={l.name} subtitle={l.business} href={`/lead/${l.id}`} />)}</Section>
-        : <Empty sf="person.2" md="group" title="כאן יחכו הלקוחות שלך" line="כשעסק ראשון יגיד כן, מסמנים אותו כ״לקוח״ ברשימת הלידים והוא יופיע כאן. עד אז, הצעד הראשון הוא לדבר עם עסק אחד." action="לרשימת הלידים" href="/leads" lessonId="acquisition-2" />}
+        : <Empty sf="person.2" md="group" title="כאן יחכו הלקוחות שלך" line="כשעסק ראשון יגיד כן, [תסמני|תסמן|מסמנים] אותו כ״לקוח״ ברשימת הלידים והוא יופיע כאן. עד אז, הצעד הראשון הוא לדבר עם עסק אחד." action="לרשימת הלידים" href="/leads" lessonId="acquisition-2" />}
       <Section header="כשיש כבר לקוחות" footer="עובדים לפי סוג עבודה, לא לפי לקוח: כך כמה לקוחות זורמים יחד.">
         {workWeek.map(d => <Row key={d.day} title={`${d.day}: ${d.what}`} subtitle={d.detail} />)}
       </Section>

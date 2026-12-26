@@ -1,6 +1,7 @@
 // The client work system (docs/client-system.md): message templates for every moment with a client, the fixed
 // work week for all clients together, and a demo board of this week across clients with capacity in hours.
-// Templates use {placeholders} that the user fills; the text is plain and general (not feminine only).
+// Templates use {placeholders} that the user fills. The sender speaks in the form of address they chose (data/address.ts):
+// "[מצרפת|מצרף|הנה]", and with no choice in words that fit everyone. The client is always addressed in words that fit everyone.
 
 export type TemplateGroup = "sale" | "start" | "week" | "money" | "hard";
 export const templateGroups: { key: TemplateGroup; label: string }[] = [
@@ -14,15 +15,15 @@ export const templateGroups: { key: TemplateGroup; label: string }[] = [
 export type Template = { id: string; group: TemplateGroup; title: string; when: string; text: string };
 export const templates: Template[] = [
   { id: "call-summary", group: "sale", title: "סיכום שיחת מכירה", when: "באותו יום, שעה אחרי השיחה",
-    text: "היי {שם}, תודה על השיחה היום!\nמה שהבנתי: {המצב היום במילים של הלקוח}.\nהמטרה: {מטרה, עם מספר}.\nמה אני מציע: {החבילה בשורה אחת}.\nהצעת מחיר מסודרת מחכה כאן: {קישור}.\nנדבר ב-{יום ושעה}?" },
+    text: "היי {שם}, תודה על השיחה היום!\nמה שהבנתי: {המצב היום במילים של הלקוח}.\nהמטרה: {מטרה, עם מספר}.\nההצעה שלי: {החבילה בשורה אחת}.\nהצעת מחיר מסודרת מחכה כאן: {קישור}.\nנדבר ב-{יום ושעה}?" },
   { id: "follow-1", group: "sale", title: "מעקב ראשון", when: "יומיים אחרי ההצעה",
     text: "היי {שם}, הספקת לעבור על ההצעה? אם יש משהו שכדאי שאסביר, אני כאן." },
   { id: "follow-2", group: "sale", title: "מעקב שני, עם ערך", when: "שבוע אחרי ההצעה",
     text: "היי {שם}, חשבתי על העסק שלך וראיתי רעיון לסרטון שיכול לעבוד מצוין: {רעיון בשורה}. מה דעתך?" },
   { id: "close-loop", group: "sale", title: "סוגרים את המעגל", when: "שבועיים אחרי ההצעה, אם אין תשובה",
-    text: "היי {שם}, אני מבין שזה אולי לא הזמן הנכון. אם תרצו לחזור לזה, אני כאן ואשמח. בהצלחה בינתיים!" },
+    text: "היי {שם}, [אני מבינה שזה אולי|אני מבין שזה אולי|אולי זה] לא הזמן הנכון. אם יתאים לחזור לזה בהמשך, אני כאן ואשמח. בהצלחה בינתיים!" },
   { id: "contract", group: "sale", title: "שליחת הסכם", when: "מיד אחרי ה״כן״",
-    text: "איזה כיף, {שם}! מצרף את ההסכם שדיברנו עליו, הכול כמו שסיכמנו: {קישור לחתימה}.\nאחרי החתימה והתשלום הראשון נקבע את שיחת הפתיחה." },
+    text: "איזה כיף, {שם}! [אני מצרפת את|אני מצרף את|הנה] ההסכם שדיברנו עליו, הכול כמו שסיכמנו: {קישור לחתימה}.\nאחרי החתימה והתשלום הראשון נקבע את שיחת הפתיחה." },
   { id: "welcome", group: "start", title: "הודעת פתיחה ונוהל עבודה", when: "אחרי חתימה ותשלום",
     text: "ברוכים הבאים, {שם}! כדי שהכול יעבוד חלק:\n• שאלות ועדכונים: כאן בוואטסאפ\n• אישור תוכן: בקישור האישור, כל יום {יום אישורים}\n• קבצים: בתיקייה המשותפת {קישור}\n• שעות מענה: {ימים ושעות}, תשובה תוך יום עבודה. דחוף באמת? להתקשר.\n• עדכון שבועי: כל יום {יום}.\nהצעד הבא: שאלון היכרות קצר {קישור}, ושיחת יעדים ב-{תאריך}." },
   { id: "access", group: "start", title: "בקשת גישה לחשבונות", when: "בשבוע הראשון",
@@ -42,13 +43,13 @@ export const templates: Template[] = [
   { id: "price-up", group: "money", title: "עדכון מחיר", when: "חודש לפני, פעם בשנה",
     text: "היי {שם}, רציתי לעדכן מראש: מ-{תאריך} המחיר החודשי יהיה {מחיר חדש}. זה בגלל {סיבה קצרה, למשל עוד רילס בחודש}. נשמח לדבר על זה אם צריך." },
   { id: "weak-month", group: "hard", title: "חודש חלש", when: "לפני הדוח, לא אחריו",
-    text: "היי {שם}, אני רוצה להגיד בכנות: החודש {מה לא עבד}. מה שלמדנו: {תובנה}. מה עושים עכשיו: {שינוי}. אעדכן אותך כבר בשבוע הבא איך זה הולך." },
+    text: "היי {שם}, חשוב לי להגיד בכנות: החודש {מה לא עבד}. מה שלמדנו: {תובנה}. מה עושים עכשיו: {שינוי}. אעדכן אותך כבר בשבוע הבא איך זה הולך." },
   { id: "scope", group: "hard", title: "בקשה מחוץ לחבילה", when: "כשמבקשים משהו שלא כלול",
     text: "רעיון מעולה! זה לא חלק מהחבילה הנוכחית, אבל אפשר להוסיף את זה ב-{מחיר}, או להחליף את זה במשהו אחר מהחודש. מה מתאים לך?" },
   { id: "after-hours", group: "hard", title: "הודעה אוטומטית אחרי שעות", when: "בוואטסאפ ביזנס, מחוץ לשעות",
     text: "היי! קיבלתי את ההודעה ואחזור אליך מחר עד {שעה}. אם זה דחוף באמת (למשל מודעה עם טעות), אפשר להתקשר." },
   { id: "goodbye", group: "hard", title: "סיום עבודה בטוב", when: "כשלקוח עוזב או שמסיימים",
-    text: "היי {שם}, תודה על התקופה יחד! מצרף סיכום של מה עשינו ואיפה כדאי להמשיך: {קישור}. הגישות שלי יוסרו עד {תאריך}. אם תרצו לחזור, אני כאן." },
+    text: "היי {שם}, תודה על התקופה יחד! [אני מצרפת|אני מצרף|הנה] סיכום של מה עשינו ואיפה כדאי להמשיך: {קישור}. הגישות שלי יוסרו עד {תאריך}. אם יתאים לחזור בהמשך, אני כאן." },
 ];
 
 // the fixed week: one kind of work a day for all clients together

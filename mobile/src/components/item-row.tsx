@@ -1,7 +1,8 @@
 // One item of the library: the cover on the side, the kind in the accent, the title in the serif, length and level,
 // a bookmark, and a lock chip when it is outside the user's package. Rows are divided by hairline rules.
 import { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "@/components/text";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import { Press } from "./press";

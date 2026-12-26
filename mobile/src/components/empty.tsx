@@ -1,5 +1,6 @@
 // An empty screen that helps: why it is empty, the first small step, one clear button, and sometimes a lesson to start from.
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { useRouter, type Href } from "expo-router";
 import { Press } from "./press";
 import { Icon } from "./icon";
