@@ -1,5 +1,7 @@
-// A small store shared by the screens. On the web it is also kept in the browser (localStorage), on this device only,
-// so a refresh keeps what the user filled in. On iPhone/Android it lives in memory until the server exists.
+// A small store shared by the screens. Everything the user fills in is kept on this device only, under localStorage:
+// the browser's own on the web, and on iPhone/Android the same API backed by SQLite (expo-sqlite), so closing the app
+// keeps it. Moving to another device still needs the server.
+import "expo-sqlite/localStorage/install";
 import { useSyncExternalStore } from "react";
 
 const PREFIX = "si:";
