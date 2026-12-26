@@ -41,7 +41,7 @@ export function Plans() {
   const c = useColors();
   const [asked, setAsked] = useState<string>();
   return (
-    <Screen back title="החבילות" subtitle="אותו מסלול מלא בכל החבילות. ההבדל הוא מי לצידך.">
+    <Screen back title="החבילות" subtitle="מהאפס ללקוח ראשון, צעד אחד ביום. ההבדל בין החבילות הוא מי לצידך.">
       {plans.map(p => {
         const mine = !!p.recommended; // the black card
         return (

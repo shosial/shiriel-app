@@ -98,7 +98,7 @@ function StageCard({ stage, number, here, done }: { stage: TrainingStage; number
           <View style={{ flex: 1, gap: 2 }}>
             <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{`שלב ${number}`}{here ? " · כאן עכשיו" : ""}</Text>
             <Text style={[type.title3 as any, { color: c.label, writingDirection: "rtl" }]}>{stage.title}</Text>
-            <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{finished ? `${outOf(finished, ids.length)} שיעורי ליבה` : lessonsText(ids.length)}</Text>
+            <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{finished ? `${outOf(finished, ids.length)} שיעורי ליבה` : stage.promise}</Text>
           </View>
           <Icon sf={open ? "chevron.up" : "chevron.down"} md={open ? "expand_less" : "expand_more"} size={22} color={c.secondaryLabel} />
         </View>

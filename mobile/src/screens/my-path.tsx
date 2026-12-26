@@ -61,7 +61,7 @@ export function MyPath() {
       </Section>
       <Streak />
       <Section header="תכנית הליווי">
-        <Row title={meetingsText(meetings.length)} subtitle="ולכל מפגש, השיעורים שלו" href="/program" />
+        <Row title={meetingsText(meetings.length)} subtitle="מאפיון העסק שלך ועד שיחת המכירה" href="/program" />
         <Row title="אתגר סטורי של שבוע" subtitle="משימה אחת קטנה כל יום" href="/story-challenge" />
       </Section>
     </Screen>

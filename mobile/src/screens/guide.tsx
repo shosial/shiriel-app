@@ -5,6 +5,7 @@ import { Linking, Pressable, Text, View } from "react-native";
 import { Screen } from "@/components/screen";
 import { Section as Group, Row } from "@/components/grouped-list";
 import { Icon } from "@/components/icon";
+import { Story } from "@/components/story";
 import { findGuide, type GuideSection } from "@/content/guides";
 import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
@@ -24,6 +25,7 @@ export function GuideScreen({ id }: { id: string }) {
         <Text style={{ fontFamily: font.bold, fontSize: 15, color: c.accent, paddingHorizontal: 20, marginTop: -12 }}>{ticked} מתוך {total} סומנו</Text>
       ) : null}
       {g.sections.map((s, si) => <Section key={si} s={s} si={si} done={done} toggle={k => setDone(d => ({ ...d, [k]: !d[k] }))} />)}
+      <Story guide={g.title} />
       {g.sources.length ? (
         <View style={{ paddingHorizontal: 20, gap: 6 }}>
           <Text style={[type.footnote as any, { color: c.secondaryLabel, fontFamily: font.bold }]}>מקורות · עודכן {g.updated.split("-").reverse().join(".")}</Text>

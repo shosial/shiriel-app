@@ -60,6 +60,8 @@ Users get access after paying (Morning payment page → email added to the allow
   The brand facing the user is Si only ("העוזר של Si", "סוכני Si"): never name the model or its maker on a screen.
   Exposure is part of the method (Shiriel, 24.12.2026): a stable business needs a face people know. Content and agents may start small
   (hands, screen, voice) but never teach carousels or faceless content as a replacement for showing up. Tested in `test/agents.test.js`.
+  Speak of the change, not of the features (Shiriel, 26.12.2026): "מהאפס ללקוח ראשון, צעד אחד ביום", never "76 lessons and 7 agents". It names the way, and is
+  never a promise. Every guide ends with Shiriel's three questions (`components/story.tsx`); answers are published only with the writer's permission.
   Never invent testimonials, results or market prices; examples are marked as examples.
   Packages (`src/data/plans.ts`, `docs/packages.md`): prices from Shiriel (24.12.2026), always the founders' price WITH the regular price after it and the total. No free package: only the diagnosis and the guides are free. All content is open in every package; only the people features lock.
   Si's assistant has a daily and a monthly quota (`data/usage.ts`), always shown, with a word at 80%. Only a real answer is counted, never "אין לי חומר".
