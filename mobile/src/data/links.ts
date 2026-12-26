@@ -34,3 +34,6 @@ export function parseWhen(date: string, time: string, today: string): string | u
 // the open site; files for download live in mobile/public/files and are published with it
 export const siteUrl = "https://shosial.github.io/shiriel-app";
 export const businessFile = { empty: `${siteUrl}/files/si-business.xlsx`, example: `${siteUrl}/files/si-business-example.xlsx` };
+
+// Shiriel's business number, the one on the public site
+export const shirielPhone = "0502411710";

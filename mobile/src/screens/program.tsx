@@ -7,9 +7,8 @@ import { player } from "./lesson/player";
 
 export function Program() {
   const router = useRouter();
-  const count = meetings.reduce((n, m) => n + m.lessonIds.length, 0);
   return (
-    <Screen back title="תכנית הליווי" subtitle={`${meetings.length} מפגשים, ולכל מפגש השיעורים שלו באפליקציה · ${count} שיעורים`}>
+    <Screen back title="תכנית הליווי" subtitle={`${meetings.length} מפגשים, ומכל אחד יוצאים עם צעד קדימה בעסק שלך`}>
       {meetings.map(m => (
         <Section key={m.number} header={`מפגש ${m.number} · ${m.title}`} footer={[m.goal, m.format, m.note].filter(Boolean).join(" · ")}>
           {meetingLessons(m).map(l => (
