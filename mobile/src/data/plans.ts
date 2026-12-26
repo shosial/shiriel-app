@@ -16,7 +16,7 @@ export type Plan = {
 
 export const plans: Plan[] = [
   {
-    id: "base", name: "בסיס", line: "האפליקציה, עם כל התוכן", price: 197, founders: 127, foundersMonths: 12,
+    id: "base", name: "בסיס", line: "הדרך מאפס אל לקוח ראשון, צעד אחד ביום", price: 197, founders: 127, foundersMonths: 12,
     note: "לקוח אחד שמשלם 2,000 עד 3,000 ₪ בחודש מכסה שנה שלמה במחיר המייסדים. זה חשבון, לא הבטחה.",
     includes: [
       "כל המסלול: עשרה שלבים, ונכס לתיק העבודות מכל שלב",
@@ -56,7 +56,7 @@ export const free = [
   { title: "אבחון קצר", line: "ארבע שאלות, ובסוף: מאיפה מתחילים ומה הצעד הראשון" },
   { title: "המדריכים החינמיים", line: "כל מדריך פותר דבר אחד קטן" },
 ];
-export const paid = "במנוי נמצא כל השאר: המסלול המלא, משימה לכל יום, מעקב, כלים וסוכנים. בחבילת מלווה יש גם קהילה ומנטור.";
+export const paid = "במנוי: בכל יום ברור מה עושים עכשיו בדרך אל לקוח ראשון, ורואים מה כבר נעשה. בחבילת מלווה יש גם אנשים לצידך: קהילה ומנטור.";
 // ten places and no end date (Shiriel, 24.12.2026). The counting itself belongs to the server, when joining opens
 export const foundersPlaces = 10;
 export const foundersTerms = [
