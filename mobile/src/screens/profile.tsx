@@ -2,7 +2,8 @@
 // (milestones, money, saved), the people around me (community, weekly lives, mentor, 1:1), and settings.
 // The people parts are what the packages differ in: outside the user's package they show a lock chip
 // and open a taste of what is inside (screens/together.tsx). Content is never locked.
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";
 import { Avatar } from "@/components/app-header";

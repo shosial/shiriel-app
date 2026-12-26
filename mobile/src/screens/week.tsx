@@ -1,6 +1,7 @@
 // "נושא השבוע": the weekly sheet to fill in (data/trend-week.ts), one day at a time, and the earlier weeks with what they brought.
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { Screen } from "@/components/screen";
 import { Segmented } from "@/components/segmented";
 import { Section, Row } from "@/components/grouped-list";

@@ -1,7 +1,8 @@
 // "יומן ושיחות שקבעתי": upcoming meetings (from the booking link or added by hand), WhatsApp reminders
 // a day before and half an hour before, and a personal calendar feed for Google/Apple without permissions.
 import { useState } from "react";
-import { Text, View, StyleSheet } from "react-native";
+import { View, StyleSheet } from "react-native";
+import { Text } from "@/components/text";
 import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";
 import { Field, Fields, Button, Buttons, Done, Note } from "@/components/form";
@@ -33,7 +34,7 @@ export function Calendar() {
   const days = [...new Set(meetings.map(m => m.day))];
   return (
     <Screen back title="יומן" subtitle={sample ? "השיחות והפגישות שלך. תזכורת בוואטסאפ יום לפני וחצי שעה לפני." : undefined}>
-      {!meetings.length && !adding ? <Empty sf="calendar" md="event" title="היומן פנוי" line="הצעד הראשון: לקבוע שיחה קצרה עם עסק אחד. רושמים אותה כאן, ובלחיצה היא נכנסת גם ליומן גוגל." action="לקבוע שיחה" onPress={() => { setAdding(true); setDone(undefined); }} lessonId="sales-1" /> : null}
+      {!meetings.length && !adding ? <Empty sf="calendar" md="event" title="היומן פנוי" line="הצעד הראשון: [קבעי|קבע|לקבוע] שיחה קצרה עם עסק אחד. [תרשמי|תרשום|רושמים] אותה כאן, ובלחיצה היא נכנסת גם ליומן גוגל." action="לקבוע שיחה" onPress={() => { setAdding(true); setDone(undefined); }} lessonId="sales-1" /> : null}
       {days.map(d => (
         <View key={d} style={{ gap: 4 }}>
           <Text style={[type.headline as any, { color: c.label, fontFamily: font.display, fontSize: 21, paddingHorizontal: 20 }]}>{d}</Text>
@@ -70,8 +71,8 @@ export function Calendar() {
       {error && adding ? <Text style={[type.callout as any, { color: c.red, paddingHorizontal: 20 }]}>{error}</Text> : null}
       <Done text={done} />
 
-      {sample ? <Section header="היומן שלך בטלפון" footer="בלי לתת הרשאות לחשבון: מוסיפים פעם אחת את הקישור, וכל שיחה חדשה נכנסת לבד ליומן של גוגל או של אפל.">
-        <Row title="הוספה ליומן גוגל" sf="calendar.badge.plus" md="event" onPress={() => setDone("הקישור הועתק. מדביקים אותו ביומן גוגל ← הוספת יומן ← מכתובת URL")} />
+      {sample ? <Section header="היומן שלך בטלפון" footer="בלי לתת הרשאות לחשבון: [הוסיפי|הוסף|מוסיפים] פעם אחת את הקישור, וכל שיחה חדשה נכנסת לבד ליומן של גוגל או של אפל.">
+        <Row title="הוספה ליומן גוגל" sf="calendar.badge.plus" md="event" onPress={() => setDone("הקישור הועתק. [הדביקי|הדבק|מדביקים] אותו ביומן גוגל ← הוספת יומן ← מכתובת URL")} />
         <Row title="הוספה ליומן של אפל" sf="calendar.badge.plus" md="event" onPress={() => setDone("נפתח היומן של אפל עם המינוי")} />
       </Section> : null}
       <Section>

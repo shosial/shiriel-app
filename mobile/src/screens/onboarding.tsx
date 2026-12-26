@@ -2,13 +2,16 @@
 // First how it works: the student builds a business of their own (Shiriel's words). Then the first step in building it:
 // four questions, one per screen: where they start, what is most stuck now, how much time a day, and the goal in their
 // own words. Then the path is built in front of them, stage by stage, from the answers, down to today's first task.
+// With the name comes how to speak to them: feminine, masculine or no difference (26.12.2026, data/address.ts).
 // The name is optional and stays on the device. "לראות דוגמה מלאה" opens the app with the sample student's data.
 import { useState } from "react";
-import { ScrollView, Text, TextInput, View } from "react-native";
+import { ScrollView, View } from "react-native";
+import { Text, TextInput } from "@/components/text";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import Animated, { FadeIn, FadeInDown } from "react-native-reanimated";
 import { Press, tap } from "@/components/press";
+import { AddressChoice } from "@/components/address-choice";
 import { Button } from "@/components/form";
 import { HowItWorks } from "@/components/own-business";
 import { useColors, heroFill } from "@/theme/colors";
@@ -61,9 +64,9 @@ function Built({ a, name, onDone, edit }: { a: PathAnswers; name: string; onDone
           <Text style={[type.callout as any, { color: c.heroSub }]}>{`${stepKind[step.kind]}${step.minutes ? ` · ${minutesText(step.minutes)}` : ""}`}</Text>
           {step.first ? <Text style={[type.callout as any, { color: c.onHero, writingDirection: "rtl" }]}>{step.first}</Text> : null}
         </View>
-        <Press onPress={onDone} label={edit ? "חזרה למסלול" : "מתחילים"}>
+        <Press onPress={onDone} label={edit ? "חזרה למסלול" : "[התחילי|התחל|מתחילים]"}>
           <View style={{ backgroundColor: c.cta, borderRadius: 14, paddingVertical: 15, alignItems: "center" }}>
-            <Text style={[type.headline as any, { color: c.onCta, fontSize: 18 }]}>{edit ? "חזרה למסלול" : "מתחילים"}</Text>
+            <Text style={[type.headline as any, { color: c.onCta, fontSize: 18 }]}>{edit ? "חזרה למסלול" : "[התחילי|התחל|מתחילים]"}</Text>
           </View>
         </Press>
       </Animated.View>
@@ -134,6 +137,11 @@ export function Onboarding({ edit }: { edit?: boolean }) {
           <View style={{ gap: 8 }}>
             <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>איך לקרוא לך? (לא חובה)</Text>
             <TextInput value={name} onChangeText={setName} accessibilityLabel="השם שלי" placeholder="שם פרטי" placeholderTextColor={c.tertiaryLabel} style={input} maxLength={30} />
+          </View>
+          <View style={{ gap: 8 }}>
+            <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>איך לפנות אליך?</Text>
+            <AddressChoice />
+            <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>אפשר לשנות בכל רגע בהגדרות.</Text>
           </View>
         </Animated.View>
       ) : step === 4 ? <Built a={a} name={name.trim()} onDone={finish} edit={edit} /> : (

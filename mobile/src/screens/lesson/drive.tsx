@@ -2,7 +2,8 @@
 // It plays the course in a row: at the end of a lesson it goes on to the next one by itself,
 // and it always continues from where it stopped. Visual lessons (lesson.visualOnly) are skipped: they need the screen. (Real app: background play and the lock screen.)
 import { useEffect } from "react";
-import { Text, useWindowDimensions, View } from "react-native";
+import { useWindowDimensions, View } from "react-native";
+import { Text } from "@/components/text";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Press } from "@/components/press";
@@ -92,7 +93,7 @@ export function Drive() {
 
       <View style={{ borderTopWidth: 1, borderTopColor: "rgba(243,236,227,0.12)", paddingTop: 16, gap: 4 }}>
         <Text style={{ fontFamily: font.bold, fontSize: 16, color: ink }}>
-          {rest.length ? `ממשיכים ברצף: עוד ${lessonsText(rest.length)}, ${restMin} דק'` : "זה השיעור האחרון ברצף"}
+          {rest.length ? `[תמשיכי|תמשיך|ממשיכים] ברצף: עוד ${lessonsText(rest.length)}, ${restMin} דק'` : "זה השיעור האחרון ברצף"}
         </Text>
         <Text style={{ fontFamily: font.regular, fontSize: 15, color: soft }}>
           {rest.length ? `אחר כך: ${rest[0].title}. ` : ""}עצרתם? בפעם הבאה ממשיכים בדיוק מכאן.

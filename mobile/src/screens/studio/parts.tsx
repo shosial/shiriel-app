@@ -1,6 +1,7 @@
 // Small pieces shared by the studio screens: a chip, a chat bubble, a style-match badge and a 1-5 scale.
 import type { ReactNode } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "@/components/text";
 import { Press } from "@/components/press";
 import { Icon } from "@/components/icon";
 import { useColors } from "@/theme/colors";

@@ -1,7 +1,8 @@
 // "בדיקת קמפיין": five numbers in, one answer out, on the phone and without the server. What is typed stays on the screen only.
 // Real numbers straight from the ad accounts need the server and a connection for each student; until then they are typed.
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { Segmented } from "@/components/segmented";
 import { Fields, Field } from "@/components/form";
 import { Section, Row } from "@/components/grouped-list";
@@ -23,7 +24,7 @@ export function CampaignCheck() {
   return (
     <>
       <Segmented options={[{ key: "on", label: "רץ עכשיו" }, { key: "off", label: "הסתיים" }]} value={running ? "on" : "off"} onChange={v => setRunning(v === "on")} />
-      <Fields header="המספרים של הקמפיין" footer="אפשר לבדוק קמפיין שלך או של לקוח. אם זה קמפיין של לקוח, כותבים כמה שילמו לו.">
+      <Fields header="המספרים של הקמפיין" footer="אפשר לבדוק קמפיין שלך או של לקוח. אם זה קמפיין של לקוח, [כתבי|כתוב|כותבים] כמה שילמו לו.">
         <Field label="כמה יצא על הפרסום" placeholder="₪" onChange={set("spent")} />
         <Field label="כמה אנשים פנו" placeholder="ממנהל המודעות" onChange={set("leads")} />
         <Field label="כמה מהם סגרו" placeholder="0 זה גם מספר" onChange={set("closed")} />

@@ -1,7 +1,8 @@
 // The idea the whole path stands on (Shiriel, 24.12.2026): the student builds a business of their own, and it is their first
 // client. HowItWorks is the first screen a new user sees, before the questions: the five stations of the method, from Shiriel's
 // brief, so change them only with Shiriel. OwnBusiness is the short reminder above the map in "המסלול שלי".
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
 

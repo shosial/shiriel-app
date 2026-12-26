@@ -4,7 +4,8 @@
 // the file. Hebrew captions are drawn by the app under the video, right to left, and can be turned off.
 // Lessons without files keep the drawn frame and the timer, until they are produced.
 import { useEffect, useMemo, useRef } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { createVideoPlayer, VideoView } from "expo-video";
 import { cueAt, lessonMedia, type MediaTrack } from "@/content/media";
 import { font } from "@/theme/type";

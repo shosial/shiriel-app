@@ -1,13 +1,16 @@
 // "העתקה": copies a text. In the browser straight to the clipboard; on the phone, or when the browser blocks it, the share sheet
 // opens, where copy is the first option (no extra package for one button).
 import { useState } from "react";
-import { Platform, Share, Text, View } from "react-native";
+import { Platform, Share, View } from "react-native";
+import { Text } from "@/components/text";
 import { Press } from "./press";
 import { Icon } from "./icon";
 import { useColors } from "@/theme/colors";
+import { say } from "@/data/address";
 import { font } from "@/theme/type";
 
-async function copy(text: string) {
+async function copy(raw: string) {
+  const text = say(raw);
   if (Platform.OS === "web") {
     try { await navigator.clipboard.writeText(text); return "הועתק"; } catch { return "לא הצלחתי להעתיק. אפשר לסמן את הטקסט"; }
   }

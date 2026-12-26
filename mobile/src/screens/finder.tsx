@@ -1,5 +1,6 @@
 // "מאתר עסקים שצריכים אותך": the manual method now, and what the automatic finder will do (data/finder.ts).
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import * as Linking from "expo-linking";
 import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";
@@ -27,7 +28,7 @@ export function Finder() {
         <Row title="לרשום את העסקים שמצאתי" subtitle="ברשימת הלידים שלך" sf="person.crop.circle.badge.plus" md="person_add" href="/leads" />
       </Section>
       <Part {...finder.paid} />
-      {finderReady ? null : <Note>החיפוש האוטומטי עוד לא נבנה, ולכן עדיין לא פועל. בינתיים מוצאים עסקים בשיטה הידנית.</Note>}
+      {finderReady ? null : <Note>החיפוש האוטומטי עוד לא נבנה, ולכן עדיין לא פועל. בינתיים [תמצאי|תמצא|מוצאים] עסקים בשיטה הידנית.</Note>}
     </Screen>
   );
 }

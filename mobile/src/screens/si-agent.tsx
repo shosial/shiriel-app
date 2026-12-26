@@ -1,7 +1,8 @@
 // One Si agent: what it makes, a box for each thing it needs, one button, and the lesson that teaches the same work.
 // The agents run on the server, which is not connected yet, so the button says so instead of pretending to answer.
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { useRouter } from "expo-router";
 import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";

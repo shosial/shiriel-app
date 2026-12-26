@@ -5,7 +5,8 @@ built on the "recruitment app" of the academy (shosial/recruitment-app, which st
 Users get access after paying (Morning payment page → email added to the allowed list), then log in with email + one-time code.
 
 ## Must keep
-- Hebrew, RTL, Israel time (Asia/Jerusalem), week = Sunday to Saturday. UI text speaks to ONE person, in words that fit women and men (since 24.12.2026: "שלך", "לך", infinitive; never "אתם/שלכם", never masculine or feminine only), simple and conversational. The recorded lessons still speak in the plural.
+- Hebrew, RTL, Israel time (Asia/Jerusalem), week = Sunday to Saturday. UI text speaks to ONE person, simple and conversational, in the form the user chose (26.12.2026): feminine, masculine, or "בלי הבדל", the default, in words that fit women and men ("שלך", "לך", infinitive; never "אתם/שלכם"). The recorded lessons stay in the plural.
+- Forms of address (`mobile/src/data/address.ts`): a sentence that speaks to the user carries its forms inside it, `[בחרי|בחר|בוחרים]`, or two parts when feminine and masculine are written the same, `[שלך|שלכם]`; the last part is the wording for everyone. Take `Text`/`TextInput` from `@/components/text`, never from react-native; text that leaves the screen goes through `say()`. Short button labels stay in the infinitive. In lessons, `say`/`audioOnly` are the recording and never change; the forms go in `read`/`audioRead`. Not in: "איך זה עובד", the business finder, prompts to copy, and texts addressed to clients. Tested in `test/address.test.js`.
 - Split by area from day one: one routes file per area in `src/routes/`, one schema file per area in `src/db/schema/`
   (`999-lockdown.sql` stays last), one front-end module per area in `public/js/`. Never grow one giant file.
 - Security from day one: `/api` closed by default (`src/http/security.js`), cross-site writes get 403,

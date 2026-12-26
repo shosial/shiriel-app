@@ -2,7 +2,8 @@
 // the client opens (reads, writes a name, signs with a finger). Saved: signature, time, IP and a fingerprint
 // (SHA-256) of the wording. Sending opens HER WhatsApp with a ready message.
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
+import { Text, TextInput } from "@/components/text";
 import { Press } from "@/components/press";
 import { useRouter } from "expo-router";
 import { Screen } from "@/components/screen";
@@ -21,12 +22,12 @@ export function Contracts() {
   if (!useUser().sample) {
     return (
       <Screen back title="חוזים והצעות מחיר">
-        <Empty sf="signature" md="draw" title="עוד אין חוזים" line="אחרי שעסק אומר כן, שולחים מכאן הסכם קצר והוא חותם בטלפון. כדאי לקרוא את הנוסח כבר עכשיו, כדי שיהיה מוכן." action="לראות את הנוסח" href="/contract/k3" lessonId="sales-4" />
+        <Empty sf="signature" md="draw" title="עוד אין חוזים" line="אחרי שעסק אומר כן, [שלחי|שלח|שולחים] מכאן הסכם קצר והוא חותם בטלפון. כדאי לקרוא את הנוסח כבר עכשיו, כדי שיהיה מוכן." action="לראות את הנוסח" href="/contract/k3" lessonId="sales-4" />
       </Screen>
     );
   }
   return (
-    <Screen back title="חוזים והצעות מחיר" subtitle="שולחים, הלקוח חותם בטלפון, ומגיעה הודעה.">
+    <Screen back title="חוזים והצעות מחיר" subtitle="[שלחי|שלח|שולחים], הלקוח חותם בטלפון, ומגיעה הודעה.">
       <Buttons>
         <Button flex title="חוזה חדש" sf="plus" md="add" onPress={() => router.push("/contract/k3")} />
       </Buttons>
@@ -67,7 +68,7 @@ function ClauseEditor({ initial, locked, onSaved }: { initial: string[]; locked?
     <View style={{ paddingHorizontal: 16, gap: 8 }}>
       <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", paddingHorizontal: 4 }}>
         <Text style={[type.headline as any, { color: c.label, fontFamily: font.display, fontSize: 21 }]}>הנוסח</Text>
-        {!locked ? <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>לוחצים על סעיף כדי לערוך</Text> : null}
+        {!locked ? <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>[לחצי|לחץ|לוחצים] על סעיף כדי לערוך</Text> : null}
       </View>
       <View style={{ backgroundColor: c.cell, borderRadius: 14, overflow: "hidden" }}>
         {clauses.map((t, i) => (
@@ -76,7 +77,7 @@ function ClauseEditor({ initial, locked, onSaved }: { initial: string[]; locked?
               <>
                 <Text style={{ fontFamily: font.num, color: c.secondaryLabel }}>סעיף {i + 1}</Text>
                 <TextInput defaultValue={t} onChangeText={v => update(i, v)} multiline autoFocus accessibilityLabel={`סעיף ${i + 1}`}
-                  placeholder="לכתוב את הסעיף. שדות משתנים בסוגריים, למשל {שם הלקוח}" placeholderTextColor={c.tertiaryLabel}
+                  placeholder="[כתבי|כתוב|לכתוב] את הסעיף. שדות משתנים בסוגריים, למשל {שם הלקוח}" placeholderTextColor={c.tertiaryLabel}
                   style={[type.callout as any, { color: c.label, minHeight: 70, textAlign: "right", textAlignVertical: "top", backgroundColor: c.cell, borderRadius: 14, padding: 10 }]} />
                 <View style={{ flexDirection: "row", gap: 16, flexWrap: "wrap" }}>
                   <Small t="סיום" onPress={() => setEditing(null)} />
@@ -119,7 +120,7 @@ export function ContractEdit({ id }: { id: string }) {
         <Field label="תאריך התחלה" value="01.12.26" last />
       </Fields>
       {k.status !== "signed" ? (
-        <Section header="בחירת נוסח" footer="בוחרים נוסח, ואז אפשר לערוך כל סעיף.">
+        <Section header="בחירת נוסח" footer="[בחרי|בחר|בוחרים] נוסח, ואז אפשר לערוך כל סעיף.">
           {contractTemplates.map(t => (
             <Row key={t.id} title={t.name} onPress={() => setTpl(t.id)}
               accessory={tpl === t.id ? <Text style={{ fontFamily: font.medium, fontSize: 15, color: c.secondaryLabel }}>נבחר</Text> : undefined} />
@@ -154,17 +155,17 @@ export function Sign() {
           <Text key={i} style={[type.callout as any, { color: c.label }]}>{i + 1}. {t.replace("{שם העסק}", "סטודיו פילאטיס").replace("{מחיר}", "3,500").replace("{תאריך התחלה}", "01.12.26")}</Text>
         ))}
       </View>
-      {sent ? <Done text="החוזה נחתם. עותק נשלח אלייך במייל" /> : (
+      {sent ? <Done text="החוזה נחתם. עותק נשלח אליך במייל" /> : (
         <>
           <Fields header="חתימה">
-            <Field label="שם מלא" placeholder="כתבי את שמך" onChange={setName} last />
+            <Field label="שם מלא" placeholder="שם פרטי ושם משפחה" onChange={setName} last />
           </Fields>
           <Pressable onPress={() => setSigned(true)} accessibilityRole="button" accessibilityLabel="חתימה"
             style={{ marginHorizontal: 20, height: 130, backgroundColor: c.cell, borderRadius: 14, borderWidth: 1, borderStyle: "dashed", borderColor: c.separator, alignItems: "center", justifyContent: "center" }}>
             {signed ? <Text style={{ fontFamily: font.medium, fontSize: 28, color: c.label }}>{name || "נועה כהן"}</Text>
               : <Text style={[type.subhead as any, { color: c.tertiaryLabel }]}>לחתום כאן באצבע</Text>}
           </Pressable>
-          <Buttons><Button flex title="אני מאשרת וחותמת" onPress={() => signed && setSent(true)} /></Buttons>
+          <Buttons><Button flex title="אישור וחתימה" onPress={() => signed && setSent(true)} /></Buttons>
         </>
       )}
     </Screen>

@@ -1,6 +1,7 @@
 // "המסלול שלי": the goal in the user's own words, then the way to it as a map of ten stations (24.12.2026), what is already
 // in hand (portfolio, practice, milestones), the week, and the mentoring program. Lessons are looked for in "ללמוד".
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { useRouter } from "expo-router";
 import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";
@@ -56,7 +57,7 @@ export function MyPath() {
       </View>
       <Section header="מה שנשאר ביד">
         <Row title="תיק העבודות שלי" subtitle="מה שמראים לבעל עסק" value={outOf(assetsReady, assetsTotal)} href="/portfolio" />
-        <Row title="תרגילי החלטה" subtitle="מאבחנים עסק ומחליטים מה עושים מחר" href="/practice" />
+        <Row title="תרגילי החלטה" subtitle="[תאבחני|תאבחן|מאבחנים] עסק [ותחליטי|ותחליט|ומחליטים] מה עושים מחר" href="/practice" />
         <Row title="ציוני דרך" value={earned ? outOf(earned, milestones.length) : undefined} href="/milestones" />
       </Section>
       <Streak />

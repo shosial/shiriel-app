@@ -1,7 +1,8 @@
 // Form pieces in the brand style: a labeled field (one line or several), a black button and an outline button,
 // and a quiet note. Used by every edit screen (content item, contract, quote, booking, invoice…).
 import type { ReactNode } from "react";
-import { StyleSheet, Text, TextInput, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text, TextInput } from "@/components/text";
 import { Press } from "./press";
 import { Icon } from "./icon";
 import { useColors } from "@/theme/colors";

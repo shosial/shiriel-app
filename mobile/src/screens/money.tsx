@@ -2,7 +2,8 @@
 // month (the current one in the accent), who pays every month and who still has to pay, and adding income
 // that did not come through an invoice. Sample data; the real numbers come from invoices and clients.
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";
 import { Field, Fields, Button, Buttons, Done } from "@/components/form";
@@ -53,7 +54,7 @@ export function Money() {
   const left = Math.max(0, (goal ?? 0) - now.total);
   return (
     <Screen back title="הכסף שלי" subtitle={goal ? `היעד: ${shekel(goal)} בחודש${by ? ` עד ${by}` : ""}` : undefined}>
-      {empty ? (adding ? null : <Empty sf="shekelsign" md="payments" title="ההכנסה הראשונה תופיע כאן" line="עוד לא נרשם כסף, וככה מתחילים כולם. הצעד הראשון: לקבוע מחיר לחבילה אחת קטנה, ולהציע אותה לעסק אחד." action="להוסיף הכנסה" onPress={() => { setAdding(true); setDone(undefined); }} lessonId="management-1" />) : <><View style={{ paddingHorizontal: 20, gap: 8 }}>
+      {empty ? (adding ? null : <Empty sf="shekelsign" md="payments" title="ההכנסה הראשונה תופיע כאן" line="עוד לא נרשם כסף, וככה מתחילים כולם. הצעד הראשון: [קבעי|קבע|לקבוע] מחיר לחבילה אחת קטנה, [והציעי|והצע|ולהציע] אותה לעסק אחד." action="להוסיף הכנסה" onPress={() => { setAdding(true); setDone(undefined); }} lessonId="management-1" />) : <><View style={{ paddingHorizontal: 20, gap: 8 }}>
         <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>{now.month}, עד עכשיו</Text>
         <Text selectable style={{ fontFamily: font.numLight, fontSize: 64, lineHeight: 70, color: c.label, writingDirection: "ltr", textAlign: "right" }}>{shekel(now.total)}</Text>
         {goal ? <><View style={{ height: 4, backgroundColor: c.fill, flexDirection: "row" }}>
@@ -65,7 +66,7 @@ export function Money() {
       </View>
       <Bars /></>}
       {entries.length ? <Section header="מה נרשם">{[...entries].reverse().map(e => <Row key={e.id} title={e.what} subtitle={e.date.split("-").reverse().join(".")} value={shekel(e.sum)} />)}</Section> : null}
-      {sample ? <Section header="הלקוחות שמשלמים" footer="מסמנים 'שולם' מהחשבונית או כאן. מי שלא שילם מקבל תזכורת עדינה בוואטסאפ.">
+      {sample ? <Section header="הלקוחות שמשלמים" footer="[תסמני|תסמן|מסמנים] 'שולם' מהחשבונית או כאן. מי שלא שילם מקבל תזכורת עדינה בוואטסאפ.">
         {clients.map(l => (
           <Row key={l.id} hand title={l.name} subtitle={l.business} value={`${shekel(l.price ?? 0)} · ${l.paid ? "שולם" : "עוד לא"}`}
             valueColor={l.paid ? c.green : c.orange} onPress={l.paid ? undefined : () => setDone(`נפתח וואטסאפ עם תזכורת ל${l.name}`)} />

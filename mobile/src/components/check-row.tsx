@@ -1,5 +1,6 @@
 // One line to tick, used by the ready pieces (components/kit.tsx) and by the weekly sheet (screens/week.tsx).
-import { Pressable, Text } from "react-native";
+import { Pressable } from "react-native";
+import { Text } from "@/components/text";
 import { Icon } from "./icon";
 import { useColors } from "@/theme/colors";
 import { type } from "@/theme/type";

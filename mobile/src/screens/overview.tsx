@@ -3,7 +3,8 @@
 // The daily loop: one task a day. Finishing it drops in a check, moves the number, and tomorrow's task is already waiting.
 // The days in a row stand under the greeting. Reaching the end of a stage or a milestone opens a short celebration. The number also says what changed since yesterday.
 import { useEffect, useState } from "react";
-import { ScrollView, Text, View } from "react-native";
+import { ScrollView, View } from "react-native";
+import { Text } from "@/components/text";
 import Animated, { FadeIn, FadeInDown, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming, ZoomIn } from "react-native-reanimated";
 import { useRouter, type Href } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -86,7 +87,7 @@ function TodayCard({ step, more, onDone }: { step?: Step; more?: () => void; onD
           <DoneMark />
           <View style={{ gap: 4 }}>
             <Text style={{ fontFamily: font.display, fontSize: 28, lineHeight: 35, color: c.onHero, writingDirection: "rtl" }}>עשית את של היום</Text>
-            <Text style={[type.callout as any, { color: c.heroSub }]}>{streak.days > 1 ? `${streakText(streak.days)}. אפשר לסגור את הטלפון.` : "היום הראשון נספר. מחר ממשיכים מכאן."}</Text>
+            <Text style={[type.callout as any, { color: c.heroSub }]}>{streak.days > 1 ? `${streakText(streak.days)}. אפשר לסגור את הטלפון.` : "היום הראשון נספר. מחר [תמשיכי|תמשיך|ממשיכים] מכאן."}</Text>
           </View>
           {/* a word from the community: an example until the real one is connected, and marked so */}
           <Press role="link" label="הודעה לדוגמה מהקהילה" onPress={() => router.push("/together")}>

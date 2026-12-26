@@ -2,6 +2,7 @@
 // chooses one, and gets one written strategy. Everything written is kept on this device after every step.
 // The words of Si come from the server (src/agents/strategy.js). Until it is connected (EXPO_PUBLIC_API_URL) the questions and
 // the kept answers work, and the screen says plainly that the writing does not. Nothing here ever makes up an answer.
+import { address } from "./address";
 import data from "@/content/tools/strategy-builder.json";
 import { createStore } from "./store";
 import { usage } from "./usage";
@@ -77,7 +78,7 @@ const words: Record<string, string> = {
 async function request<T>(step: string, body: object): Promise<T> {
   let res: Response;
   try {
-    res = await fetch(`${api}/api/strategy/${step}`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    res = await fetch(`${api}/api/strategy/${step}`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ address: address.get().form, ...body }) });
   } catch { throw new SiError("אין כרגע חיבור. מה שכתבת שמור, ואפשר לנסות שוב."); }
   const json = await res.json().catch(() => null);
   if (!res.ok || !json) throw new SiError(words[json?.code] ?? "משהו השתבש בדרך. מה שכתבת שמור, ואפשר לנסות שוב.");

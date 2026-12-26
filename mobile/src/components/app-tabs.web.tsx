@@ -2,7 +2,8 @@
 // The icon stands above the label, each in its own box; a tab is as wide as its words need. One tap always opens the tab's
 // main screen: `resetOnFocus` clears what was open there before, and a tap on the tab that is already open goes back to its main screen.
 import { Tabs, TabList, TabTrigger, TabSlot, type TabTriggerSlotProps } from "expo-router/ui";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, View } from "react-native";
+import { Text } from "@/components/text";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon } from "./icon";
 import { useColors } from "@/theme/colors";

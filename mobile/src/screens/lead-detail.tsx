@@ -1,7 +1,8 @@
 // One lead. For the user's own lead: a button that opens WhatsApp with a first message that can be edited, the status,
 // a note, a call in the calendar, and removing it. The sample leads have no phone, so WhatsApp opens without a number.
 import { useState } from "react";
-import { Text, TextInput, View } from "react-native";
+import { View } from "react-native";
+import { Text, TextInput } from "@/components/text";
 import { useRouter } from "expo-router";
 import * as Linking from "expo-linking";
 import { Screen } from "@/components/screen";
@@ -13,7 +14,7 @@ import { Icon } from "@/components/icon";
 import { shekel, statusLabel, type LeadStatus } from "@/data/demo";
 import { mine, useLeads } from "@/data/mine";
 import { useUser } from "@/data/user";
-import { whatsappUrl } from "@/data/links";
+import { whatsappUrl } from "@/data/whatsapp";
 
 export function LeadDetail({ id }: { id: string }) {
   const c = useColors();
@@ -29,7 +30,7 @@ export function LeadDetail({ id }: { id: string }) {
         <Text style={[type.section as any, { color: c.label }]}>הודעה בוואטסאפ</Text>
         <TextInput value={text} onChangeText={setText} multiline accessibilityLabel="נוסח ההודעה"
           style={{ fontFamily: font.regular, fontSize: 17, lineHeight: 25, color: c.label, textAlign: "right", writingDirection: "rtl", minHeight: 96, textAlignVertical: "top", backgroundColor: c.cell, borderRadius: 16, borderWidth: 1, borderColor: c.separator, padding: 14 }} />
-        <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>משלימים במשהו אמיתי שראית אצלם, ובסוף שאלה קלה. ההודעה נשלחת רק אחרי לחיצה על שליחה בוואטסאפ.</Text>
+        <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>[תשלימי|תשלים|משלימים] במשהו אמיתי שראית אצלם, ובסוף שאלה קלה. ההודעה נשלחת רק אחרי לחיצה על שליחה בוואטסאפ.</Text>
       </View>
       <Buttons>
         <Button flex title="לפתוח בוואטסאפ" sf="message" md="chat" onPress={() => { Linking.openURL(whatsappUrl(text, l.phone)); setDone("וואטסאפ נפתח עם ההודעה"); }} />
@@ -49,7 +50,7 @@ export function LeadDetail({ id }: { id: string }) {
         {l.price ? <Row title="מחיר חודשי" value={shekel(l.price)} /> : null}
         {l.next ? <Row title="הצעד הבא" value={l.next} /> : null}
       </Section>
-      {l.status === "lost" ? <Note>סירוב אחד לא אומר שום דבר עליך. רוב העסקים צריכים עוד זמן, ואפשר לחזור אליהם עם רעיון חדש. הצעד הבא: לפנות לעוד עסק אחד היום.</Note> : null}
+      {l.status === "lost" ? <Note>סירוב אחד לא אומר שום דבר עליך. רוב העסקים צריכים עוד זמן, ואפשר לחזור אליהם עם רעיון חדש. הצעד הבא: [תפני|תפנה|לפנות] לעוד עסק אחד היום.</Note> : null}
       {!sample ? (
         <Section header="איפה זה עומד">
           {(Object.keys(statusLabel) as LeadStatus[]).map(s => (

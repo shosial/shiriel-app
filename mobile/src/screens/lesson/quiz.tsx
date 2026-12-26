@@ -3,7 +3,8 @@
 // No hearts and no penalty: the audience is afraid of failing, so the quiz encourages instead of locking.
 // At the end: the result, the streak for this week (Sunday to Saturday) and one task for today.
 import { useEffect, useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import Animated, { FadeIn, FadeInDown } from "react-native-reanimated";
 import { Press, tap } from "@/components/press";
 import { Progress } from "@/components/progress";
@@ -49,7 +50,7 @@ function Body({ q, pick, setPick, order, setOrder, checked }: {
     return (
       <View style={{ gap: 14 }}>
         <View style={{ minHeight: 120, gap: 8, padding: 10, borderRadius: 14, borderWidth: 1, borderStyle: "dashed", borderColor: c.separator }}>
-          {order.length === 0 ? <Text style={[type.subhead as any, { color: c.tertiaryLabel, padding: 6 }]}>לוחצים על החלקים לפי הסדר</Text> : null}
+          {order.length === 0 ? <Text style={[type.subhead as any, { color: c.tertiaryLabel, padding: 6 }]}>[לחצי|לחץ|לוחצים] על החלקים לפי הסדר</Text> : null}
           {order.map((i, n) => (
             <Press key={i} onPress={checked ? undefined : () => setOrder(order.filter(x => x !== i))} label={q.parts[i]}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: c.cell, borderRadius: 14, paddingVertical: 10, paddingHorizontal: 12, boxShadow: c.shadow }}>
@@ -161,9 +162,9 @@ export function Quiz({ lesson, skip: before }: { lesson: Lesson; skip?: boolean 
             </Text>
           </View>
           <Text style={[type.callout as any, { color: c.label, writingDirection: "rtl" }]}>{q.why}</Text>
-          <Press onPress={next} label="ממשיכים">
+          <Press onPress={next} label="[תמשיכי|תמשיך|ממשיכים]">
             <View style={{ backgroundColor: c.tint, borderRadius: 14, paddingVertical: 13, alignItems: "center" }}>
-              <Text style={[type.headline as any, { color: c.onTint }]}>ממשיכים</Text>
+              <Text style={[type.headline as any, { color: c.onTint }]}>[תמשיכי|תמשיך|ממשיכים]</Text>
             </View>
           </Press>
         </Animated.View>

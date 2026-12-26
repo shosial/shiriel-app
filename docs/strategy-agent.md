@@ -33,7 +33,7 @@
 
 כשיהיו שרת וכניסה לחשבון:
 
-1. נתיב `POST /api/strategy/:step` (`clarify`, `directions`, `plan`, `fix`), סגור למי שלא מחובר, בקובץ `src/routes/strategy.js`.
+1. נתיב `POST /api/strategy/:step` (`clarify`, `directions`, `plan`, `fix`), סגור למי שלא מחובר, עם `address` (לשון הפנייה: `f`, `m` או `n`) בין השדות, בקובץ `src/routes/strategy.js`.
    הוא קורא ל-`strategyPrompt(step, req.body)`, שולח למודל, ומחזיר את `readStrategy(step, text)`. קלט לא תקין מחזיר 400.
 2. מכסה בשרת לפי המשתמש והחבילה, שנספרת רק אחרי תשובה תקינה. כשהיא נגמרת: 429 עם `{ "code": "quota" }`.
 3. מפתח המודל במשתני הסביבה של השרת בלבד.

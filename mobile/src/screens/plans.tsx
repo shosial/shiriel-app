@@ -2,7 +2,8 @@
 // prices, the founders' and the regular one that comes after it, with the total. Then what the founders' price is, what is free
 // before joining, and what the price covers. Joining is not open yet, so the button says so and nothing is charged.
 import { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "@/components/text";
 import { Screen } from "@/components/screen";
 import { Press } from "@/components/press";
 import { Icon } from "@/components/icon";

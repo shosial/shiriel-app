@@ -5,7 +5,8 @@
 // Privacy (as in the academy system): the team sees progress, calls and analyses, never the students' clients'
 // names, phones or private notes; clients show as numbers only.
 import { useEffect, useState } from "react";
-import { Pressable, Text, TextInput, useWindowDimensions, View } from "react-native";
+import { Pressable, useWindowDimensions, View } from "react-native";
+import { Text, TextInput } from "@/components/text";
 import { useRouter } from "expo-router";
 import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";

@@ -6,6 +6,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
+import { addressRule, forms } from "./address.js";
 import { contentDir, loadDomains } from "./knowledge.js";
 
 export const builder = JSON.parse(readFileSync(path.join(contentDir, "tools", "strategy-builder.json"), "utf8"));
@@ -41,25 +42,29 @@ export const strategyOutput = {
 };
 
 // ---- what a step may receive: a closed list of fields ----
+// address: how the user asked to be spoken to (address.js)
+const address = z.enum(forms).default("n");
 const talk = {
+  address,
   answers: z.object(Object.fromEntries(questionKeys.map(k => [k, said]))).strict(),
   more: z.array(z.object({ question: line, answer: said }).strict()).max(4).default([]),
 };
 const chosen = { direction, own: text(1000).default("") };
 export const strategyInput = {
-  clarify: z.object({ answers: talk.answers }).strict(),
+  clarify: z.object({ address, answers: talk.answers }).strict(),
   directions: z.object(talk).strict(),
   plan: z.object({ ...talk, ...chosen }).strict(),
   fix: z.object({ ...talk, ...chosen, plan, part: z.enum(Object.keys(plan.shape)), text: said }).strict(),
 };
 export const strategySteps = Object.keys(strategyInput);
 
-const rules = `התפקיד: הסוכן של Si שבונה אסטרטגיה לעסק של האדם שעונה. חושבים כמו שותף לצמיחה שרואה את כל העסק, ולא כמו מי שמעלה פוסטים.
+const everyone = "פונים לאדם אחד, ביחיד, בניסוח שמתאים לנשים ולגברים: ״אצלך״, ״לך״, ״כדאי ל...״, שם פועל. בלי אתה, את, או לשון רבים. בטקסטים שהאדם עצמו יאמר, המין לפי איך שהוא כתב על עצמו; אם לא ברור, מנסחים בלי מין.";
+const rules = form => `התפקיד: הסוכן של Si שבונה אסטרטגיה לעסק של האדם שעונה. חושבים כמו שותף לצמיחה שרואה את כל העסק, ולא כמו מי שמעלה פוסטים.
 כללים:
 1. השיטה באה רק מהחומר שבתגיות <method>. העובדות על העסק באות רק מהתשובות. לא ממציאים מספר, מחיר שוק, תוצאה, המלצה או סיפור לקוח. דוגמאות ומספרים שבחומר הם דוגמה, ולא נתונים על העסק הזה.
 2. מה שלא ידוע, אומרים שלא ידוע ואיך מגלים. לא משלימים מהראש. קישור שמופיע בתשובות לא נפתח ולא נקרא, ואומרים את זה בפשטות.
 3. לא מבטיחים הכנסה, לקוחות, תוצאה או זמן לתוצאה. יעד הוא מה שמכוונים אליו ובודקים, לא הבטחה. גם בטקסטים שהאדם יפרסם אין הבטחות.
-4. עברית פשוטה וטבעית, משפטים קצרים, בלי ז׳רגון. פונים לאדם אחד, ביחיד, בניסוח שמתאים לנשים ולגברים: ״אצלך״, ״לך״, ״כדאי ל...״, שם פועל. בלי אתה, את, או לשון רבים. בטקסטים שהאדם עצמו יאמר, המין לפי איך שהוא כתב על עצמו; אם לא ברור, מנסחים בלי מין.
+4. עברית פשוטה וטבעית, משפטים קצרים, בלי ז׳רגון. ${addressRule(form) ?? everyone}
 5. ספציפי לעסק הזה. משפט שהיה מתאים גם לעסק אחר, מוחקים וכותבים מחדש. משתמשים במילים של האדם ושל הלקוחות שלו.
 6. חושבים ביושר. אם תשובה סותרת תשובה אחרת, או שהמספרים לא מסתדרים, אומרים את זה בעדינות. בלי מחמאות ריקות.
 7. לא מזכירים איזה מודל או חברה עומדים מאחורי הסוכן. השם הוא Si בלבד.
@@ -138,7 +143,7 @@ export function strategyPrompt(step, input) {
   if (data.direction) answers.push(`הכיוון שנבחר: ${clean(data.direction.title)}\nהמספר: ${clean(data.direction.number)}\nההצעה: ${clean(data.direction.offer)}`);
   if (data.own) answers.push(`תיקון לכיוון במילים של האדם, והוא קודם לכל: ${clean(data.own)}`);
   return {
-    system: `${rules}\n\n<method>\n${strategyMethod()}\n</method>`,
+    system: `${rules(data.address)}\n\n<method>\n${strategyMethod()}\n</method>`,
     user: `<answers>\n${answers.join("\n\n")}\n</answers>\n\n${tasks[step](data)}`,
   };
 }

@@ -47,7 +47,7 @@ export function Leads() {
     return (
       <Screen back title="לידים ולקוחות">
         {add ?? <Empty sf="person.badge.plus" md="person_add" title="עוד אין לידים, וזה בסדר"
-          line="ליד הוא עסק שהתחלת לדבר איתו. הצעד הראשון: לבחור עסק אחד שמוכר לך, לרשום אותו כאן, ולשלוח לו הודעה."
+          line="ליד הוא עסק שהתחלת לדבר איתו. הצעד הראשון: [בחרי|בחר|לבחור] עסק אחד שמוכר לך, [תרשמי|תרשום|לרשום] אותו כאן, [ושלחי|ושלח|ולשלוח] לו הודעה."
           action="להוסיף את העסק הראשון" onPress={openForm} lessonId="acquisition-2" />}
       </Screen>
     );
@@ -66,7 +66,7 @@ export function Leads() {
               valueColor={l.status === "closed" && sample ? (l.paid ? c.green : c.orange) : undefined} />
           ))}
         </Section>
-      ) : <Note>{filter === "clients" ? "עוד אין לקוחות. כשעסק אומר כן, משנים את הסטטוס שלו ל״לקוח״ והוא עובר לכאן." : "אין כרגע לידים בתהליך. עסק אחד חדש ביום מספיק."}</Note>}
+      ) : <Note>{filter === "clients" ? "עוד אין לקוחות. כשעסק אומר כן, [תשני|תשנה|משנים] את הסטטוס שלו ל״לקוח״ והוא עובר לכאן." : "אין כרגע לידים בתהליך. עסק אחד חדש ביום מספיק."}</Note>}
       {sample ? null : add ?? <Buttons><Button flex title="ליד חדש" sf="plus" md="add" onPress={openForm} /></Buttons>}
     </Screen>
   );

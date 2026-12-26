@@ -1,5 +1,6 @@
 // The quota of Si's assistant (today and this month), always in the open, and the short guide shown before the first question.
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { Button } from "./form";
 import { Progress } from "./progress";
 import { useColors } from "@/theme/colors";

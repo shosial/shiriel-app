@@ -1,6 +1,7 @@
 // A short, quiet celebration when something is reached (a milestone, a full day). No confetti:
 // the seal drops in with a soft spring, one line of praise, and a button to keep going.
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import Animated, { FadeIn, FadeInDown, FadeOut } from "react-native-reanimated";
 import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
@@ -20,9 +21,9 @@ export function Celebrate({ mark, eyebrow, title, line, onClose }: { mark: strin
         <Text style={[type.callout as any, { color: c.secondaryLabel, textAlign: "center", maxWidth: 300 }]}>{line}</Text>
       </Animated.View>
       <Animated.View entering={FadeIn.delay(600).duration(300)}>
-        <Press onPress={onClose} label="ממשיכים">
+        <Press onPress={onClose} label="[תמשיכי|תמשיך|ממשיכים]">
           <View style={{ backgroundColor: c.label, borderRadius: 12, paddingVertical: 13, paddingHorizontal: 34 }}>
-            <Text style={[type.headline as any, { color: c.groupedBackground }]}>ממשיכים</Text>
+            <Text style={[type.headline as any, { color: c.groupedBackground }]}>[תמשיכי|תמשיך|ממשיכים]</Text>
           </View>
         </Press>
       </Animated.View>

@@ -14,6 +14,7 @@ import path from "node:path";
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { general } from "../src/agents/address.js";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -25,7 +26,7 @@ if (!id) throw new Error("usage: node scripts/lesson-video.mjs <lessonId>");
 const contentDir = path.join(root, "mobile/src/content");
 let lesson, domain;
 for (const f of fs.readdirSync(contentDir).filter(f => f.endsWith(".json"))) {
-  const d = JSON.parse(fs.readFileSync(path.join(contentDir, f), "utf8"));
+  const d = general(JSON.parse(fs.readFileSync(path.join(contentDir, f), "utf8")));
   const l = d.lessons?.find(x => x.id === id);
   if (l) { lesson = l; domain = d; }
 }

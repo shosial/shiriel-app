@@ -1,7 +1,8 @@
 // "קהילה ולייבים" (24.12.2026): a taste before upgrading. Someone who starts alone should see that there are people inside:
 // what happens in the community, the live schedule, and what a live looks like. Everything here is marked as an example
 // until Shiriel's real schedule and real (approved) messages arrive; nothing pretends to be a real student.
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "@/components/text";
 import { useRouter } from "expo-router";
 import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";

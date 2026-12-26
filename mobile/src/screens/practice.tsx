@@ -1,7 +1,8 @@
 // "תרגילי החלטה": a business, its numbers, and a decision. The answer matters less than the reason, so every choice shows
 // why, and a wrong one can be tried again. The cases are in data/practice.ts.
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { useRouter } from "expo-router";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { Screen } from "@/components/screen";

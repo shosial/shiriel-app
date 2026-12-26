@@ -1,6 +1,7 @@
 // "אתגר סטורי של שבוע" (data/story-challenge.ts): today's task first on the soft terracotta card with a "done" button,
 // then the seven days with their state, and the weekly review once the week is done. Each day opens its lesson.
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { useRouter } from "expo-router";
 import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";
@@ -24,7 +25,7 @@ export function StoryChallenge() {
   const open = (id: string) => { player.setForm("video"); router.push(`/lesson/${id}`); };
 
   return (
-    <Screen back title="אתגר סטורי של שבוע" subtitle="שבעה ימים, משימה אחת קטנה כל יום. מתרגלים את מה שלמדנו על סטורי, ובסוף בודקים מה עבד.">
+    <Screen back title="אתגר סטורי של שבוע" subtitle="שבעה ימים, משימה אחת קטנה כל יום. [תתרגלי|תתרגל|מתרגלים] את מה שלמדנו על סטורי, ובסוף [בדקי|בדוק|בודקים] מה עבד.">
       <View style={{ paddingHorizontal: 20, gap: 8 }}>
         <Text style={[type.footnote as any, { color: c.secondaryLabel }]}>{outOf(done.size, challengeDays.length)} ימים</Text>
         <Progress value={done.size / challengeDays.length} />
@@ -33,7 +34,7 @@ export function StoryChallenge() {
       {today ? <Today d={today} onDone={() => challenge.toggle(today.day)} onLesson={() => open(today.lessonId)} /> : (
         <Card bg={c.hero}>
           <Text style={[type.footnote as any, { color: c.heroAccent, fontFamily: font.bold }]}>סיימת את השבוע</Text>
-          <Text style={{ fontFamily: font.display, fontSize: 24, lineHeight: 30, color: c.onHero }}>עכשיו בודקים מה עבד</Text>
+          <Text style={{ fontFamily: font.display, fontSize: 24, lineHeight: 30, color: c.onHero }}>עכשיו [בדקי|בדוק|בודקים] מה עבד</Text>
           {weekReview.map((q, n) => (
             <Text key={n} style={[type.callout as any, { color: c.onHero }]}>{n + 1}. {q}</Text>
           ))}

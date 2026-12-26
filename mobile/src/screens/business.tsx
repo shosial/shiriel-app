@@ -1,6 +1,7 @@
 // "הלקוחות שלי": the business side in one tab. The month in big numerals, then the four areas as a ruled index
 // (leads and clients, sales calls, my content, my money), then every other tool.
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "@/components/text";
 import { useRouter } from "expo-router";
 import { Screen } from "@/components/screen";
 import { Press } from "@/components/press";
@@ -34,14 +35,14 @@ export function Business() {
   const fresh = !leads.length && !now.total;
   const open = leads.filter(l => !["closed", "lost"].includes(l.status)).length;
   const areas = [
-    { title: "לידים ולקוחות", line: leads.length ? `${open} בתהליך · ${clientsText(clients)}` : "מתחילים מעסק אחד", href: "/leads" as const },
-    { title: "שיחות מכירה", line: sample ? `שיחה אחת מחכה לניתוח מתוך ${calls.length}` : "מעלים הקלטה, מקבלים ניתוח", href: "/calls" as const },
+    { title: "לידים ולקוחות", line: leads.length ? `${open} בתהליך · ${clientsText(clients)}` : "[התחילי|התחל|מתחילים] מעסק אחד", href: "/leads" as const },
+    { title: "שיחות מכירה", line: sample ? `שיחה אחת מחכה לניתוח מתוך ${calls.length}` : "[העלי|העלה|מעלים] הקלטה, מקבלים ניתוח", href: "/calls" as const },
     { title: "התוכן שלי", line: sample ? `${content.filter(x => x.stage !== "live").length} בעבודה · סטודיו תוכן` : "מרעיון אחד לפוסט, סטורי ותסריט", href: "/content" as const },
     { title: "הכסף שלי", line: now.total ? (goal ? `${shekel(now.total)} מתוך ${shekel(goal)}` : shekel(now.total)) : "כאן תופיע ההכנסה הראשונה", href: "/money" as const },
   ];
   return (
     <Screen tab title="הלקוחות שלי" subtitle={fresh ? undefined : `${now.month}, עד עכשיו`}>
-      {fresh ? <Empty sf="briefcase" md="work" title="הכול מתחיל מעסק אחד" line="כאן עוקבים אחרי עסקים שפנית אליהם, ומלווים את מי שהפך ללקוח. הצעד הראשון: לרשום עסק אחד שאפשר לפנות אליו השבוע." action="להוסיף את העסק הראשון" href="/leads" lessonId="acquisition-2" /> : <View style={{ flexDirection: "row", gap: 16, paddingHorizontal: 20 }}>
+      {fresh ? <Empty sf="briefcase" md="work" title="הכול מתחיל מעסק אחד" line="כאן [את עוקבת|אתה עוקב|עוקבים] אחרי עסקים שפנית אליהם, [ומלווה|ומלווים] את מי שהפך ללקוח. הצעד הראשון: [תרשמי|תרשום|לרשום] עסק אחד שאפשר לפנות אליו השבוע." action="להוסיף את העסק הראשון" href="/leads" lessonId="acquisition-2" /> : <View style={{ flexDirection: "row", gap: 16, paddingHorizontal: 20 }}>
         <View style={{ flex: 1.6 }}><Big value={shekel(now.total)} label="הכנסה" /></View>
         <Big value={String(clients)} label="לקוחות" />
         <Big value={String(open)} label="לידים פתוחים" />

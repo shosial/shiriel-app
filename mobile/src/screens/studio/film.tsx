@@ -1,7 +1,8 @@
 // Filming mode: the script as big lines, one at a time, with the shot tip under it. Dark, calm, phone-first.
 // In the real app the camera sits behind the text; in the demo the lines move on with a tap.
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { useRouter } from "expo-router";
 import { Press } from "@/components/press";
 import { Icon } from "@/components/icon";
@@ -39,7 +40,7 @@ export function Film({ id }: { id: string }) {
             <View style={{ width: last ? 28 : 56, height: last ? 28 : 56, borderRadius: last ? 6 : 28, backgroundColor: "#e07b55" }} />
           </View>
         </Press>
-        <Text style={{ fontFamily: font.regular, fontSize: 14, color: "rgba(243,236,227,0.6)" }}>טעית? זה בסדר. ממשיכים, ועורכים אחר כך.</Text>
+        <Text style={{ fontFamily: font.regular, fontSize: 14, color: "rgba(243,236,227,0.6)" }}>טעית? זה בסדר. [תמשיכי|תמשיך|ממשיכים], [ותערכי|ותערוך|ועורכים] אחר כך.</Text>
       </View>
     </View>
   );

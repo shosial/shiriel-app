@@ -1,7 +1,8 @@
 // One content item: cover, links (final video, raw footage), caption, platform, date and stage.
 // The same screen for her own page and for a client. Only "final approval" and "live" items show in the feed.
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
+import { Text } from "@/components/text";
 import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";
 import { Field, Fields, Button, Buttons, Note, Done } from "@/components/form";

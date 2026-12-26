@@ -1,6 +1,7 @@
 // Section tabs like a magazine's contents line: plain words, the chosen one in bold with an ink underline,
 // on a hairline rule. (Was the iOS pill control; Shiriel found rounded pills "AI", 14.12.2026.)
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
+import { Text } from "@/components/text";
 import { useColors } from "@/theme/colors";
 import { font } from "@/theme/type";
 
