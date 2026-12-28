@@ -21,6 +21,7 @@ import { audioLessons, findLesson, fmt, isRead } from "@/data/lessons";
 import { useItems } from "@/data/library";
 import { useJourney, useLessonsDone } from "@/data/mine";
 import { isLesson, stageLessons, stageOf, training, type TrainingStage } from "@/data/training";
+import { useLook } from "@/theme/look";
 import { stageCovers } from "@/data/stage-covers";
 import { player, position, total, usePlayer } from "./lesson/player";
 
@@ -88,13 +89,19 @@ function StageCard({ stage, number, here, done }: { stage: TrainingStage; number
   const [open, setOpen] = useState(here);
   const [more, setMore] = useState(false);
   const ids = stage.core.filter(isLesson);
+  const night = useLook() === "night";
   const extra = stage.more;
   const finished = ids.filter(id => done.includes(id)).length;
   return (
     <View style={{ marginHorizontal: 20, backgroundColor: c.cell, borderRadius: 20, borderCurve: "continuous", borderWidth: 1, borderColor: c.separator, ...lift(c) }}>
       <Press onPress={() => setOpen(!open)} label={`שלב ${number}: ${stage.title}, ${open ? "לסגור" : "לפתוח"}`}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 14, padding: 14 }}>
-          <Image source={stageCovers[stage.id]} style={{ width: 60, height: 75, borderRadius: 12 }} contentFit="cover" />
+          {night ? (
+            // the covers are drawn in cream, so on black the number itself is the picture
+            <View style={{ width: 60, height: 75, borderRadius: 14, borderCurve: "continuous", backgroundColor: here ? c.accent : c.fill, alignItems: "center", justifyContent: "center" }}>
+              <Text style={{ fontFamily: font.display, fontSize: 32, lineHeight: 38, color: here ? c.onAccent : c.label }}>{number}</Text>
+            </View>
+          ) : <Image source={stageCovers[stage.id]} style={{ width: 60, height: 75, borderRadius: 12 }} contentFit="cover" />}
           <View style={{ flex: 1, gap: 2 }}>
             <Text style={[type.subhead as any, { color: c.secondaryLabel }]}>{`שלב ${number}`}{here ? " · כאן עכשיו" : ""}</Text>
             <Text style={[type.title3 as any, { color: c.label, writingDirection: "rtl" }]}>{stage.title}</Text>

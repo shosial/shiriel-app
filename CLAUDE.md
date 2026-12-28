@@ -39,6 +39,8 @@ Users get access after paying (Morning payment page → email added to the allow
   All values live in `src/theme/colors.ts`, with a dark version. Type (`src/theme/type.ts`): ONE Hebrew sans,
   Assistant (static weights 300-800 in `mobile/assets/fonts`), headlines extra bold; Poppins only for small Latin labels.
   No serif, no handwriting font (dropped 28.11.2026). Real covers (`mobile/assets/covers`, `scripts/make-covers.mjs`).
+  28.12.2026: a third look on trial, "night" (Settings > המראה), from a reel Shiriel sent: black 60%, white 30%, ONE bright color 10%
+  (lime, orange or gold, being chosen) only for the button, progress and something achieved. Always dark. Ink stays the default until Shiriel chooses.
   Avoid the "made with AI" look: no purple, gradients, glow, sparkle icons, confetti, emoji or pastel tiles everywhere.
   24.12.2026: one accent in the ink look, DARK GOLD (approved by Shiriel), only for progress, something achieved and the
   one important button (`accent`, `heroAccent`, `cta`). Never for plain text, links or decoration. Text contrast is tested.

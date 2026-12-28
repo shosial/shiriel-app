@@ -62,7 +62,7 @@ function Built({ a, name, onDone, edit }: { a: PathAnswers; name: string; onDone
           {step.first ? <Text style={[type.callout as any, { color: c.onHero, writingDirection: "rtl" }]}>{step.first}</Text> : null}
         </View>
         <Press onPress={onDone} label={edit ? "חזרה למסלול" : "מתחילים"}>
-          <View style={{ backgroundColor: c.cta, borderRadius: 14, paddingVertical: 15, alignItems: "center" }}>
+          <View style={{ backgroundColor: c.cta, borderRadius: c.ctaRadius, paddingVertical: 15, alignItems: "center" }}>
             <Text style={[type.headline as any, { color: c.onCta, fontSize: 18 }]}>{edit ? "חזרה למסלול" : "מתחילים"}</Text>
           </View>
         </Press>

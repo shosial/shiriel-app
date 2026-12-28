@@ -114,7 +114,7 @@ function Hero({ o, month, last, onMonth, onNext }: { o: Overview; month: string;
       </View>
       {act ? (
         <Press label={act} onPress={() => (o.next.id === "file" ? router.push("/lesson/setup-2" as Href) : onNext(o.next.id))}>
-          <View style={{ backgroundColor: c.cta, borderRadius: 14, paddingVertical: 15, alignItems: "center" }}><Text style={[type.headline as any, { color: c.onCta, fontSize: 18 }]}>{act}</Text></View>
+          <View style={{ backgroundColor: c.cta, borderRadius: c.ctaRadius, paddingVertical: 15, alignItems: "center" }}><Text style={[type.headline as any, { color: c.onCta, fontSize: 18 }]}>{act}</Text></View>
         </Press>
       ) : null}
     </View>

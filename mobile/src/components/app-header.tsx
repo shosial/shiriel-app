@@ -3,11 +3,10 @@
 import { Text, View } from "react-native";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
-import { useColorScheme } from "react-native";
 import { Press } from "./press";
 import { Icon } from "./icon";
 import { HelpButton } from "./help";
-import { useColors } from "@/theme/colors";
+import { useColors, useDark } from "@/theme/colors";
 import { font } from "@/theme/type";
 import { useName } from "@/data/user";
 import { useViewAs } from "@/theme/look";
@@ -26,7 +25,7 @@ export function Avatar({ size = 38 }: { size?: number }) {
 export function AppHeader() {
   const c = useColors();
   const router = useRouter();
-  const dark = useColorScheme() === "dark";
+  const dark = useDark();
   const viewAs = useViewAs();
   return (
     <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 20, height: 44 }}>

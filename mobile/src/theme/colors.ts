@@ -10,7 +10,7 @@
 // achieved and the one important button (cta). Never for plain text, links or decoration. heroAccent is the same accent on
 // the hero card.
 import { useColorScheme } from "react-native";
-import { useLook } from "./look";
+import { useAccent, useLook, type Accent } from "./look";
 
 const light = {
   label: "#2a241f",
@@ -44,6 +44,8 @@ const light = {
   // the hero card's soft two-tone fill (ink only) and the cards' soft shadow (ink only)
   heroImage: null as string | null,
   cardShadow: null as string | null,
+  // the corners of the one important button (a full pill in the night look)
+  ctaRadius: 14,
 };
 
 const dark: typeof light = {
@@ -75,6 +77,7 @@ const dark: typeof light = {
   seal: "#f1e9dc", onSeal: "#16130f",
   heroImage: null,
   cardShadow: null,
+  ctaRadius: 14,
 };
 
 // "ink" (black and cream, the brand's own colors): a cream background, white cards on a soft shadow, a black hero
@@ -109,6 +112,7 @@ const inkLight: typeof light = {
   seal: "#161412", onSeal: "#f6f1e9",
   heroImage: "linear-gradient(135deg, #34302b 0%, #1b1916 55%, #0e0d0c 100%)",
   cardShadow: "0px 6px 18px rgba(22,20,18,0.06)",
+  ctaRadius: 14,
 };
 
 const inkDark: typeof light = {
@@ -140,7 +144,45 @@ const inkDark: typeof light = {
   seal: "#f4ede2", onSeal: "#12110f",
   heroImage: "linear-gradient(135deg, #fbf6ee 0%, #efe5d6 100%)",
   cardShadow: null,
+  ctaRadius: 14,
 };
+
+// "night" (28.12.2026, a trial from a reel Shiriel sent): black does 60%, white 30%, and one bright color the last 10%, only on
+// the button, on progress and on something achieved. Always dark, also when the phone is in light mode.
+export const nightAccents: Record<Accent, string> = { lime: "#c6f432", orange: "#ff7a45", gold: "#e2b13c" };
+const nightBase: typeof light = {
+  label: "#ffffff",
+  secondaryLabel: "rgba(255,255,255,0.70)",
+  tertiaryLabel: "rgba(255,255,255,0.56)",
+  separator: "rgba(255,255,255,0.10)",
+  groupedBackground: "#0b0b0c",
+  cell: "#161618",
+  fill: "rgba(255,255,255,0.08)",
+  tint: "#ffffff",
+  onTint: "#0b0b0c",
+  accent: "#c6f432",
+  onAccent: "#0b0b0c",
+  heroAccent: "#c6f432",
+  cta: "#c6f432", onCta: "#0b0b0c",
+  green: "#7fc48f",
+  orange: "#e9b04f",
+  red: "#ff7d6b",
+  blue: "#8db4e2",
+  bar: "rgba(11,11,12,0.96)",
+  shadow: "none",
+  blush: "#222225", blushInk: "#ffffff",
+  sage: "#1f2521", sageInk: "#a5d3ae",
+  lavender: "#202227", lavenderInk: "#c3cbd6",
+  sand: "#26241f", sandInk: "#e3d3ab",
+  hero: "#1c1c1f", onHero: "#ffffff", heroSub: "rgba(255,255,255,0.72)",
+  soft: "#222225", onSoft: "#ffffff",
+  seal: "#ffffff", onSeal: "#0b0b0c",
+  heroImage: null,
+  cardShadow: null,
+  ctaRadius: 999,
+};
+const paint = (a: string): typeof light => ({ ...nightBase, accent: a, heroAccent: a, cta: a });
+const night: Record<Accent, typeof light> = { lime: paint(nightAccents.lime), orange: paint(nightAccents.orange), gold: paint(nightAccents.gold) };
 
 export type Palette = Record<keyof typeof light, any>;
 export type Tone = "blush" | "sage" | "lavender" | "sand";
@@ -148,8 +190,16 @@ export type Tone = "blush" | "sage" | "lavender" | "sand";
 export function useColors(): Palette {
   const scheme = useColorScheme();
   const look = useLook();
+  const accent = useAccent();
+  if (look === "night") return night[accent];
   if (look === "ink") return scheme === "dark" ? inkDark : inkLight;
   return scheme === "dark" ? dark : light;
+}
+
+// Whether the screen is dark now: the phone's setting, and always in the night look.
+export function useDark(): boolean {
+  const scheme = useColorScheme();
+  return useLook() === "night" || scheme === "dark";
 }
 
 // The hero card's fill: the soft two-tone in the ink look, the plain hero color otherwise.
