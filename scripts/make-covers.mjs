@@ -1,6 +1,6 @@
 // Draws the sample lesson covers for the demo (mobile/assets/covers): small, real-looking pieces of the work
 // each lesson teaches (a first message, a price quote, a reels grid, an ad budget, a content calendar,
-// a follow-up), in the app's black, white and bright gold (28.12.2026). Shiriel's real covers will replace them.
+// a follow-up), in the app's black, white and gold (28.12.2026). Shiriel's real covers will replace them.
 // Run: node scripts/make-covers.mjs (needs Playwright with Chromium, like make-icons.mjs)
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -108,8 +108,9 @@ const covers = {
 
 // 28.12.2026: the drawings above were made in cream, ink and dark gold; here they get the black, white and gold of the app.
 const onGold = b => (/^<div class="w" style="background:#8a6414/.test(b) ? b.replace(/^(<div class="w" style="background:#8a6414;)color:#[0-9a-f]{6}/, "$1color:#0b0b0c").replace(/<div style="color:#fbf8f3/g, '<div style="color:#0b0b0c') : b);
-const today = { "#8a6414": "#f4c95d", "#cfa955": "#f4c95d", "#1d1814": "#0b0b0c" };
+const today = { "#8a6414": "#cda851", "#cfa955": "#cda851", "#1d1814": "#0b0b0c" };
 const paint = b => onGold(b)
+  .replace(/^(<div class="w" style="background:)#8a6414/, "$1linear-gradient(135deg,#ecd692 0%,#cda851 48%,#a07a30 100%)")
   .replace(/([;"])color:#8a6414/g, "$1color:#7d5c12") // small words on white need the darker gold to be read
   .replace(/^(<div class="w" style="background:)#1d1814/, "$1#1c1c1f")
   .replace(/#(8a6414|cfa955|1d1814)/g, m => today[m])

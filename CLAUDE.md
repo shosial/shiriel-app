@@ -39,7 +39,7 @@ Users get access after paying (Morning payment page → email added to the allow
   All values live in `src/theme/colors.ts`, with a dark version. Type (`src/theme/type.ts`): ONE Hebrew sans,
   Assistant (static weights 300-800 in `mobile/assets/fonts`), headlines extra bold; Poppins only for small Latin labels.
   No serif, no handwriting font (dropped 28.11.2026). Real covers (`mobile/assets/covers`, `scripts/make-covers.mjs`).
-  28.12.2026: "night", chosen by Shiriel and THE DEFAULT: black 60% (#0b0b0c), white 30%, ONE bright gold 10% (#f4c95d), only for today's card
+  28.12.2026: "night", chosen by Shiriel and THE DEFAULT: black 60% (#0b0b0c), white 30%, ONE gold 10% (#cda851; today's card has a soft light-to-dark fill, since flat gold reads as yellow), only for today's card
   on home (the card itself is gold with a black button, `useTodayColors`), the one important button, progress and something achieved. Always dark.
   Ink and warm stay in Settings. The carousels and the lesson videos keep their own colors (Shiriel loves the videos as they are, 28.12.2026). No photos of Shiriel inside the learning app: they belong to the landing page.
   Avoid the "made with AI" look: no purple, gradients, glow, sparkle icons, confetti, emoji or pastel tiles everywhere.

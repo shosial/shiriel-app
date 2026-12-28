@@ -147,7 +147,7 @@ const inkDark: typeof light = {
   ctaRadius: 14,
 };
 
-// "night" (28.12.2026, from a reel Shiriel sent, and the default since then): black does 60%, white 30%, and one bright gold the
+// "night" (28.12.2026, from a reel Shiriel sent, and the default since then): black does 60%, white 30%, and one gold the
 // last 10%: today's card, the button, progress and something achieved. Always dark, also when the phone is in light mode.
 const night: typeof light = {
   label: "#ffffff",
@@ -159,10 +159,10 @@ const night: typeof light = {
   fill: "rgba(255,255,255,0.08)",
   tint: "#ffffff",
   onTint: "#0b0b0c",
-  accent: "#f4c95d",
+  accent: "#cda851",
   onAccent: "#0b0b0c",
-  heroAccent: "#f4c95d",
-  cta: "#f4c95d", onCta: "#0b0b0c",
+  heroAccent: "#cda851",
+  cta: "#cda851", onCta: "#0b0b0c",
   green: "#7fc48f",
   orange: "#e9b04f",
   red: "#ff7d6b",
@@ -191,12 +191,15 @@ export function useColors(): Palette {
   return scheme === "dark" ? dark : light;
 }
 
+// Real gold is never one flat color (flat, it reads as yellow): a soft light-to-dark fill, like metal. Chosen by Shiriel 28.12.2026.
+const goldFill = "linear-gradient(135deg, #ecd692 0%, #cda851 48%, #a07a30 100%)";
+
 // The colors of today's card on home. In the night look the card itself is gold with a black button on it (only this one card, so the
 // gold stands out by its size); everywhere else it is the regular palette.
 export function useTodayColors(): Palette {
   const c = useColors();
   const gold = useLook() === "night";
-  return gold ? { ...c, hero: c.accent, onHero: "#0b0b0c", heroSub: "rgba(11,11,12,0.74)", heroAccent: "#0b0b0c", cta: "#0b0b0c", onCta: "#ffffff" } : c;
+  return gold ? { ...c, hero: c.accent, heroImage: goldFill, onHero: "#0b0b0c", heroSub: "rgba(11,11,12,0.74)", heroAccent: "#0b0b0c", cta: "#0b0b0c", onCta: "#ffffff" } : c;
 }
 
 // Whether the screen is dark now: the phone's setting, and always in the night look.
