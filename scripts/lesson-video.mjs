@@ -43,8 +43,8 @@ fs.mkdirSync(work, { recursive: true });
 const outDir = path.join(root, "mobile/assets/lessons", id);
 fs.mkdirSync(outDir, { recursive: true });
 
-// ---- the brand (src/theme/colors.ts, night: black, white and one gold, 28.12.2026) ----
-const C = { paper: "#ffffff", ink: "#0b0b0c", accent: "#f4c95d", hero: "#f4c95d", sub: "rgba(11,11,12,0.74)" };
+// ---- the brand (src/theme/colors.ts, light) ----
+const C = { paper: "#faf7f2", ink: "#2a241f", accent: "#b9532e", hero: "#f1e3d6", line: "rgba(42,36,31,0.14)", sub: "rgba(42,36,31,0.6)" };
 const font = f => `data:font/ttf;base64,${fs.readFileSync(path.join(root, "mobile/assets/fonts", f)).toString("base64")}`;
 const css = `
 @font-face{font-family:A;font-weight:400;src:url(${font("Assistant_400.ttf")})}
@@ -59,9 +59,9 @@ body{width:1920px;height:1080px;overflow:hidden;font-family:A;direction:rtl}
 .kicker{font-size:42px;font-weight:700;color:${C.accent}}
 .ghost{position:absolute;font-weight:800;line-height:.8;white-space:nowrap;pointer-events:none}
 .cols{position:absolute;right:130px;left:130px;bottom:130px;display:flex;gap:56px}
-.col{flex:1;border-top:3px solid rgba(255,255,255,.4);padding-top:26px;transition:none}
+.col{flex:1;border-top:3px solid ${C.ink};padding-top:26px;transition:none}
 .col .num{font-size:40px;font-weight:700;color:${C.accent};margin-bottom:12px}
-.col .tx{font-size:44px;font-weight:600;line-height:1.25;color:${C.paper}}
+.col .tx{font-size:44px;font-weight:600;line-height:1.25;color:${C.ink}}
 .col.off{opacity:.16}
 .col.now{border-top-color:${C.accent}}`;
 const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
@@ -71,30 +71,30 @@ const strip = s => s.replace(/^\d+\.\s*/, ""); // "1. פתיחה" -> "פתיחה
 const slides = {
   // opening: ink, a huge title, the course word as a ghost behind it (like the sample deck's cover)
   intro: () => `<div class="s" style="background:${C.ink};color:${C.paper}">
-    <div class="ghost" style="left:-40px;bottom:-60px;font-size:420px;color:rgba(255,255,255,.05)">${esc(domain.course.split(" ")[0])}</div>
-    <div class="kicker" style="color:${C.accent}">${esc(domain.course)} · שיעור ${lesson.number}</div>
+    <div class="ghost" style="left:-40px;bottom:-60px;font-size:420px;color:rgba(250,247,242,.05)">${esc(domain.course.split(" ")[0])}</div>
+    <div class="kicker" style="color:#e9a385">${esc(domain.course)} · שיעור ${lesson.number}</div>
     <div style="font-size:190px;font-weight:800;line-height:.98;letter-spacing:-2px;margin-top:40px;max-width:1660px">${esc(lesson.title)}</div>
     <div style="font-size:56px;font-weight:400;line-height:1.35;margin-top:44px;max-width:1300px;opacity:.75">${esc(lesson.teaser)}</div>
     <div class="mark" style="color:${C.paper}">Si</div></div>`,
-  // a chapter opens: ink, the big chapter number in gold and the title
+  // a chapter opens: ink, the big chapter number in terracotta and the title
   chapter: i => `<div class="s" style="background:${C.ink};color:${C.paper};display:flex;flex-direction:column;justify-content:center">
-    <div class="ghost" style="left:60px;top:40px;font-size:640px;color:rgba(255,255,255,.05);font-family:A">${two(i)}</div>
-    <div style="font-size:40px;font-weight:700;color:${C.accent}">פרק ${two(i)}</div>
+    <div class="ghost" style="left:60px;top:40px;font-size:640px;color:rgba(250,247,242,.05);font-family:A">${two(i)}</div>
+    <div style="font-size:40px;font-weight:700;color:#e9a385">פרק ${two(i)}</div>
     <div style="font-size:210px;font-weight:800;line-height:.98;letter-spacing:-2px;margin-top:26px;max-width:1660px">${esc(lesson.chapters[i].title)}</div></div>`,
-  // the chapter's points: ink, the title big at the top, the points in columns at the bottom, shown one by one
+  // the chapter's points: paper, the title big at the top, the points in columns at the bottom, shown one by one
   points: (i, shown) => {
     const ch = lesson.chapters[i];
     const many = ch.slide.length > 3;
-    return `<div class="s" style="background:${C.ink};color:${C.paper}">
+    return `<div class="s" style="background:${C.paper};color:${C.ink}">
     <div class="kicker">פרק ${two(i)}</div>
     <div style="font-size:${ch.title.length > 22 ? 168 : 200}px;font-weight:800;line-height:.98;letter-spacing:-2px;margin-top:18px;max-width:1660px">${esc(ch.title)}</div>
     <div class="cols" style="gap:${many ? 40 : 64}px">${ch.slide.map((p, k) => `<div class="col ${k < shown ? (k === shown - 1 ? "now" : "") : "off"}">
       <div class="num">${two(k)}</div><div class="tx" style="font-size:${many ? 50 : 62}px">${esc(strip(p))}</div></div>`).join("")}</div>
-    <div class="mark" style="color:${C.paper}">Si</div></div>`;
+    <div class="mark" style="color:${C.ink}">Si</div></div>`;
   },
-  // the end: the task of the day on the gold card, like today's task in the app
+  // the end: the task of the day on the soft terracotta card color, like the next step in the app
   outro: () => `<div class="s" style="background:${C.hero};color:${C.ink};display:flex;flex-direction:column;justify-content:center">
-    <div class="kicker" style="color:${C.ink}">המשימה של היום</div>
+    <div class="kicker">המשימה של היום</div>
     <div style="font-size:140px;font-weight:800;line-height:1.02;letter-spacing:-1px;margin-top:30px;max-width:1660px">${esc(lesson.task.text)}</div>
     <div style="font-size:56px;line-height:1.35;margin-top:40px;max-width:1300px;color:${C.sub}">${esc(lesson.task.why)}</div>
     <div class="mark" style="color:${C.ink}">Si</div></div>`,
@@ -168,8 +168,8 @@ for (const [k, b] of beats.entries()) {
 await page.setViewportSize({ width: 400, height: 500 });
 await page.setContent(`<!doctype html><html dir="rtl" lang="he"><head><style>${css}body{width:400px;height:500px}</style></head><body>
   <div style="width:400px;height:500px;background:${C.ink};color:${C.paper};padding:34px 30px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end">
-  <div class="ghost" style="left:-10px;top:-20px;font-size:220px;color:rgba(255,255,255,.06)">${lesson.number}</div>
-  <div style="font-size:19px;font-weight:700;color:${C.accent}">${esc(domain.course)}</div>
+  <div class="ghost" style="left:-10px;top:-20px;font-size:220px;color:rgba(250,247,242,.06)">${lesson.number}</div>
+  <div style="font-size:19px;font-weight:700;color:#e9a385">${esc(domain.course)}</div>
   <div style="font-size:50px;font-weight:800;line-height:1.02;margin-top:12px">${esc(lesson.title)}</div>
   <div style="margin-top:22px;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;opacity:.8"><span style="width:34px;height:34px;border-radius:17px;background:${C.paper};display:inline-flex;align-items:center;justify-content:center"><span style="border-left:11px solid ${C.ink};border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px;transform:scaleX(-1)"></span></span>סרטון</div></div></body></html>`);
 await page.evaluate(() => document.fonts.ready);
