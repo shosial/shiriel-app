@@ -25,7 +25,7 @@ export function useMediaTime(lesson: Lesson, form: "video" | "audio") {
 
 export function LessonMedia({ lesson, form, captions = true, onToggleCaptions }: { lesson: Lesson; form: "video" | "audio"; captions?: boolean; onToggleCaptions?: () => void }) {
   const s = usePlayer();
-  const tone = useColors().label;
+  const { label: tone, separator } = useColors();
   const track = trackFor(lesson.id, form);
   // the player is made with this form's file (the screen keys it by lesson), so the web view renders the same
   // source the player has: setting it again later would reload the file and lose the press on play
@@ -80,7 +80,7 @@ export function LessonMedia({ lesson, form, captions = true, onToggleCaptions }:
   // the captions sit under the picture, not on it, so they never hide the points on the slide
   return (
     <View style={{ gap: 10 }}>
-      <View style={{ marginHorizontal: 20, aspectRatio: 16 / 9, borderRadius: 14, borderCurve: "continuous", overflow: "hidden", backgroundColor: "#2a241f" }}>
+      <View style={{ marginHorizontal: 20, aspectRatio: 16 / 9, borderRadius: 14, borderCurve: "continuous", overflow: "hidden", borderWidth: 1, borderColor: separator, backgroundColor: "#0b0b0c" }}>
         <VideoView player={vp} nativeControls={false} contentFit="contain" style={{ width: "100%", height: "100%" }} />
         <Press onPress={player.toggle} label={s.playing ? "עצירה" : "ניגון"} style={{ position: "absolute", top: 0, bottom: 0, left: 0, right: 0 }}><View style={{ flex: 1 }} /></Press>
         {onToggleCaptions ? (

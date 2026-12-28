@@ -74,7 +74,7 @@ export function Plans() {
             ) : null}
             <Text style={[type.subhead as any, { color: mine ? c.heroSub : c.secondaryLabel, writingDirection: "rtl" }]}>{p.note ?? p.when}</Text>
             <Press label={`להצטרף לחבילת ${p.name}`} onPress={() => setAsked(p.id)}>
-              <View style={{ borderRadius: 14, paddingVertical: 14, alignItems: "center", backgroundColor: mine ? c.cta : "transparent", borderWidth: mine ? 0 : 1, borderColor: c.label }}>
+              <View style={{ borderRadius: c.ctaRadius, paddingVertical: 14, alignItems: "center", backgroundColor: mine ? c.cta : "transparent", borderWidth: mine ? 0 : 1, borderColor: c.label }}>
                 <Text style={[type.headline as any, { color: mine ? c.onCta : c.label }]}>{p.id === "personal" ? "לשיחת היכרות" : "להצטרף במחיר מייסדים"}</Text>
               </View>
             </Press>

@@ -7,7 +7,7 @@ import { Section, Row } from "@/components/grouped-list";
 import { Done } from "@/components/form";
 import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
-import { setLook, useLook } from "@/theme/look";
+import { setLook, useLook, type Look } from "@/theme/look";
 import { Icon } from "@/components/icon";
 import { user, useUser } from "@/data/user";
 import { mine } from "@/data/mine";
@@ -23,7 +23,7 @@ import { ltr } from "@/data/format";
 function Toggle({ title, subtitle, on }: { title: string; subtitle?: string; on?: boolean }) {
   const c = useColors();
   const [v, setV] = useState(!!on);
-  return <Row title={title} subtitle={subtitle} accessory={<Switch value={v} onValueChange={setV} trackColor={{ true: c.tint, false: c.tertiaryLabel }} thumbColor={c.cell} {...({ activeThumbColor: c.cell } as object)} />} />;
+  return <Row title={title} subtitle={subtitle} accessory={<Switch value={v} onValueChange={setV} trackColor={{ true: c.tint, false: c.tertiaryLabel }} thumbColor="#ffffff" {...({ activeThumbColor: c.onTint } as object)} />} />;
 }
 
 export function Settings() {
@@ -34,7 +34,7 @@ export function Settings() {
   return (
     <Screen back title="הגדרות">
       <Section header="נתוני דוגמה" footer="כשזה דלוק, המסכים מראים תלמידה לדוגמה בשם מאיה, כדי לראות איך האפליקציה נראית אחרי כמה חודשים. הנתונים שלך נשמרים בצד.">
-        <Row title="לראות דוגמה מלאה" accessory={<Switch value={sample} onValueChange={v => user.set({ sample: v })} trackColor={{ true: c.tint, false: c.tertiaryLabel }} thumbColor={c.cell} {...({ activeThumbColor: c.cell } as object)} accessibilityLabel="לראות דוגמה מלאה" />} />
+        <Row title="לראות דוגמה מלאה" accessory={<Switch value={sample} onValueChange={v => user.set({ sample: v })} trackColor={{ true: c.tint, false: c.tertiaryLabel }} thumbColor="#ffffff" {...({ activeThumbColor: c.onTint } as object)} accessibilityLabel="לראות דוגמה מלאה" />} />
       </Section>
       <LookPicker />
       <Section header="אני והמותג שלי" footer="הלוגו והצבע שלך מופיעים בדוחות, בחוזים ובדפים שהלקוחות רואים.">
@@ -75,16 +75,17 @@ export function Settings() {
   );
 }
 
-// The look of the app: ink (black and cream, 18.12.2026) or warm (paper and terracotta, 14.12.2026).
+// The look of the app: night (black, white and gold, 28.12.2026, the default), ink (black and cream, 18.12.2026) or warm (paper and terracotta, 14.12.2026).
 function LookPicker() {
   const c = useColors();
   const look = useLook();
-  const opt = (key: "ink" | "warm", title: string, sub: string) => (
+  const opt = (key: Look, title: string, sub: string) => (
     <Row title={title} subtitle={sub} onPress={() => setLook(key)}
       accessory={look === key ? <Icon sf="checkmark" md="check" size={18} color={c.tint} weight="bold" /> : undefined} />
   );
   return (
-    <Section header="המראה" footer="אפשר להחליף בכל רגע ולהשוות. מצב כהה מגיע מהגדרות הטלפון.">
+    <Section header="המראה" footer="אפשר להחליף בכל רגע ולהשוות. שחור וזהב תמיד כהה. בשאר, מצב כהה מגיע מהגדרות הטלפון.">
+      {opt("night", "שחור וזהב", "שחור ולבן, והמשימה של היום בזהב")}
       {opt("ink", "שחור ושמנת", "רקע שמנת, כרטיס שחור לצעד הבא")}
       {opt("warm", "חם ורך", "נייר חם וטרקוטה, כמו קודם")}
     </Section>

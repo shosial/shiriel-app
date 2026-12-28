@@ -34,11 +34,14 @@ Users get access after paying (Morning payment page → email added to the allow
   on a soft terracotta card (#f1e3d6) with a dark rounded button, one terracotta accent (#b9532e) only for progress.
   17-18.12.2026: a second look, "ink", from a reference Shiriel sent, in the brand's BLACK AND CREAM only (she said no
   light pink, 18.12): cream background (#f6f1e9), white cards on a soft shadow, a black hero card with a soft charcoal
-  two-tone fill and cream text, black for the active tab and progress. It is the default; the warm look stays in
+  two-tone fill and cream text, black for the active tab and progress. It stays, like the warm look, in
   Settings > המראה (`src/theme/look.ts`). No pink, wine or purple.
   All values live in `src/theme/colors.ts`, with a dark version. Type (`src/theme/type.ts`): ONE Hebrew sans,
   Assistant (static weights 300-800 in `mobile/assets/fonts`), headlines extra bold; Poppins only for small Latin labels.
   No serif, no handwriting font (dropped 28.11.2026). Real covers (`mobile/assets/covers`, `scripts/make-covers.mjs`).
+  28.12.2026: "night", chosen by Shiriel and THE DEFAULT: black 60% (#0b0b0c), white 30%, ONE gold 10% (#cda851; today's card has a soft light-to-dark fill, since flat gold reads as yellow), only for today's card
+  on home (the card itself is gold with a black button, `useTodayColors`), the one important button, progress and something achieved. Always dark.
+  Ink and warm stay in Settings. The carousels and the lesson videos keep their own colors (Shiriel loves the videos as they are, 28.12.2026). No photos of Shiriel inside the learning app: they belong to the landing page.
   Avoid the "made with AI" look: no purple, gradients, glow, sparkle icons, confetti, emoji or pastel tiles everywhere.
   24.12.2026: one accent in the ink look, DARK GOLD (approved by Shiriel), only for progress, something achieved and the
   one important button (`accent`, `heroAccent`, `cta`). Never for plain text, links or decoration. Text contrast is tested.

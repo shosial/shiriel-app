@@ -4,7 +4,7 @@
 // The soft area tones (blush, sage, lavender, sand) are kept for small marks only, never big blocks.
 // Every color has a light and a dark version; the app follows the phone setting.
 // 17.12.2026: a second look from a reference Shiriel sent (soft shadows, a dark hero card, a floating tab bar),
-// in the brand's black and cream ("ink", 18.12). It is the default; the warm look stays in Settings > המראה.
+// in the brand's black and cream ("ink", 18.12); the warm look stays in Settings > המראה.
 // 24.12.2026: the greys used for text are darker, so every text color passes 4.5:1 (test/contrast.test.js).
 // 24.12.2026: one accent in the ink look, dark gold (Shiriel's ask, which she approved), and only for progress, something
 // achieved and the one important button (cta). Never for plain text, links or decoration. heroAccent is the same accent on
@@ -44,6 +44,8 @@ const light = {
   // the hero card's soft two-tone fill (ink only) and the cards' soft shadow (ink only)
   heroImage: null as string | null,
   cardShadow: null as string | null,
+  // the corners of the one important button (a full pill in the night look)
+  ctaRadius: 14,
 };
 
 const dark: typeof light = {
@@ -75,6 +77,7 @@ const dark: typeof light = {
   seal: "#f1e9dc", onSeal: "#16130f",
   heroImage: null,
   cardShadow: null,
+  ctaRadius: 14,
 };
 
 // "ink" (black and cream, the brand's own colors): a cream background, white cards on a soft shadow, a black hero
@@ -109,6 +112,7 @@ const inkLight: typeof light = {
   seal: "#161412", onSeal: "#f6f1e9",
   heroImage: "linear-gradient(135deg, #34302b 0%, #1b1916 55%, #0e0d0c 100%)",
   cardShadow: "0px 6px 18px rgba(22,20,18,0.06)",
+  ctaRadius: 14,
 };
 
 const inkDark: typeof light = {
@@ -140,16 +144,68 @@ const inkDark: typeof light = {
   seal: "#f4ede2", onSeal: "#12110f",
   heroImage: "linear-gradient(135deg, #fbf6ee 0%, #efe5d6 100%)",
   cardShadow: null,
+  ctaRadius: 14,
 };
 
+// "night" (28.12.2026, from a reel Shiriel sent, and the default since then): black does 60%, white 30%, and one gold the
+// last 10%: today's card, the button, progress and something achieved. Always dark, also when the phone is in light mode.
+const night: typeof light = {
+  label: "#ffffff",
+  secondaryLabel: "rgba(255,255,255,0.70)",
+  tertiaryLabel: "rgba(255,255,255,0.56)",
+  separator: "rgba(255,255,255,0.10)",
+  groupedBackground: "#0b0b0c",
+  cell: "#161618",
+  fill: "rgba(255,255,255,0.08)",
+  tint: "#ffffff",
+  onTint: "#0b0b0c",
+  accent: "#cda851",
+  onAccent: "#0b0b0c",
+  heroAccent: "#cda851",
+  cta: "#cda851", onCta: "#0b0b0c",
+  green: "#7fc48f",
+  orange: "#e9b04f",
+  red: "#ff7d6b",
+  blue: "#8db4e2",
+  bar: "rgba(11,11,12,0.96)",
+  shadow: "none",
+  blush: "#222225", blushInk: "#ffffff",
+  sage: "#1f2521", sageInk: "#a5d3ae",
+  lavender: "#202227", lavenderInk: "#c3cbd6",
+  sand: "#26241f", sandInk: "#e3d3ab",
+  hero: "#1c1c1f", onHero: "#ffffff", heroSub: "rgba(255,255,255,0.72)",
+  soft: "#222225", onSoft: "#ffffff",
+  seal: "#ffffff", onSeal: "#0b0b0c",
+  heroImage: null,
+  cardShadow: null,
+  ctaRadius: 999,
+};
 export type Palette = Record<keyof typeof light, any>;
 export type Tone = "blush" | "sage" | "lavender" | "sand";
 
 export function useColors(): Palette {
   const scheme = useColorScheme();
   const look = useLook();
+  if (look === "night") return night;
   if (look === "ink") return scheme === "dark" ? inkDark : inkLight;
   return scheme === "dark" ? dark : light;
+}
+
+// Real gold is never one flat color (flat, it reads as yellow): a soft light-to-dark fill, like metal. Chosen by Shiriel 28.12.2026.
+const goldFill = "linear-gradient(135deg, #ecd692 0%, #cda851 48%, #a07a30 100%)";
+
+// The colors of today's card on home. In the night look the card itself is gold with a black button on it (only this one card, so the
+// gold stands out by its size); everywhere else it is the regular palette.
+export function useTodayColors(): Palette {
+  const c = useColors();
+  const gold = useLook() === "night";
+  return gold ? { ...c, hero: c.accent, heroImage: goldFill, onHero: "#0b0b0c", heroSub: "rgba(11,11,12,0.74)", heroAccent: "#0b0b0c", cta: "#0b0b0c", onCta: "#ffffff" } : c;
+}
+
+// Whether the screen is dark now: the phone's setting, and always in the night look.
+export function useDark(): boolean {
+  const scheme = useColorScheme();
+  return useLook() === "night" || scheme === "dark";
 }
 
 // The hero card's fill: the soft two-tone in the ink look, the plain hero color otherwise.

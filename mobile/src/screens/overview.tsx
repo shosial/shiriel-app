@@ -11,8 +11,9 @@ import { Press, tap } from "@/components/press";
 import { Icon } from "@/components/icon";
 import { Celebrate } from "@/components/celebrate";
 import { AppHeader } from "@/components/app-header";
-import { useColors, lift, heroFill } from "@/theme/colors";
+import { useColors, useTodayColors, lift, heroFill } from "@/theme/colors";
 import { font, type } from "@/theme/type";
+import { useLook } from "@/theme/look";
 import { shekel, today } from "@/data/demo";
 import { stepKind } from "@/data/journey";
 import { stageOf } from "@/data/training";
@@ -56,7 +57,7 @@ function useDay() {
 
 // the check that closes the day: the ring opens, and the mark drops in
 function DoneMark() {
-  const c = useColors();
+  const c = useTodayColors();
   const reduced = useReducedMotion();
   return (
     <Animated.View entering={reduced ? undefined : ZoomIn.springify().damping(11)} style={{ width: 64, height: 64, borderRadius: 32, borderWidth: 3, borderColor: c.heroAccent, alignItems: "center", justifyContent: "center" }}>
@@ -66,7 +67,7 @@ function DoneMark() {
 }
 
 function TodayCard({ step, more, onDone }: { step?: Step; more?: () => void; onDone: (id: string) => void }) {
-  const c = useColors();
+  const c = useTodayColors();
   const router = useRouter();
   const streak = useStreak();
   const href = step?.href;
@@ -99,7 +100,7 @@ function TodayCard({ step, more, onDone }: { step?: Step; more?: () => void; onD
       )}
       {step ? (
         <Press onPress={() => (href ? router.push(href) : onDone(step.id))} label={button}>
-          <View style={{ backgroundColor: c.cta, borderRadius: 14, paddingVertical: 15, paddingHorizontal: 20, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10 }}>
+          <View style={{ backgroundColor: c.cta, borderRadius: c.ctaRadius, paddingVertical: 15, paddingHorizontal: 20, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10 }}>
             <Text style={[type.headline as any, { color: c.onCta, fontSize: 18 }]}>{button}</Text>
             <Icon sf={step.lessonId ? "play.fill" : href ? "arrow.left" : "checkmark"} md={step.lessonId ? "play_arrow" : href ? "arrow_back" : "check"} size={20} color={c.onCta} />
           </View>
@@ -182,6 +183,9 @@ function Moving() {
   const now = money.now.total;
   const before = money.months[money.months.length - 2]?.total ?? 0;
   const paid = now > 0;
+  // the night look shows the months themselves, the newest in the bright color
+  const chart = useLook() === "night" && paid;
+  const top = Math.max(1, ...money.months.map(m => m.total));
   const part = paid ? (money.goal ? now / money.goal : 0) : j.stepsDone / j.stepsTotal;
   const since = useSince(j.allDone);
   const line = since ? `${since.from}: ${stepsText(since.steps)} קדימה.` : paid
@@ -194,7 +198,16 @@ function Moving() {
         <Text style={{ fontFamily: font.display, fontSize: 36, lineHeight: 42, color: c.label }}>{paid ? shekel(now) : outOf(j.stepsDone, j.stepsTotal)}</Text>
         <Text style={[type.callout as any, { color: c.secondaryLabel }]}>{paid ? "הכנסה החודש" : j.inCore ? "צעדים במסלול הליבה" : "צעדים במסלול"}</Text>
       </View>
-      {part || !paid ? (
+      {chart ? (
+        <View accessible={false} style={{ flexDirection: "row", alignItems: "flex-end", gap: 8, height: 96, marginTop: 4 }}>
+          {money.months.map((m, i) => (
+            <View key={m.month} style={{ flex: 1, gap: 6 }}>
+              <View style={{ height: Math.max(4, (m.total / top) * 70), borderRadius: 8, borderCurve: "continuous", backgroundColor: i === money.months.length - 1 ? c.accent : c.fill }} />
+              <Text numberOfLines={1} style={{ fontFamily: font.regular, fontSize: 14, lineHeight: 18, textAlign: "center", color: c.secondaryLabel }}>{m.month}</Text>
+            </View>
+          ))}
+        </View>
+      ) : part || !paid ? (
         <View style={{ height: 8, borderRadius: 4, backgroundColor: c.fill, flexDirection: "row" }}>
           <Grow part={Math.min(1, part)} />
         </View>

@@ -1,6 +1,6 @@
 // Draws the sample lesson covers for the demo (mobile/assets/covers): small, real-looking pieces of the work
 // each lesson teaches (a first message, a price quote, a reels grid, an ad budget, a content calendar,
-// a follow-up), in the app's cream, ink, sand and dark gold. Shiriel's real covers will replace them.
+// a follow-up), in the app's black, white and gold (28.12.2026). Shiriel's real covers will replace them.
 // Run: node scripts/make-covers.mjs (needs Playwright with Chromium, like make-icons.mjs)
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -106,12 +106,24 @@ const covers = {
   "stage-10": `<div class="w" style="background:#1d1814;color:#f6f1e9;justify-content:space-between"><div style="font-weight:800;font-size:150px;line-height:.8;padding-top:14px">10</div><div style="display:flex;flex-direction:column;gap:12px"><div style="font-weight:800;font-size:34px;line-height:1.1;margin-bottom:6px">שלוש חבילות</div><div style="background:rgba(246,241,233,.12);border-radius:16px;padding:14px 18px;font-size:22px;font-weight:700;display:flex;gap:14px;align-items:center"><div style="width:10px;height:10px;border-radius:50%;background:#f6f1e9;flex:none"></div>קטנה</div><div style="background:rgba(246,241,233,.12);border-radius:16px;padding:14px 18px;font-size:22px;font-weight:700;display:flex;gap:14px;align-items:center"><div style="width:10px;height:10px;border-radius:50%;background:#cfa955;flex:none"></div>מומלצת</div><div style="background:rgba(246,241,233,.12);border-radius:16px;padding:14px 18px;font-size:22px;font-weight:700;display:flex;gap:14px;align-items:center"><div style="width:10px;height:10px;border-radius:50%;background:#f6f1e9;flex:none"></div>מלאה</div></div></div>`,
 };
 
+// 28.12.2026: the drawings above were made in cream, ink and dark gold; here they get the black, white and gold of the app.
+const onGold = b => (/^<div class="w" style="background:#8a6414/.test(b) ? b.replace(/^(<div class="w" style="background:#8a6414;)color:#[0-9a-f]{6}/, "$1color:#0b0b0c").replace(/<div style="color:#fbf8f3/g, '<div style="color:#0b0b0c') : b);
+const today = { "#8a6414": "#cda851", "#cfa955": "#cda851", "#1d1814": "#0b0b0c" };
+const paint = b => onGold(b)
+  .replace(/^(<div class="w" style="background:)#8a6414/, "$1linear-gradient(135deg,#ecd692 0%,#cda851 48%,#a07a30 100%)")
+  .replace(/([;"])color:#8a6414/g, "$1color:#7d5c12") // small words on white need the darker gold to be read
+  .replace(/^(<div class="w" style="background:)#1d1814/, "$1#1c1c1f")
+  .replace(/#(8a6414|cfa955|1d1814)/g, m => today[m])
+  .replace(/#(f6f1e9|f4efe7|efe6d8|efe6d6|e9ddd0|e9e2d6|ece4d4|f1e6d3|e6ddd0|e2d3b8)/g, "#efefed")
+  .replace(/#(fbf8f3|fffdf8|f6f8f4)/g, "#ffffff")
+  .replace(/#(d8c7b0|c9b79c)/g, "#c9c9c6").replace(/#(a08458|6b5444|6b4d12)/g, "#77777a").replace(/#(5a4a38|3a332d|2f2721)/g, "#38383c");
+
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 400, height: 500 } });
 // ONLY=a,b draws just those covers and leaves the rest as they are
 const only = process.env.ONLY?.split(",");
 for (const [name, body] of Object.entries(covers).filter(([n]) => !only || only.includes(n))) {
-  await page.setContent(`<!doctype html><html dir="rtl"><head><meta charset="utf8"><style>${css}</style></head><body>${body}</body></html>`);
+  await page.setContent(`<!doctype html><html dir="rtl"><head><meta charset="utf8"><style>${css}</style></head><body>${paint(body)}</body></html>`);
   await page.waitForTimeout(150);
   const file = path.join(root, "mobile/assets/covers", `${name}.jpg`);
   await page.screenshot({ path: file, type: "jpeg", quality: 82 });
