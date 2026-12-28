@@ -11,7 +11,7 @@ import { Press, tap } from "@/components/press";
 import { Icon } from "@/components/icon";
 import { Celebrate } from "@/components/celebrate";
 import { AppHeader } from "@/components/app-header";
-import { useColors, lift, heroFill } from "@/theme/colors";
+import { useColors, useTodayColors, lift, heroFill } from "@/theme/colors";
 import { font, type } from "@/theme/type";
 import { useLook } from "@/theme/look";
 import { shekel, today } from "@/data/demo";
@@ -57,7 +57,7 @@ function useDay() {
 
 // the check that closes the day: the ring opens, and the mark drops in
 function DoneMark() {
-  const c = useColors();
+  const c = useTodayColors();
   const reduced = useReducedMotion();
   return (
     <Animated.View entering={reduced ? undefined : ZoomIn.springify().damping(11)} style={{ width: 64, height: 64, borderRadius: 32, borderWidth: 3, borderColor: c.heroAccent, alignItems: "center", justifyContent: "center" }}>
@@ -67,7 +67,7 @@ function DoneMark() {
 }
 
 function TodayCard({ step, more, onDone }: { step?: Step; more?: () => void; onDone: (id: string) => void }) {
-  const c = useColors();
+  const c = useTodayColors();
   const router = useRouter();
   const streak = useStreak();
   const href = step?.href;

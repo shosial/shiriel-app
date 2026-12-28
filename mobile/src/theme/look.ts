@@ -3,12 +3,12 @@
 //   style 2, warm paper and terracotta). Settings > המראה switches between them, so the two can be compared on the phone.
 // - who is looking: a team member can see the app as a student ("student") or open the team dashboard ("team").
 // 28.12.2026: "night", a trial look from a reel Shiriel sent: black, white and ONE bright color that is kept for the button and for
-// progress. The color is a choice (lime, orange or gold) so they can be compared on the phone. The look is kept on the device.
+// progress. The color is a choice (lime, a bright gold, or the same gold on the whole next-step card) so they can be compared on the phone. The look is kept on the device.
 import { useSyncExternalStore } from "react";
 import { createStore } from "@/data/store";
 
 export type Look = "ink" | "warm" | "night";
-export type Accent = "lime" | "orange" | "gold";
+export type Accent = "lime" | "gold" | "goldCard";
 export type ViewAs = "student" | "team";
 
 type State = { viewAs: ViewAs | null };
@@ -29,7 +29,11 @@ function subscribe(f: () => void) {
 const first: Look = process.env.EXPO_PUBLIC_LOOK === "night" ? "night" : "ink";
 const kept = createStore<{ look: Look; accent: Accent }>("look", { look: first, accent: "lime" });
 export function useLook(): Look { return kept.useStore().look; }
-export function useAccent(): Accent { return kept.useStore().accent; }
+export function useAccent(): Accent {
+  const { accent } = kept.useStore();
+  // a color that was on trial and dropped (orange) may still be kept on a device
+  return accent === "gold" || accent === "goldCard" ? accent : "lime";
+}
 export function setLook(look: Look) { kept.set({ look }); }
 export function setAccent(accent: Accent) { kept.set({ look: "night", accent }); }
 

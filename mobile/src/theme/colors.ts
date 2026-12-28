@@ -149,7 +149,7 @@ const inkDark: typeof light = {
 
 // "night" (28.12.2026, a trial from a reel Shiriel sent): black does 60%, white 30%, and one bright color the last 10%, only on
 // the button, on progress and on something achieved. Always dark, also when the phone is in light mode.
-export const nightAccents: Record<Accent, string> = { lime: "#c6f432", orange: "#ff7a45", gold: "#e2b13c" };
+export const nightAccents: Record<Accent, string> = { lime: "#c6f432", gold: "#f4c95d", goldCard: "#f4c95d" };
 const nightBase: typeof light = {
   label: "#ffffff",
   secondaryLabel: "rgba(255,255,255,0.70)",
@@ -182,7 +182,11 @@ const nightBase: typeof light = {
   ctaRadius: 999,
 };
 const paint = (a: string): typeof light => ({ ...nightBase, accent: a, heroAccent: a, cta: a });
-const night: Record<Accent, typeof light> = { lime: paint(nightAccents.lime), orange: paint(nightAccents.orange), gold: paint(nightAccents.gold) };
+const night: Record<Accent, typeof light> = {
+  lime: paint(nightAccents.lime),
+  gold: paint(nightAccents.gold),
+  goldCard: paint(nightAccents.goldCard),
+};
 
 export type Palette = Record<keyof typeof light, any>;
 export type Tone = "blush" | "sage" | "lavender" | "sand";
@@ -194,6 +198,16 @@ export function useColors(): Palette {
   if (look === "night") return night[accent];
   if (look === "ink") return scheme === "dark" ? inkDark : inkLight;
   return scheme === "dark" ? dark : light;
+}
+
+// The colors of today's card on home. In "goldCard" the card itself is gold with a black button on it (only this one card, so the
+// gold stands out by its size); everywhere else it is the regular palette.
+export function useTodayColors(): Palette {
+  const c = useColors();
+  const accent = useAccent();
+  const look = useLook();
+  const gold = look === "night" && accent === "goldCard";
+  return gold ? { ...c, hero: c.accent, onHero: "#0b0b0c", heroSub: "rgba(11,11,12,0.74)", heroAccent: "#0b0b0c", cta: "#0b0b0c", onCta: "#ffffff" } : c;
 }
 
 // Whether the screen is dark now: the phone's setting, and always in the night look.

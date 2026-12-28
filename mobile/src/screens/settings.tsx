@@ -98,8 +98,8 @@ function LookPicker() {
       {opt("ink", "שחור ושמנת", "רקע שמנת, כרטיס שחור לצעד הבא")}
       {opt("warm", "חם ורך", "נייר חם וטרקוטה, כמו קודם")}
       {night("lime", "ליים")}
-      {night("orange", "כתום")}
       {night("gold", "זהב")}
+      {night("goldCard", "כרטיס זהב")}
     </Section>
   );
 }
