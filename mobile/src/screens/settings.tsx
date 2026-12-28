@@ -5,9 +5,9 @@ import { Switch, Text, View } from "react-native";
 import { Screen } from "@/components/screen";
 import { Section, Row } from "@/components/grouped-list";
 import { Done } from "@/components/form";
-import { nightAccents, useColors } from "@/theme/colors";
+import { useColors } from "@/theme/colors";
 import { font, type } from "@/theme/type";
-import { setAccent, setLook, useAccent, useLook, type Accent } from "@/theme/look";
+import { setLook, useLook, type Look } from "@/theme/look";
 import { Icon } from "@/components/icon";
 import { user, useUser } from "@/data/user";
 import { mine } from "@/data/mine";
@@ -75,31 +75,19 @@ export function Settings() {
   );
 }
 
-// The look of the app: ink (black and cream, 18.12.2026) or warm (paper and terracotta, 14.12.2026).
+// The look of the app: night (black, white and gold, 28.12.2026, the default), ink (black and cream, 18.12.2026) or warm (paper and terracotta, 14.12.2026).
 function LookPicker() {
   const c = useColors();
   const look = useLook();
-  const accent = useAccent();
-  const night = (key: Accent, title: string) => (
-    <Row title={`לילה, ${title}`} subtitle="שחור ולבן, וצבע אחד לכפתור ולהתקדמות" onPress={() => setAccent(key)}
-      accessory={(
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-          {look === "night" && accent === key ? <Icon sf="checkmark" md="check" size={18} color={c.tint} weight="bold" /> : null}
-          <View style={{ width: 22, height: 22, borderRadius: 11, backgroundColor: nightAccents[key] }} />
-        </View>
-      )} />
-  );
-  const opt = (key: "ink" | "warm", title: string, sub: string) => (
+  const opt = (key: Look, title: string, sub: string) => (
     <Row title={title} subtitle={sub} onPress={() => setLook(key)}
       accessory={look === key ? <Icon sf="checkmark" md="check" size={18} color={c.tint} weight="bold" /> : undefined} />
   );
   return (
-    <Section header="המראה" footer="אפשר להחליף בכל רגע ולהשוות. מראה הלילה תמיד כהה. בשאר, מצב כהה מגיע מהגדרות הטלפון.">
+    <Section header="המראה" footer="אפשר להחליף בכל רגע ולהשוות. שחור וזהב תמיד כהה. בשאר, מצב כהה מגיע מהגדרות הטלפון.">
+      {opt("night", "שחור וזהב", "שחור ולבן, והמשימה של היום בזהב")}
       {opt("ink", "שחור ושמנת", "רקע שמנת, כרטיס שחור לצעד הבא")}
       {opt("warm", "חם ורך", "נייר חם וטרקוטה, כמו קודם")}
-      {night("lime", "ליים")}
-      {night("gold", "זהב")}
-      {night("goldCard", "כרטיס זהב")}
     </Section>
   );
 }

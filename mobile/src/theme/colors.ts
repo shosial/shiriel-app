@@ -4,13 +4,13 @@
 // The soft area tones (blush, sage, lavender, sand) are kept for small marks only, never big blocks.
 // Every color has a light and a dark version; the app follows the phone setting.
 // 17.12.2026: a second look from a reference Shiriel sent (soft shadows, a dark hero card, a floating tab bar),
-// in the brand's black and cream ("ink", 18.12). It is the default; the warm look stays in Settings > המראה.
+// in the brand's black and cream ("ink", 18.12); the warm look stays in Settings > המראה.
 // 24.12.2026: the greys used for text are darker, so every text color passes 4.5:1 (test/contrast.test.js).
 // 24.12.2026: one accent in the ink look, dark gold (Shiriel's ask, which she approved), and only for progress, something
 // achieved and the one important button (cta). Never for plain text, links or decoration. heroAccent is the same accent on
 // the hero card.
 import { useColorScheme } from "react-native";
-import { useAccent, useLook, type Accent } from "./look";
+import { useLook } from "./look";
 
 const light = {
   label: "#2a241f",
@@ -147,10 +147,9 @@ const inkDark: typeof light = {
   ctaRadius: 14,
 };
 
-// "night" (28.12.2026, a trial from a reel Shiriel sent): black does 60%, white 30%, and one bright color the last 10%, only on
-// the button, on progress and on something achieved. Always dark, also when the phone is in light mode.
-export const nightAccents: Record<Accent, string> = { lime: "#c6f432", gold: "#f4c95d", goldCard: "#f4c95d" };
-const nightBase: typeof light = {
+// "night" (28.12.2026, from a reel Shiriel sent, and the default since then): black does 60%, white 30%, and one bright gold the
+// last 10%: today's card, the button, progress and something achieved. Always dark, also when the phone is in light mode.
+const night: typeof light = {
   label: "#ffffff",
   secondaryLabel: "rgba(255,255,255,0.70)",
   tertiaryLabel: "rgba(255,255,255,0.56)",
@@ -160,10 +159,10 @@ const nightBase: typeof light = {
   fill: "rgba(255,255,255,0.08)",
   tint: "#ffffff",
   onTint: "#0b0b0c",
-  accent: "#c6f432",
+  accent: "#f4c95d",
   onAccent: "#0b0b0c",
-  heroAccent: "#c6f432",
-  cta: "#c6f432", onCta: "#0b0b0c",
+  heroAccent: "#f4c95d",
+  cta: "#f4c95d", onCta: "#0b0b0c",
   green: "#7fc48f",
   orange: "#e9b04f",
   red: "#ff7d6b",
@@ -181,32 +180,22 @@ const nightBase: typeof light = {
   cardShadow: null,
   ctaRadius: 999,
 };
-const paint = (a: string): typeof light => ({ ...nightBase, accent: a, heroAccent: a, cta: a });
-const night: Record<Accent, typeof light> = {
-  lime: paint(nightAccents.lime),
-  gold: paint(nightAccents.gold),
-  goldCard: paint(nightAccents.goldCard),
-};
-
 export type Palette = Record<keyof typeof light, any>;
 export type Tone = "blush" | "sage" | "lavender" | "sand";
 
 export function useColors(): Palette {
   const scheme = useColorScheme();
   const look = useLook();
-  const accent = useAccent();
-  if (look === "night") return night[accent];
+  if (look === "night") return night;
   if (look === "ink") return scheme === "dark" ? inkDark : inkLight;
   return scheme === "dark" ? dark : light;
 }
 
-// The colors of today's card on home. In "goldCard" the card itself is gold with a black button on it (only this one card, so the
+// The colors of today's card on home. In the night look the card itself is gold with a black button on it (only this one card, so the
 // gold stands out by its size); everywhere else it is the regular palette.
 export function useTodayColors(): Palette {
   const c = useColors();
-  const accent = useAccent();
-  const look = useLook();
-  const gold = look === "night" && accent === "goldCard";
+  const gold = useLook() === "night";
   return gold ? { ...c, hero: c.accent, onHero: "#0b0b0c", heroSub: "rgba(11,11,12,0.74)", heroAccent: "#0b0b0c", cta: "#0b0b0c", onCta: "#ffffff" } : c;
 }
 

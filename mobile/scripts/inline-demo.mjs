@@ -39,11 +39,11 @@ js = js.replace(/<\/script/gi, "<\\/script");
 
 const page = `<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Si שיווק חכם</title>
-<meta name="claude:search" content="דמו לחיץ של אפליקציית למידה וניהול עסק בעברית, מימין לשמאל, בגווני נייר חם, דיו וטרקוטה, בגופן Assistant. כולל פתיחה עם אנימציית לוגו, מסך היום עם הצעד הבא, מפת מסע בשלבים, רצף, ציוני דרך, הכסף שלי, חבילות, תוכן, לידים, שיחות ושיעורים בשלוש צורות, כל אחד עם סרטון שקפים אמיתי, קריינות בעברית וכתוביות.">
+<meta name="claude:search" content="דמו לחיץ של אפליקציית למידה וניהול עסק בעברית, מימין לשמאל, בשחור, לבן וזהב, בגופן Assistant. כולל פתיחה עם אנימציית לוגו, מסך היום עם הצעד הבא, מפת מסע בשלבים, רצף, ציוני דרך, הכסף שלי, חבילות, תוכן, לידים, שיחות ושיעורים בשלוש צורות, כל אחד עם סרטון שקפים אמיתי, קריינות בעברית וכתוביות.">
 <style>
-:root { --bg: #f4efe7; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #16130f; color-scheme: dark; } }
-:root[data-theme="dark"] { --bg: #16130f; color-scheme: dark; }
+:root { --bg: #0b0b0c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0b0b0c; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0b0b0c; color-scheme: dark; }
 html, body { height: 100%; margin: 0; }
 body { overflow: hidden; background: var(--bg); }
 #root { display: flex; height: 100%; flex: 1; }

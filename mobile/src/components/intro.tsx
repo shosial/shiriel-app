@@ -1,4 +1,4 @@
-// The opening animation (about 2.5 seconds, once per launch, tap to skip). It starts on the same cream as the
+// The opening animation (about 2.5 seconds, once per launch, tap to skip). It starts on the same black as the
 // native splash screen, so the hand-over is seamless:
 //   1. the black plate settles in,  2. "Si" is written into it from left to right,
 //   3. the sparkle of the i lights up with one soft beat,  4. the name and the line under it rise in,
@@ -15,8 +15,8 @@ import { scheduleOnRN } from "react-native-worklets";
 import { font } from "@/theme/type";
 
 const SIZE = 168;
-const CREAM = "#EAE1D3";
-const INK = "#1d1814";
+const BACK = "#0b0b0c";
+const TEXT = "#ffffff";
 const out = Easing.out(Easing.cubic);
 
 export function Intro({ onDone }: { onDone: () => void }) {
@@ -55,7 +55,7 @@ export function Intro({ onDone }: { onDone: () => void }) {
   const lineStyle = useAnimatedStyle(() => ({ opacity: line.value, transform: [{ translateY: (1 - line.value) * 8 }] }));
 
   return (
-    <Animated.View style={[{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, backgroundColor: CREAM, zIndex: 100 }, wrap]}>
+    <Animated.View style={[{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, backgroundColor: BACK, zIndex: 100 }, wrap]}>
       <Pressable accessibilityLabel="Si שיווק חכם" accessibilityHint="נגיעה מדלגת" onPress={finish}
         style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 26 }}>
         {/* the mark reads left to right, whatever the app direction */}
@@ -69,10 +69,10 @@ export function Intro({ onDone }: { onDone: () => void }) {
           </Animated.View>
         </Animated.View>
         <View style={{ alignItems: "center", gap: 8 }}>
-          <Animated.Text style={[{ fontFamily: font.display, fontSize: 30, color: INK }, nameStyle]}>
+          <Animated.Text style={[{ fontFamily: font.display, fontSize: 30, color: TEXT }, nameStyle]}>
             <Text style={{ fontFamily: font.numMedium, fontSize: 27 }}>Si</Text> שיווק חכם
           </Animated.Text>
-          <Animated.Text style={[{ fontFamily: font.regular, fontSize: 15, color: "rgba(29,24,20,0.6)" }, lineStyle]}>
+          <Animated.Text style={[{ fontFamily: font.regular, fontSize: 15, color: "rgba(255,255,255,0.7)" }, lineStyle]}>
             שיווק, לקוחות וליווי אישי
           </Animated.Text>
         </View>
